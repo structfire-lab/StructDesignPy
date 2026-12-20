@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 license = "Apache-2.0"
 license-files = ["LICENSE"]
-classifiers = ["Private :: Do Not Upload"]
+classifiers = ["Development Status :: 4 - Beta"]
 readme = "README.md"
 name = "structdesignpy"
 version = "0.1.0rc7"
@@ -25,6 +25,3 @@ py-modules = []
 where = ["src"]
 include = ["structdesignpy", "structdesignpy.*"]
 namespaces = false
-
-[project.urls]
-Repository = "https://github.com/structfire-lab/StructDesignPy"
