@@ -8,6 +8,24 @@ The distribution and its primary Python import both use `structdesignpy`. The pr
 
 The ambient engine can be installed independently of FireDesignPy. Each release will identify the supported features and the limits of its verification examples.
 
+## Installation checks
+
+Use a new Python 3.12 environment with the reviewed wheel, NumPy and SciPy.
+Run `python -m pip check` and check the installed version and the optional
+force-based frame interface.
+
+```python
+from importlib.metadata import version
+
+from structdesignpy.fiber import ForceBasedFiberFrame2D
+
+assert version("structdesignpy") == "0.1.0rc7"
+```
+
+The force-based element is an explicit option for ambient planar models.
+Loading histories, localization and convergence require case-specific review.
+This import check does not establish structural capacity or design suitability.
+
 ## Source and review status
 
 The proposed license for the engine source in this private review is

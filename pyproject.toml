@@ -25,3 +25,6 @@ py-modules = []
 where = ["src"]
 include = ["structdesignpy", "structdesignpy.*"]
 namespaces = false
+
+[project.urls]
+Repository = "https://github.com/structfire-lab/StructDesignPy"
