@@ -1,0 +1,1 @@
+"""Generic mechanical section operators."""
