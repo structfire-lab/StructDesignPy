@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Force interpolation in a planar fiber member | StructDesignPy Theory Guide</title>
+<link rel="stylesheet" href="manual.css">
+<link rel="stylesheet" href="theory.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to topic</a>
+<header><a class="brand" href="index.html">StructDesignPy</a><span>Theory Guide</span>
+<a class="repo" href="https://github.com/structfire-lab/StructDesignPy">GitHub repository</a></header>
+<div class="layout">
+<nav aria-label="Theory contents">
+<input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">Contents</label>
+<div class="caption">Theory Guide</div>
+<div id="topics"><details open><summary>1 &nbsp; Force interpolation in a planar fiber member</summary>
+<a class="topic" aria-current="page" href="index.html">Overview</a><ol><li><a href="index.html#balance">Section resultants</a></li>
+<li><a href="index.html#work">Compatibility by virtual work</a></li>
+<li><a href="index.html#check">Triangular load on a cantilever</a></li>
+<li><a href="index.html#sources">References</a></li>
+</ol></details>
+<details><summary>2 &nbsp; Steel under load reversal</summary>
+<a class="topic" href="steel.html">Overview</a><ol><li><a href="steel.html#stress">Normalized strain and stress</a></li>
+<li><a href="steel.html#slope">Branch tangent and reversal</a></li>
+<li><a href="steel.html#check">Initial positive branch</a></li>
+<li><a href="steel.html#sources">References</a></li>
+</ol></details>
+<details><summary>3 &nbsp; Compression-only concrete</summary>
+<a class="topic" href="concrete.html">Overview</a><ol><li><a href="concrete.html#envelope">Envelope and sign</a></li>
+<li><a href="concrete.html#history">Unloading and closing</a></li>
+<li><a href="concrete.html#check">Peak and residual branch checks</a></li>
+<li><a href="concrete.html#sources">References</a></li>
+</ol></details>
+
+<div class="references"><b>Appendix</b>
+<a href="implementation.html#chapter-1">Source code and versions</a></div>
+</div></nav>
+<main id="main"><div class="trail"><div><a href="index.html">Theory Guide</a> &nbsp; / &nbsp; Chapter 1</div><a href="steel.html">Next topic ›</a></div>
+<article>
+<h1>Force interpolation in a planar fiber member</h1>
+<p>The optional ambient element determines section deformations from equilibrium and compatibility. The derivation uses physical units before internal scaling.</p>
+<section><h2 id="balance">1 &nbsp; Section resultants</h2>
+<figure><svg viewBox="0 0 250 140" role="img" aria-label="Cantilever fixed on the left with a triangular downward load">
+<g stroke="#34566e" stroke-width="1.6" fill="none"><path d="M26 56v65 M26 96h198" stroke-width="3"/>
+<path d="M26 64l-9 8m9 2-9 8m9 2-9 8m9 2-9 8m9 2-9 8m9 2-9 8"/>
+<path d="M26 89 L224 17" stroke="#a24823"/><path stroke="#a24823" d="M59 77.0 V89 l-4 -6 m4 6 4 -6"/><path stroke="#a24823" d="M92 65.0 V89 l-4 -6 m4 6 4 -6"/><path stroke="#a24823" d="M125 53.0 V89 l-4 -6 m4 6 4 -6"/><path stroke="#a24823" d="M158 41.0 V89 l-4 -6 m4 6 4 -6"/><path stroke="#a24823" d="M191 29.0 V89 l-4 -6 m4 6 4 -6"/><path stroke="#a24823" d="M224 17.0 V89 l-4 -6 m4 6 4 -6"/><g font-size="12" fill="#2d485d" stroke="none"><text x="109" y="117">L = 4 m</text><text x="156" y="15">w = 1.2 kN/m</text></g></g></svg>
+<figcaption>Figure 1. The load rises from zero at the support to w at the free end.</figcaption></figure><p>With ξ = X/L, let q = (N, Mᵢ, Mⱼ)ᵀ collect the basic forces and s = (Nₛ, Mₛ)ᵀ the section resultants. Axial tension and sagging are positive. In the absence of member loads the moment interpolates between −Mᵢ and Mⱼ.</p><div class="eq" id="eq-1.1"><span>s = B q + s<sub>p</sub>, &nbsp; B = <math><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mi>ξ</mi><mo>−</mo><mn>1</mn></mtd><mtd><mi>ξ</mi></mtd></mtr></mtable><mo>]</mo></mrow></math></span><a href="#eq-1.1" aria-label="Equation 1.1">(1.1)</a></div><p class="basis" data-for="1.1">Planar equilibrium and member-load particular solution &nbsp;<a href="#ref-1">[1]</a></p><p>The particular solution s<sub>p</sub> accounts for a supported member load. In the triangular example the returned end action is <code>NET</code>. Subtracting equivalent nodal loads again would count the same load twice.</p></section>
+<section><h2 id="work">2 &nbsp; Compatibility by virtual work</h2>
+<p>For station deformation e = (ε, κ)ᵀ, equate basic and integrated section work for arbitrary δq. Let wᵢ denote quadrature weights in meters and Dᵢ the local derivative of s with respect to e. With fixed member loading, linearization gives</p><div class="eq" id="eq-1.2"><span>v = ∑ wᵢ Bᵢᵀ eᵢ, &nbsp; F = ∑ wᵢ Bᵢᵀ Dᵢ⁻¹ Bᵢ</span><a href="#eq-1.2" aria-label="Equation 1.2">(1.2)</a></div><p class="basis" data-for="1.2">Discrete compatibility and flexibility &nbsp;<a href="#ref-1">[1]</a></p><div class="eq" id="eq-1.3"><span>δq = F⁻¹ δv</span><a href="#eq-1.3" aria-label="Equation 1.3">(1.3)</a></div><p class="basis" data-for="1.3">Linearization at fixed member loading &nbsp;<a href="#ref-1">[1]</a></p><p>Equation (1.3) is the equilibrated basic tangent. Local iterations also correct the section residuals. The code scales forces and deformations and checks rank before accepting a state. A singular section cannot be repaired by assuming a constant elastic tangent.</p></section>
+<section><h2 id="check">3 &nbsp; Triangular load on a cantilever</h2>
+<p>Take downward intensity wX/L. Integrating the load and its moment gives vertical and moment reactions wL/2 and wL²/3. Integrating the bending moment against the virtual tip-load moment gives the vertical displacement below for constant EI.</p><div class="eq" id="eq-1.4"><span>u<sub>Y</sub> = −11wL⁴ / (120 EI)</span><a href="#eq-1.4" aria-label="Equation 1.4">(1.4)</a></div><p class="basis" data-for="1.4">Derived triangular-load check &nbsp;<a href="#ref-2">[2]</a></p><p>For E = 200 GPa and two fibers totaling 0.01 m² at offsets ±0.15 m, I = 0.000225 m⁴. The four-point Lobatto example gives −0.625778 mm. It checks elastic bending and load accounting only.</p><pre><code class="python">from math import isclose
+from structdesignpy.verification import cantilever
+
+result = cantilever()
+assert isclose(result[&quot;tip_UY_m&quot;], -11 * 1200 * 4**4 / (120 * 200e9 * .000225))
+assert isclose(result[&quot;base_UY_N&quot;], 2400.)
+assert isclose(result[&quot;base_RZ_Nm&quot;], 6400.)</code></pre></section>
+
+<h2 id="sources">References</h2>
+<p>Equation numbers on this page belong to this guide. Bracketed links below each equation identify its sources. Follow a guide equation link to return. Locators in the bibliography refer to the original works.</p>
+<ol class="refs"><li id="ref-1"><a href="https://doi.org/10.1002/%28SICI%291096-9845%28199607%2925%3A7%3C711%3A%3AAID-EQE576%3E3.0.CO%3B2-9">Spacone, Filippou &amp; Taucer (1996).</a> <i>Fibre beam-column model for non-linear analysis of R/C frames. Part I, Formulation</i>. Earthquake Engineering &amp; Structural Dynamics 25, 711–725. Force interpolation, compatibility and flexibility. The planar signs and member loads follow this implementation. <span class="backlinks">Guide equations <a href="#eq-1.1">(1.1)</a> <a href="#eq-1.2">(1.2)</a> <a href="#eq-1.3">(1.3)</a></span></li>
+<li id="ref-2"><a href="https://eng.libretexts.org/Bookshelves/Civil_Engineering/Structural_Analysis_%28Udoeyo%29/01%253A_Chapters/1.08%253A_Deflections_of_Structures-_Work-Energy_Methods">Udoeyo, F.</a> <i>Structural Analysis, Ch. 8, Deflections of Structures by Work-Energy Methods</i>. Virtual work for beams. The example coefficient follows by integration for the load shown. <span class="backlinks">Guide equations <a href="#eq-1.4">(1.4)</a></span></li></ol>
+<p><a href="implementation.html#chapter-1">Source files and example versions for Chapter 1</a></p>
+<p class="scope">These checks address the stated equations only. Experimental validation is unassigned and production use is on hold.</p>
+</article>
+<footer><a href="implementation.html">Source index</a><a href="#top">Back to top</a><a href="steel.html">Next topic ›</a></footer>
+</main></div></body></html>
