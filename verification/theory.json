@@ -2,31 +2,37 @@
   "index.html": {
     "python": "387ea85e4642f1add5e7901316ebf4f0743f7f529ca8004cb9ba3d05d8547635",
     "references": "71bd1f5399917d9f7faa5ba2ad24a092c0afbd867d9b41efdf005172707529ad",
+    "notation": "fa48108326ca9e2700b7696a2d89556924aed9b66c21a416ff210d7ff16985f3",
     "equations": 4
   },
   "steel.html": {
     "python": "9a71e5730249a2fbf033c8a6f9cc0f3fe7778c481819b198a2b6c90f11be1d92",
     "references": "2e0816125f0f965eb0767c5a989f5794e6df65e9caca9c13e9e55b01e7f3bcb5",
+    "notation": "ae28e154463cc16434e04fafa2e33ad0442250e95eb862362ee7dafb415013ee",
     "equations": 4
   },
   "concrete.html": {
     "python": "e72efca08bbb5238db7ef21bfe910c958745a40f9386afa0203580616a1745b7",
     "references": "d4d9dbb71af0a23b8b400150f429a1e67b2f912ba20b826520c0e06c5a2f5332",
+    "notation": "649b4c8faec5b63b2627487dbcb64a1d4542a7207f73f35453d78d7207767c73",
     "equations": 4
   },
   "section.html": {
     "python": "e7febb773cea1cfdf582389de2114de524f4e7501e1e0ee2c6c57d7aafbcd7a0",
     "references": "0e2265171a67049776e7e7be95d053bea975885bb51f992df62e6915c796487d",
+    "notation": "38d138611b682ba698b69f1091ad8e2bd7fabd44ac07d85f1a9cea74a5ff243a",
     "equations": 4
   },
   "corotational.html": {
     "python": "0b12423da680560ded2d9e291c2abc89b96edc3392b79423ee2b3e161b7a3c6b",
     "references": "a97b29f2fe52d63b73466cc2a64bfad9412bf8395ed7ee205dabb05530e49c4f",
+    "notation": "cbd590ae44e8980d609e45fb653d3b02bfd6a266dd1fdc2b85569d90c45e7fac",
     "equations": 6
   },
   "bowing.html": {
     "python": "992838a3c44e3974191dc0ec34742cf0e1b35e3ea91f12fa07a5fde9c41ce0d5",
     "references": "dd4d6fafd9404aca145e301d3af5fa27646fe3249e052866034e70b0bba3a871",
+    "notation": "2906c7511032f92cf26fb881a82f4291e2155860633c5e8b25784d4ff2bb2760",
     "equations": 5
   }
 }

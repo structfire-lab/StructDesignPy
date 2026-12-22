@@ -57,7 +57,8 @@ interface. It does not change the license or imply confidentiality.
 ## Theory Guide
 
 Browse the [Theory Guide](https://structfire-lab.github.io/StructDesignPy/index.html) or open the [local copy](docs/index.html).
-Each numbered equation links to its sources. The appendix records the
+Each equation includes local symbol definitions, units and source links.
+Use the [verification index](docs/verification.html) to find its chapter check. The appendix records the
 example environment and links to the corresponding source revision.
 
 To run the examples, use the matching installed wheel from a clean
@@ -68,8 +69,9 @@ the package check for pull requests from this repository.
 The checker extracts the Python examples from the local HTML and runs them
 as code. Use a trusted checkout. Review changes to the examples and their
 citations before updating the corresponding entries in `verification/theory.json`.
-The two SHA-256 fields cover the UTF-8 example and the JSON encoding of the
-source notes and reference list extracted by `inspect_topic`.
+The SHA-256 fields cover the UTF-8 example, the JSON-encoded source notes
+and references, and the JSON-encoded equations and symbol keys extracted
+by `inspect_topic`. Review the meanings and units before changing the hashes.
 
 ## License and scope
 

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verification | StructDesignPy</title>
+<link rel="stylesheet" href="manual.css"><link rel="stylesheet" href="theory.css"></head>
+<body id="top"><a class="skip" href="#main">Skip to checks</a>
+<header><a class="brand" href="index.html">StructDesignPy</a><span>Verification</span>
+<a class="repo" href="https://github.com/structfire-lab/StructDesignPy">GitHub repository</a></header>
+<div class="layout"><nav aria-label="Verification topics">
+<input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">Contents</label>
+<div class="caption">Verification</div><div id="topics"><div class="references">
+<a href="#ch-1">1 &nbsp; Force interpolation in a planar fiber member</a><a href="#ch-2">2 &nbsp; Steel under load reversal</a><a href="#ch-3">3 &nbsp; Compression-only concrete</a><a href="#ch-4">4 &nbsp; Biaxial fiber section response</a><a href="#ch-5">5 &nbsp; Corotational beam kinematics</a><a href="#ch-6">6 &nbsp; Bowing and axial compatibility</a><a href="implementation.html">Source code and versions</a></div></div></nav>
+<main id="main"><div class="trail"><a href="index.html">Theory Guide</a></div>
+<article><h1>Verification by chapter</h1>
+<p>Each check tests a stated numerical or analytical property. Experimental validation is unassigned and production use is on hold.</p>
+<p>Use the <a href="implementation.html">matching wheel and dependencies</a>. From the root of a trusted repository checkout, run the following command to check the reviewed equations, symbol definitions and citations and execute all 6 local examples.</p>
+<pre><code>python -I -B verification/check_theory.py</code></pre>
+<p>The offline manual contains the examples. The full check requires the repository. The script runs Python from the HTML, so review any changes before running it. A matching digest establishes consistency with the manifest. Scientific review remains necessary.</p>
+<section><h2 id="ch-1">1 &nbsp; Force interpolation in a planar fiber member</h2>
+<p>Check tip displacement under a linearly varying load.</p>
+<p><a href="index.html">Theory</a> · <a href="index.html#check">Python check</a> · <a href="implementation.html#chapter-1">Source files</a></p></section><section><h2 id="ch-2">2 &nbsp; Steel under load reversal</h2>
+<p>Check the initial positive branch of the smooth steel law.</p>
+<p><a href="steel.html">Theory</a> · <a href="steel.html#check">Python check</a> · <a href="implementation.html#chapter-2">Source files</a></p></section><section><h2 id="ch-3">3 &nbsp; Compression-only concrete</h2>
+<p>Check the signs and endpoints of the concrete compression envelope.</p>
+<p><a href="concrete.html">Theory</a> · <a href="concrete.html#check">Python check</a> · <a href="implementation.html#chapter-3">Source files</a></p></section><section><h2 id="ch-4">4 &nbsp; Biaxial fiber section response</h2>
+<p>Check moments, section work and the directional derivative.</p>
+<p><a href="section.html">Theory</a> · <a href="section.html#check">Python check</a> · <a href="implementation.html#chapter-4">Source files</a></p></section><section><h2 id="ch-5">5 &nbsp; Corotational beam kinematics</h2>
+<p>Separate rigid rotation from deformation and check the spatial tangent.</p>
+<p><a href="corotational.html">Theory</a> · <a href="corotational.html#check">Python check</a> · <a href="implementation.html#chapter-5">Source files</a></p></section><section><h2 id="ch-6">6 &nbsp; Bowing and axial compatibility</h2>
+<p>Check compatibility and internal equilibrium with opposite end rotations.</p>
+<p><a href="bowing.html">Theory</a> · <a href="bowing.html#check">Python check</a> · <a href="implementation.html#chapter-6">Source files</a></p></section></article><footer><a href="index.html">Theory Guide</a><a href="#top">Back to top</a></footer></main></div></body></html>
