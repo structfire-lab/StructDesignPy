@@ -33,11 +33,31 @@
 <li><a href="concrete.html#check">Peak and residual branch checks</a></li>
 <li><a href="concrete.html#sources">References</a></li>
 </ol></details>
+<details><summary>4 &nbsp; Biaxial fiber section response</summary>
+<a class="topic" href="section.html">Overview</a><ol><li><a href="section.html#axes">Work-conjugate signs</a></li>
+<li><a href="section.html#parent">Linearization at one accepted state</a></li>
+<li><a href="section.html#check">Check moments, virtual work and the tangent</a></li>
+<li><a href="section.html#sources">References</a></li>
+</ol></details>
+<details><summary>5 &nbsp; Corotational beam kinematics</summary>
+<a class="topic" href="corotational.html">Overview</a><ol><li><a href="corotational.html#frame">Separate rigid motion from deformation</a></li>
+<li><a href="corotational.html#strain">Reference-length interpolation</a></li>
+<li><a href="corotational.html#derivative">From basic forces to the spatial tangent</a></li>
+<li><a href="corotational.html#check">Rotate a straight beam, then bend it</a></li>
+<li><a href="corotational.html#sources">References</a></li>
+</ol></details>
+<details><summary>6 &nbsp; Bowing and axial compatibility</summary>
+<a class="topic" href="bowing.html">Overview</a><ol><li><a href="bowing.html#extension">Chord and centerline length</a></li>
+<li><a href="bowing.html#compatibility">Local force balance and length constraint</a></li>
+<li><a href="bowing.html#condensation">Eliminate only equilibrated internal variables</a></li>
+<li><a href="bowing.html#check">An elastic beam with opposite end rotations</a></li>
+<li><a href="bowing.html#sources">References</a></li>
+</ol></details>
 
 <div class="references"><b>Appendix</b>
 <a href="implementation.html#chapter-3">Source code and versions</a></div>
 </div></nav>
-<main id="main"><div class="trail"><div><a href="index.html">Theory Guide</a> &nbsp; / &nbsp; Chapter 3</div><a href="index.html">First topic ↑</a></div>
+<main id="main"><div class="trail"><div><a href="index.html">Theory Guide</a> &nbsp; / &nbsp; Chapter 3</div><a href="section.html">Next topic ›</a></div>
 <article>
 <h1>Compression-only concrete</h1>
 <p>The ambient Kent–Scott–Park model takes a signed peak and a residual endpoint as inputs. Assign parameters separately for each core or cover region.</p>
@@ -66,5 +86,5 @@ np.testing.assert_allclose(reopen.stress_Pa, 0.)</code></pre></section>
 <p><a href="implementation.html#chapter-3">Source files and example versions for Chapter 3</a></p>
 <p class="scope">These checks address the stated equations only. Experimental validation is unassigned and production use is on hold.</p>
 </article>
-<footer><a href="steel.html">‹ Previous topic</a><a href="#top">Back to top</a><a href="index.html">First topic ↑</a></footer>
+<footer><a href="steel.html">‹ Previous topic</a><a href="#top">Back to top</a><a href="section.html">Next topic ›</a></footer>
 </main></div></body></html>

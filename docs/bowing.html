@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bowing and axial compatibility | StructDesignPy Theory Guide</title>
+<link rel="stylesheet" href="manual.css">
+<link rel="stylesheet" href="theory.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to topic</a>
+<header><a class="brand" href="index.html">StructDesignPy</a><span>Theory Guide</span>
+<a class="repo" href="https://github.com/structfire-lab/StructDesignPy">GitHub repository</a></header>
+<div class="layout">
+<nav aria-label="Theory contents">
+<input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">Contents</label>
+<div class="caption">Theory Guide</div>
+<div id="topics"><details><summary>1 &nbsp; Force interpolation in a planar fiber member</summary>
+<a class="topic" href="index.html">Overview</a><ol><li><a href="index.html#balance">Section resultants</a></li>
+<li><a href="index.html#work">Compatibility by virtual work</a></li>
+<li><a href="index.html#check">Triangular load on a cantilever</a></li>
+<li><a href="index.html#sources">References</a></li>
+</ol></details>
+<details><summary>2 &nbsp; Steel under load reversal</summary>
+<a class="topic" href="steel.html">Overview</a><ol><li><a href="steel.html#stress">Normalized strain and stress</a></li>
+<li><a href="steel.html#slope">Branch tangent and reversal</a></li>
+<li><a href="steel.html#check">Initial positive branch</a></li>
+<li><a href="steel.html#sources">References</a></li>
+</ol></details>
+<details><summary>3 &nbsp; Compression-only concrete</summary>
+<a class="topic" href="concrete.html">Overview</a><ol><li><a href="concrete.html#envelope">Envelope and sign</a></li>
+<li><a href="concrete.html#history">Unloading and closing</a></li>
+<li><a href="concrete.html#check">Peak and residual branch checks</a></li>
+<li><a href="concrete.html#sources">References</a></li>
+</ol></details>
+<details><summary>4 &nbsp; Biaxial fiber section response</summary>
+<a class="topic" href="section.html">Overview</a><ol><li><a href="section.html#axes">Work-conjugate signs</a></li>
+<li><a href="section.html#parent">Linearization at one accepted state</a></li>
+<li><a href="section.html#check">Check moments, virtual work and the tangent</a></li>
+<li><a href="section.html#sources">References</a></li>
+</ol></details>
+<details><summary>5 &nbsp; Corotational beam kinematics</summary>
+<a class="topic" href="corotational.html">Overview</a><ol><li><a href="corotational.html#frame">Separate rigid motion from deformation</a></li>
+<li><a href="corotational.html#strain">Reference-length interpolation</a></li>
+<li><a href="corotational.html#derivative">From basic forces to the spatial tangent</a></li>
+<li><a href="corotational.html#check">Rotate a straight beam, then bend it</a></li>
+<li><a href="corotational.html#sources">References</a></li>
+</ol></details>
+<details open><summary>6 &nbsp; Bowing and axial compatibility</summary>
+<a class="topic" aria-current="page" href="bowing.html">Overview</a><ol><li><a href="bowing.html#extension">Chord and centerline length</a></li>
+<li><a href="bowing.html#compatibility">Local force balance and length constraint</a></li>
+<li><a href="bowing.html#condensation">Eliminate only equilibrated internal variables</a></li>
+<li><a href="bowing.html#check">An elastic beam with opposite end rotations</a></li>
+<li><a href="bowing.html#sources">References</a></li>
+</ol></details>
+
+<div class="references"><b>Appendix</b>
+<a href="implementation.html#chapter-6">Source code and versions</a></div>
+</div></nav>
+<main id="main"><div class="trail"><div><a href="index.html">Theory Guide</a> &nbsp; / &nbsp; Chapter 6</div><a href="index.html">First topic ↑</a></div>
+<article>
+<h1>Bowing and axial compatibility</h1>
+<p>When a beam bends between fixed endpoints, its centerline can grow longer even if its chord does not. The mixed element couples this additional length to one axial force and a separate axial strain at each station.</p>
+<section><h2 id="extension">1 &nbsp; Chord and centerline length</h2>
+<figure><svg viewBox="0 0 250 140" role="img" aria-label="A bowed centerline and its straight chord with equal end elevations">
+<g stroke="#34566e" stroke-width="1.6" fill="none"><path d="M15 107Q125 -62 235 107"/>
+<path stroke-dasharray="4 3" d="M15 107H235"/>
+<path stroke="#b14c23" d="M125 107V23l-4 8m4 -8l4 8"/><g font-size="12" fill="#2d485d" stroke="none"><text x="103" y="124">chord</text><text x="133" y="65">v</text><text x="20" y="48">θ</text><text x="208" y="48">−θ</text></g></g></svg>
+<figcaption>Schematic bending in one plane. The approximation assumes small local slopes.</figcaption></figure><p>Take the two transverse displacements v and w relative to the chord. Primes denote derivatives with respect to reference length. Integrate the squared slopes to second order. The extension ℓ is measured in m.</p><div class="eq" id="eq-6.1"><span>ℓ = Δ + ½ ∫₀ᴸ [(v′)² + (w′)²] dx</span><a href="#eq-6.1" aria-label="Equation 6.1">(6.1)</a></div><p class="basis" data-for="6.1">Second-order expansion of centerline length &nbsp;<a href="#ref-1">[1]</a></p><p>Let z collect the seven basic deformations and any internal bending amplitudes. The matrix G integrates products of slope functions. Both endpoint rotations and bubbles contribute. With ξ = x/L, each additional displacement divided by L uses the basis below with Pⱼ a Legendre polynomial. The function and its slope vanish at both ends.</p><div class="eq" id="eq-6.2"><span>bⱼ = ξ²(1 − ξ)² Pⱼ(2ξ − 1), &nbsp; ℓ = Δ + ½ zᵀ G z</span><a href="#eq-6.2" aria-label="Equation 6.2">(6.2)</a></div><p class="basis" data-for="6.2">Implementation basis and integrated products of slopes &nbsp;<a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></p><p>The element allows zero to three bubbles per plane and uses seven Lobatto stations. The implementation rejects |Δ/L| above 0.01 or a local bending rotation component above 0.2 rad. These are numerical scope checks, not failure criteria.</p></section>
+<section><h2 id="compatibility">2 &nbsp; Local force balance and length constraint</h2>
+<p>For nodal loading alone, write ηᵢ for an independent axial strain, Nᵢ for the integrated fiber force and N for a common tensile-positive axial multiplier. The normalized weights wᵢ sum to one. The local equations require</p><div class="eq" id="eq-6.3"><span>L wᵢ (Nᵢ − N) = 0, &nbsp; ℓ − L ∑ᵢ wᵢ ηᵢ = 0</span><a href="#eq-6.3" aria-label="Equation 6.3">(6.3)</a></div><p class="basis" data-for="6.3">Local mixed equilibrium and length constraint &nbsp;<a href="#ref-1">[1]</a> <a href="#ref-3">[3]</a></p><p>The remaining local equations balance generalized bending forces associated with the bubbles. The derivative of N ∂ℓ/∂z at fixed N already contributes NG. Adding it again as a second geometric stiffness would double count it. These equations apply to the unloaded member interior. Distributed loads require their own terms.</p></section>
+<section><h2 id="condensation">3 &nbsp; Eliminate only equilibrated internal variables</h2>
+<p>Partition the residual derivative into retained basic coordinates d and internal coordinates a (bubbles, axial strains and multiplier). Reevaluate every local iteration from the same accepted history. After local equilibrium and rank checks, solve with the internal block to obtain the condensed derivative.</p><div class="eq" id="eq-6.4"><span>Kᵦ = K<sub>dd</sub> − K<sub>da</sub> K<sub>aa</sub>⁻¹ K<sub>ad</sub></span><a href="#eq-6.4" aria-label="Equation 6.4">(6.4)</a></div><p class="basis" data-for="6.4">Schur complement with the internal variables eliminated &nbsp;<a href="#ref-4">[4]</a></p><p>Use the <a href="corotational.html#derivative">spatial transformation</a> only after condensation. A failed local solve supplies no accepted state. Equilibrium of axial forces does not impose a force-based interpolation of the bending moments.</p></section>
+<section><h2 id="check">4 &nbsp; An elastic beam with opposite end rotations</h2>
+<p>Fix the chord, use no bubbles and prescribe rotations θ and −θ about local z. The cubic field reduces to v/L = θξ(1 − ξ). Integrating (1 − 2ξ)² gives 1/3. For this symmetric linear section the axial strain and force are constant.</p><div class="eq" id="eq-6.5"><span>η = θ²/6, &nbsp; N = EA θ²/6</span><a href="#eq-6.5" aria-label="Equation 6.5">(6.5)</a></div><p class="basis" data-for="6.5">Derived polynomial check with opposite end rotations &nbsp;<a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></p><p>For θ = 0.012 rad and EA = 800 MN, the first check gives 19.2 kN in tension. Then enable three bubbles in each plane. Check the weighted extension and differentiate the re-equilibrated force from the same parent. The second test allows a different centerline.</p><pre><code class="python">import numpy as np
+from structdesignpy import fiber
+
+yz = np.array([[-.1,-.05], [-.1,.05],
+               [ .1,-.05], [ .1,.05]])
+layout = fiber.FiberLayout3D(
+    (&quot;a&quot;,&quot;b&quot;,&quot;c&quot;,&quot;d&quot;), np.arange(4, dtype=np.int64),
+    yz, np.full(4, .001), np.zeros(4, dtype=np.int64)
+)
+from structdesignpy.core.kinematics.spatial import NodePose3D
+from structdesignpy.elements.frame3d import ReferenceFrame3D
+
+E, L = 200e9, 2.
+sec = fiber.AmbientFiberSection(
+    layout, (fiber.LinearElasticMaterial(E),)
+)
+frame = ReferenceFrame3D.from_endpoints((0,0,0), (L,0,0))
+i = NodePose3D.initial(frame.origin_m)
+j = NodePose3D.initial(frame.end_m)
+def make(n):
+    return fiber.FiberBowingFrame3D(
+        &quot;bow&quot;, frame, sec, 1e6, force_scale_N=8e5,
+        strain_scale=.001, bubbles=n
+    )
+
+def solve(m, parent, theta):
+    a = i.trial([0,0,0], [0,0, theta])
+    b = j.trial([0,0,0], [0,0,-theta])
+    return m.evaluate(parent, a, b)
+
+t = .012
+m = make(0)
+p = m.initialize_state()
+out = solve(m, p, t)
+EA = .004*E
+check = np.testing.assert_allclose
+check(out.basic_force[0], EA*t**2/6, rtol=1e-9)
+check(out.candidate.internal_coordinates[:7], t**2/6)
+assert p.generation == 0
+
+m = make(3)
+p = m.initialize_state()
+a = solve(m, p, t)
+u = a.candidate.internal_coordinates
+s = m.assemble_basic(p, a.basic_deformation, u)
+w = np.array([w for _, w in m.rule])
+check(L*w @ u[6:13], s.extension_m, atol=1e-12)
+assert a.local_residual_inf &lt;= 1e-10
+h = 1e-6
+def q(theta):
+    return solve(m, p, theta).basic_force
+fd = (q(t+h) - q(t-h))/(2*h)
+check(fd, a.basic_tangent[:,3] - a.basic_tangent[:,6],
+      rtol=1e-6, atol=1e-4)
+assert p.generation == 0</code></pre></section>
+
+<h2 id="sources">References</h2>
+<p>Equation numbers on this page belong to this guide. Bracketed links below each equation identify its sources. Follow a guide equation link to return. Locators in the bibliography refer to the original works.</p>
+<ol class="refs"><li id="ref-1"><a href="https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Structural_Mechanics_%28Wierzbicki%29/05%3A_Moderately_Large_Deflection_Theory_of_Beams/5.01%3A_General_Formulation">Wierzbicki, T.</a> <i>Structural Mechanics, §5.1, General Formulation</i>. Eq. (5.1.1), quadratic slope term. Here it is integrated over the chord and extended to two bending planes. <span class="backlinks">Guide equations <a href="#eq-6.1">(6.1)</a> <a href="#eq-6.2">(6.2)</a> <a href="#eq-6.3">(6.3)</a> <a href="#eq-6.5">(6.5)</a></span></li>
+<li id="ref-2"><a href="https://teachbooks.tudelft.nl/computational-modelling/structural_linear/euler_bernouilli.html">Delft University of Technology.</a> <i>Computational Modelling, §4.1, Euler–Bernoulli beam elements</i>. Hermite interpolation and second derivatives. The local sign conventions are specified here. <span class="backlinks">Guide equations <a href="#eq-6.2">(6.2)</a> <a href="#eq-6.5">(6.5)</a></span></li>
+<li id="ref-3"><a href="https://doi.org/10.1002/eqe.2865">Tarquini, Almeida &amp; Beyer (2017).</a> <i>Axially equilibrated displacement-based beam element for simulating the cyclic inelastic behaviour of RC members</i>. Earthquake Engineering &amp; Structural Dynamics 46(9), 1471–1492, §2.1 and Fig. 3. Axial equilibrium context. The mixed multiplier, bubble basis and bowing term are specific to this implementation. <span class="backlinks">Guide equations <a href="#eq-6.3">(6.3)</a></span></li>
+<li id="ref-4"><a href="https://docs.mfem.org/4.8/classmfem_1_1StaticCondensation.html">MFEM (v4.8).</a> <i>StaticCondensation class reference</i>. Detailed Description, Schur complement. Block algebra only. The eliminated variables are specified in this guide. <span class="backlinks">Guide equations <a href="#eq-6.4">(6.4)</a></span></li></ol>
+<p><a href="implementation.html#chapter-6">Source files and example versions for Chapter 6</a></p>
+<p class="scope">These checks address the stated equations only. Experimental validation is unassigned and production use is on hold.</p>
+</article>
+<footer><a href="corotational.html">‹ Previous topic</a><a href="#top">Back to top</a><a href="index.html">First topic ↑</a></footer>
+</main></div></body></html>
