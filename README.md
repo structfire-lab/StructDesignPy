@@ -34,6 +34,31 @@ The force-based element is an explicit option for ambient planar models.
 Loading histories, localization and convergence require case-specific review.
 This import check does not establish structural capacity or design suitability.
 
+## What the example checks
+
+The following check uses the ambient planar force-based element in 0.1.0rc7.
+
+```python
+from math import isclose
+from structdesignpy.verification import cantilever
+
+case = cantilever()
+assert isclose(case["tip_UY_m"], case["theory_tip_UY_m"], rel_tol=1e-10)
+assert isclose(case["base_UY_N"], 2400.0, rel_tol=1e-10)
+assert isclose(case["base_RZ_Nm"], 6400.0, rel_tol=1e-10)
+```
+
+This elastic check covers one cantilever, its reactions and its tip displacement.
+It does not establish accuracy for nonlinear response, spatial warping or fire.
+Some installed modules implement research formulations or support other
+modules internally. In source comments, “private” describes an internal
+interface. It does not change the license or imply confidentiality.
+
+## Theory Guide
+
+Open the [Theory Guide](docs/index.html) in a browser from a local checkout.
+The guide connects equations, scope, source files and executable checks.
+
 ## License and scope
 
 The original engine code is licensed under the [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0).

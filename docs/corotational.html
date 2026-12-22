@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corotational beam kinematics | StructDesignPy Theory Guide</title>
+<link rel="stylesheet" href="manual.css">
+<link rel="stylesheet" href="theory.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to topic</a>
+<header><a class="brand" href="index.html">StructDesignPy</a><span>Theory Guide</span>
+<a class="repo" href="https://github.com/structfire-lab/StructDesignPy">GitHub repository</a></header>
+<div class="layout">
+<nav aria-label="Theory contents">
+<input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">Contents</label>
+<div class="caption">Theory Guide</div>
+<div id="topics"><details><summary>1 &nbsp; Force interpolation in a planar fiber member</summary>
+<a class="topic" href="index.html">Overview</a><ol><li><a href="index.html#balance">Section resultants</a></li>
+<li><a href="index.html#work">Compatibility by virtual work</a></li>
+<li><a href="index.html#check">Triangular load on a cantilever</a></li>
+<li><a href="index.html#sources">References</a></li>
+</ol></details>
+<details><summary>2 &nbsp; Steel under load reversal</summary>
+<a class="topic" href="steel.html">Overview</a><ol><li><a href="steel.html#stress">Normalized strain and stress</a></li>
+<li><a href="steel.html#slope">Branch tangent and reversal</a></li>
+<li><a href="steel.html#check">Initial positive branch</a></li>
+<li><a href="steel.html#sources">References</a></li>
+</ol></details>
+<details><summary>3 &nbsp; Compression-only concrete</summary>
+<a class="topic" href="concrete.html">Overview</a><ol><li><a href="concrete.html#envelope">Envelope and sign</a></li>
+<li><a href="concrete.html#history">Unloading and closing</a></li>
+<li><a href="concrete.html#check">Peak and residual branch checks</a></li>
+<li><a href="concrete.html#sources">References</a></li>
+</ol></details>
+<details><summary>4 &nbsp; Biaxial fiber section response</summary>
+<a class="topic" href="section.html">Overview</a><ol><li><a href="section.html#axes">Work-conjugate signs</a></li>
+<li><a href="section.html#parent">Linearization at one accepted state</a></li>
+<li><a href="section.html#check">Check moments, virtual work and the tangent</a></li>
+<li><a href="section.html#sources">References</a></li>
+</ol></details>
+<details open><summary>5 &nbsp; Corotational beam kinematics</summary>
+<a class="topic" aria-current="page" href="corotational.html">Overview</a><ol><li><a href="corotational.html#frame">Separate rigid motion from deformation</a></li>
+<li><a href="corotational.html#strain">Reference-length interpolation</a></li>
+<li><a href="corotational.html#derivative">From basic forces to the spatial tangent</a></li>
+<li><a href="corotational.html#check">Rotate a straight beam, then bend it</a></li>
+<li><a href="corotational.html#sources">References</a></li>
+</ol></details>
+<details><summary>6 &nbsp; Bowing and axial compatibility</summary>
+<a class="topic" href="bowing.html">Overview</a><ol><li><a href="bowing.html#extension">Chord and centerline length</a></li>
+<li><a href="bowing.html#compatibility">Local force balance and length constraint</a></li>
+<li><a href="bowing.html#condensation">Eliminate only equilibrated internal variables</a></li>
+<li><a href="bowing.html#check">An elastic beam with opposite end rotations</a></li>
+<li><a href="bowing.html#sources">References</a></li>
+</ol></details>
+
+<div class="references"><b>Appendix</b>
+<a href="implementation.html#chapter-5">Source code and versions</a></div>
+</div></nav>
+<main id="main"><div class="trail"><div><a href="index.html">Theory Guide</a> &nbsp; / &nbsp; Chapter 5</div><a href="bowing.html">Next topic ›</a></div>
+<article>
+<h1>Corotational beam kinematics</h1>
+<p>A beam can rotate through a large angle without straining its fibers. To measure deformation, follow the chord and express each end rotation relative to the moving frame.</p>
+<section><h2 id="frame">1 &nbsp; Separate rigid motion from deformation</h2>
+<figure><svg viewBox="0 0 250 140" role="img" aria-label="Initial and rotated chord, with section directors at the ends">
+<g stroke="#34566e" stroke-width="1.6" fill="none"><path stroke-dasharray="5 3" d="M17 112H222"/>
+<path d="M27 92L215 33 M20 71L34 113 M208 12L222 54"/>
+<path stroke="#b14c23" d="M121 62l34 -11l-7 -2m7 2l-5 6 M121 62l-10 -29l-2 7m2 -7l6 4"/><g font-size="12" fill="#2d485d" stroke="none"><text x="8" y="94">i</text><text x="228" y="36">j</text><text x="159" y="51">x</text><text x="100" y="30">z</text><text x="80" y="128">reference</text></g></g></svg>
+<figcaption>The local x axis follows the chord. A transported director fixes the roll.</figcaption></figure><p>Use global coordinates for the following definitions. Let Xᵢ and Xⱼ be the initial endpoints and uᵢ and uⱼ their translations. Let Q₀ and Q have the reference and current local unit vectors as rows. Each Rₐ rotates a reference vector into its current position.</p><div class="eq" id="eq-5.1"><span>c = Xⱼ − Xᵢ + uⱼ − uᵢ, &nbsp; Δ = ‖c‖ − L</span><a href="#eq-5.1" aria-label="Equation 5.1">(5.1)</a></div><p class="basis" data-for="5.1">Current chord and length change &nbsp;<a href="#ref-1">[1]</a></p><p>The current local x direction is c/‖c‖. Project the average of the two rotated reference z directors onto the plane normal to x, normalize it and complete the right-handed frame. The end rotation vector is the principal rotation vector of the relative matrix</p><div class="eq" id="eq-5.2"><span>φₐ = rotvec(Q Rₐ Q₀ᵀ), &nbsp; a ∈ {i, j}</span><a href="#eq-5.2" aria-label="Equation 5.2">(5.2)</a></div><p class="basis" data-for="5.2">Implementation convention for the relative rotation &nbsp;<a href="#ref-1">[1]</a></p><p>A collapsed chord, a lost director or a relative rotation near π prevents this construction. The implementation uses reference-local arithmetic to reduce cancellation. The seven basic coordinates collect Δ followed by the two local rotation vectors. They are derived from twelve nodal components.</p></section>
+<section><h2 id="strain">2 &nbsp; Reference-length interpolation</h2>
+<p>Let ξ range from 0 at i to 1 at j. For each bending component α in {y, z}, the station curvature follows from cubic Hermite interpolation relative to the chord. The displacement-based element uses constant axial strain and a separate elastic torsion law.</p><div class="eq" id="eq-5.3"><span>κ<sub>α</sub> = [(6ξ − 4) φ<sub>iα</sub> + (6ξ − 2) φ<sub>jα</sub>] / L</span><a href="#eq-5.3" aria-label="Equation 5.3">(5.3)</a></div><p class="basis" data-for="5.3">Curvature from the two end rotations &nbsp;<a href="#ref-2">[2]</a></p><div class="eq" id="eq-5.4"><span>ε₀ = Δ/L, &nbsp; τ = (φⱼₓ − φᵢₓ)/L</span><a href="#eq-5.4" aria-label="Equation 5.4">(5.4)</a></div><p class="basis" data-for="5.4">Reference-length axial strain with a separate linear twist interpolation &nbsp;<a href="#ref-2">[2]</a> <a href="#ref-3">[3]</a></p><p>Use τ with GJ. Integrate the three <a href="section.html#axes">fiber resultants</a> with normalized Lobatto weights times L. Once sections yield differently, a constant axial strain can give different station axial forces. <a href="bowing.html#compatibility">Chapter 6</a> examines a different compatibility condition.</p></section>
+<section><h2 id="derivative">3 &nbsp; From basic forces to the spatial tangent</h2>
+<p>With d the basic deformation vector, let J be its Jacobian for an increment of spatial translations and rotation vectors. Set Hₐ to the Hessian of component dₐ in that local increment description. Write p for the basic force and Kᵦ for its derivative at fixed material history.</p><div class="eq" id="eq-5.5"><span>f = Jᵀ p, &nbsp; K<sub>chart</sub> = Jᵀ Kᵦ J + ∑ₐ pₐ Hₐ</span><a href="#eq-5.5" aria-label="Equation 5.5">(5.5)</a></div><p class="basis" data-for="5.5">Chain rule for the adopted basic coordinates &nbsp;<a href="#ref-1">[1]</a></p><p>Trial rotations multiply the current orientation on the left. If [m]× v = m × v, the code converts each diagonal end-rotation block to the spatial derivative using the current end moment m.</p><div class="eq" id="eq-5.6"><span>K<sub>rot,rot</sub> = K<sub>chart,rot,rot</sub> − [m]× / 2</span><a href="#eq-5.6" aria-label="Equation 5.6">(5.6)</a></div><p class="basis" data-for="5.6">Local derivation for left spatial increments in the code &nbsp;<a href="#ref-1">[1]</a></p><p>This correction depends on the increment convention. A symmetric matrix obtained by averaging the spatial derivative with its transpose would lose the moment transport. A derivative check must use the same rotation update as the element.</p></section>
+<section><h2 id="check">4 &nbsp; Rotate a straight beam, then bend it</h2>
+<p>The first trial translates and rotates both ends together. The second superposes a small deformation and differentiates all twelve force and moment components with respect to a spatial rotation at j. Both trials start from the virgin section histories.</p><pre><code class="python">import numpy as np
+from structdesignpy import fiber
+
+yz = np.array([[-.1,-.05], [-.1,.05],
+               [ .1,-.05], [ .1,.05]])
+layout = fiber.FiberLayout3D(
+    (&quot;a&quot;,&quot;b&quot;,&quot;c&quot;,&quot;d&quot;), np.arange(4, dtype=np.int64),
+    yz, np.full(4, .001), np.zeros(4, dtype=np.int64)
+)
+from structdesignpy.core.kinematics.spatial import NodePose3D
+from structdesignpy.elements.frame3d import ReferenceFrame3D
+
+E, L = 200e9, 2.
+sec = fiber.AmbientFiberSection(
+    layout, (fiber.LinearElasticMaterial(E),)
+)
+frame = ReferenceFrame3D.from_endpoints((0,0,0), (L,0,0))
+i = NodePose3D.initial(frame.origin_m)
+j = NodePose3D.initial(frame.end_m)
+beam = fiber.FiberCorotationalElement(frame, sec, 1e6)
+p = beam.initialize_state(&quot;beam&quot;)
+angle = .37
+shift = np.array([.1,-.1,.2])
+turn = [0.,0.,angle]
+offset = L*np.array([np.cos(angle)-1, np.sin(angle), 0.])
+a = i.trial(shift, turn)
+b = j.trial(shift+offset, turn)
+def response(node):
+    return beam.evaluate(a, node, p).spatial
+assert np.max(abs(response(b).force)) &lt; 1e-6
+
+c = b.trial([.002, .001, -.0007], [.01, .03, -.02])
+r = response(c)
+v = np.array([0.,0.,0., .2,-.3,.4])
+def force(h):
+    return response(c.trial(h*v[:3], h*v[3:])).force
+h = 1e-6
+fd = (force(h) - force(-h))/(2*h)
+np.testing.assert_allclose(
+    fd, r.tangent[:,6:] @ v, rtol=2e-6, atol=1e-4
+)
+assert p.generation == 0</code></pre></section>
+
+<h2 id="sources">References</h2>
+<p>Equation numbers on this page belong to this guide. Bracketed links below each equation identify its sources. Follow a guide equation link to return. Locators in the bibliography refer to the original works.</p>
+<ol class="refs"><li id="ref-1"><a href="https://doi.org/10.1016/0045-7825(90)90106-V">Crisfield, M. A. (1990).</a> <i>A consistent co-rotational formulation for non-linear, three-dimensional, beam-elements</i>. Computer Methods in Applied Mechanics and Engineering 81, 131–150. Basis for consistent linearization. The director rule and spatial increment convention are implementation choices. <span class="backlinks">Guide equations <a href="#eq-5.1">(5.1)</a> <a href="#eq-5.2">(5.2)</a> <a href="#eq-5.5">(5.5)</a> <a href="#eq-5.6">(5.6)</a></span></li>
+<li id="ref-2"><a href="https://teachbooks.tudelft.nl/computational-modelling/structural_linear/euler_bernouilli.html">Delft University of Technology.</a> <i>Computational Modelling, §4.1, Euler–Bernoulli beam elements</i>. Hermite interpolation and second derivatives. The local sign conventions are specified here. <span class="backlinks">Guide equations <a href="#eq-5.3">(5.3)</a> <a href="#eq-5.4">(5.4)</a></span></li>
+<li id="ref-3"><a href="https://doi.org/10.1002/%28SICI%291096-9845%28199607%2925%3A7%3C711%3A%3AAID-EQE576%3E3.0.CO%3B2-9">Spacone, Filippou &amp; Taucer (1996).</a> <i>Fibre beam-column model for non-linear analysis of R/C frames. Part I, Formulation</i>. Earthquake Engineering &amp; Structural Dynamics 25, 711–725. Background on fiber discretization. The signs, axes and discrete tangent here follow this implementation. <span class="backlinks">Guide equations <a href="#eq-5.4">(5.4)</a></span></li></ol>
+<p><a href="implementation.html#chapter-5">Source files and example versions for Chapter 5</a></p>
+<p class="scope">These checks address the stated equations only. Experimental validation is unassigned and production use is on hold.</p>
+</article>
+<footer><a href="section.html">‹ Previous topic</a><a href="#top">Back to top</a><a href="bowing.html">Next topic ›</a></footer>
+</main></div></body></html>

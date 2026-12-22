@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steel under load reversal | StructDesignPy Theory Guide</title>
+<link rel="stylesheet" href="manual.css">
+<link rel="stylesheet" href="theory.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to topic</a>
+<header><a class="brand" href="index.html">StructDesignPy</a><span>Theory Guide</span>
+<a class="repo" href="https://github.com/structfire-lab/StructDesignPy">GitHub repository</a></header>
+<div class="layout">
+<nav aria-label="Theory contents">
+<input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">Contents</label>
+<div class="caption">Theory Guide</div>
+<div id="topics"><details><summary>1 &nbsp; Force interpolation in a planar fiber member</summary>
+<a class="topic" href="index.html">Overview</a><ol><li><a href="index.html#balance">Section resultants</a></li>
+<li><a href="index.html#work">Compatibility by virtual work</a></li>
+<li><a href="index.html#check">Triangular load on a cantilever</a></li>
+<li><a href="index.html#sources">References</a></li>
+</ol></details>
+<details open><summary>2 &nbsp; Steel under load reversal</summary>
+<a class="topic" aria-current="page" href="steel.html">Overview</a><ol><li><a href="steel.html#stress">Normalized strain and stress</a></li>
+<li><a href="steel.html#slope">Branch tangent and reversal</a></li>
+<li><a href="steel.html#check">Initial positive branch</a></li>
+<li><a href="steel.html#sources">References</a></li>
+</ol></details>
+<details><summary>3 &nbsp; Compression-only concrete</summary>
+<a class="topic" href="concrete.html">Overview</a><ol><li><a href="concrete.html#envelope">Envelope and sign</a></li>
+<li><a href="concrete.html#history">Unloading and closing</a></li>
+<li><a href="concrete.html#check">Peak and residual branch checks</a></li>
+<li><a href="concrete.html#sources">References</a></li>
+</ol></details>
+<details><summary>4 &nbsp; Biaxial fiber section response</summary>
+<a class="topic" href="section.html">Overview</a><ol><li><a href="section.html#axes">Work-conjugate signs</a></li>
+<li><a href="section.html#parent">Linearization at one accepted state</a></li>
+<li><a href="section.html#check">Check moments, virtual work and the tangent</a></li>
+<li><a href="section.html#sources">References</a></li>
+</ol></details>
+<details><summary>5 &nbsp; Corotational beam kinematics</summary>
+<a class="topic" href="corotational.html">Overview</a><ol><li><a href="corotational.html#frame">Separate rigid motion from deformation</a></li>
+<li><a href="corotational.html#strain">Reference-length interpolation</a></li>
+<li><a href="corotational.html#derivative">From basic forces to the spatial tangent</a></li>
+<li><a href="corotational.html#check">Rotate a straight beam, then bend it</a></li>
+<li><a href="corotational.html#sources">References</a></li>
+</ol></details>
+<details><summary>6 &nbsp; Bowing and axial compatibility</summary>
+<a class="topic" href="bowing.html">Overview</a><ol><li><a href="bowing.html#extension">Chord and centerline length</a></li>
+<li><a href="bowing.html#compatibility">Local force balance and length constraint</a></li>
+<li><a href="bowing.html#condensation">Eliminate only equilibrated internal variables</a></li>
+<li><a href="bowing.html#check">An elastic beam with opposite end rotations</a></li>
+<li><a href="bowing.html#sources">References</a></li>
+</ol></details>
+
+<div class="references"><b>Appendix</b>
+<a href="implementation.html#chapter-2">Source code and versions</a></div>
+</div></nav>
+<main id="main"><div class="trail"><div><a href="index.html">Theory Guide</a> &nbsp; / &nbsp; Chapter 2</div><a href="concrete.html">Next topic ›</a></div>
+<article>
+<h1>Steel under load reversal</h1>
+<p>The ambient Menegotto–Pinto model joins the elastic and hardening asymptotes with a smooth transition. The model starts with zero stress.</p>
+<section><h2 id="stress">1 &nbsp; Normalized strain and stress</h2>
+<p>Let (εᵣ, σᵣ) be the reversal point, ε₀ the strain at the intersection of the asymptotes, E the elastic modulus in Pa and b the hardening ratio. Put Δε = ε − εᵣ. For a nonzero branch span define</p><div class="eq" id="eq-2.1"><span>u = Δε / (ε₀ − εᵣ), &nbsp; h = (1 + |u|<sup>R</sup>)<sup>−1/R</sup></span><a href="#eq-2.1" aria-label="Equation 2.1">(2.1)</a></div><p class="basis" data-for="2.1">Normalized branch coordinate &nbsp;<a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></p><div class="eq" id="eq-2.2"><span>σ = σᵣ + E Δε [b + (1 − b) h]</span><a href="#eq-2.2" aria-label="Equation 2.2">(2.2)</a></div><p class="basis" data-for="2.2">Reversal branch &nbsp;<a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></p><p>The approach to the second asymptote depends on the transition radius R. The implementation evaluates powers through logarithms to avoid large intermediate values.</p></section>
+<section><h2 id="slope">2 &nbsp; Branch tangent and reversal</h2>
+<p>On a fixed branch the derivative of u h with respect to u is h raised to the power R + 1. Use the updated branch parameters at a reversal.</p><div class="eq" id="eq-2.3"><span>E<sub>t</sub> = E [b + (1 − b) h<sup>R+1</sup>]</span><a href="#eq-2.3" aria-label="Equation 2.3">(2.3)</a></div><p class="basis" data-for="2.3">Derived at fixed branch parameters &nbsp;<a href="#ref-2">[2]</a></p><div class="eq" id="eq-2.4"><span>R = R₀ [1 − c₁ d / (c₂ + d)]</span><a href="#eq-2.4" aria-label="Equation 2.4">(2.4)</a></div><p class="basis" data-for="2.4">Curvature evolution in code notation &nbsp;<a href="#ref-2">[2]</a></p><p>The dimensionless excursion d is the distance from the stored directional extreme to ε₀ divided by yield strain. Directional gains may shift the intersection at a reversal. Initial stress other than zero is rejected. A comparison of restoring force alone cannot verify all branch histories.</p></section>
+<section><h2 id="check">3 &nbsp; Initial positive branch</h2>
+<pre><code class="python">import numpy as np
+from structdesignpy.fiber import SteelMenegottoPinto
+
+law = SteelMenegottoPinto(200e9, 300e6, .01)
+parent = law.initialize(np.array([1]))
+trial = law.evaluate(parent, np.array([.0015]))
+h = 2**(-1/20)
+np.testing.assert_allclose(trial.stress_Pa, [300e6 * (.01 + .99*h)])
+np.testing.assert_allclose(trial.tangent_Pa, [200e9 * (.01 + .99*h**21)])</code></pre></section>
+
+<h2 id="sources">References</h2>
+<p>Equation numbers on this page belong to this guide. Bracketed links below each equation identify its sources. Follow a guide equation link to return. Locators in the bibliography refer to the original works.</p>
+<ol class="refs"><li id="ref-1"><a href="https://doi.org/10.5169/seals-13741">Menegotto &amp; Pinto (1973).</a> <i>Method of analysis for cyclically loaded R.C. plane frames including changes in geometry and non-elastic behaviour of elements under combined normal force and bending</i>. IABSE Reports 13, Fig. 2. Reversal geometry. <span class="backlinks">Guide equations <a href="#eq-2.1">(2.1)</a> <a href="#eq-2.2">(2.2)</a></span></li>
+<li id="ref-2"><a href="https://doi.org/10.1061/JMCEE7.MTENG-17314">Georgantzia et al. (2024).</a> <i>Modeling Nonlinear Stress–Strain Behavior of 6000 Series Aluminum Alloys under Cyclic Loading</i>. Journal of Materials in Civil Engineering 36(6), 04024133. Eqs. (2)–(8) supply the mathematical normalization. Aluminum calibration does not establish steel parameters. <span class="backlinks">Guide equations <a href="#eq-2.1">(2.1)</a> <a href="#eq-2.2">(2.2)</a> <a href="#eq-2.3">(2.3)</a> <a href="#eq-2.4">(2.4)</a></span></li></ol>
+<p><a href="implementation.html#chapter-2">Source files and example versions for Chapter 2</a></p>
+<p class="scope">These checks address the stated equations only. Experimental validation is unassigned and production use is on hold.</p>
+</article>
+<footer><a href="index.html">‹ Previous topic</a><a href="#top">Back to top</a><a href="concrete.html">Next topic ›</a></footer>
+</main></div></body></html>

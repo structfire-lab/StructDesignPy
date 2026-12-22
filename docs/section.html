@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biaxial fiber section response | StructDesignPy Theory Guide</title>
+<link rel="stylesheet" href="manual.css">
+<link rel="stylesheet" href="theory.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to topic</a>
+<header><a class="brand" href="index.html">StructDesignPy</a><span>Theory Guide</span>
+<a class="repo" href="https://github.com/structfire-lab/StructDesignPy">GitHub repository</a></header>
+<div class="layout">
+<nav aria-label="Theory contents">
+<input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">Contents</label>
+<div class="caption">Theory Guide</div>
+<div id="topics"><details><summary>1 &nbsp; Force interpolation in a planar fiber member</summary>
+<a class="topic" href="index.html">Overview</a><ol><li><a href="index.html#balance">Section resultants</a></li>
+<li><a href="index.html#work">Compatibility by virtual work</a></li>
+<li><a href="index.html#check">Triangular load on a cantilever</a></li>
+<li><a href="index.html#sources">References</a></li>
+</ol></details>
+<details><summary>2 &nbsp; Steel under load reversal</summary>
+<a class="topic" href="steel.html">Overview</a><ol><li><a href="steel.html#stress">Normalized strain and stress</a></li>
+<li><a href="steel.html#slope">Branch tangent and reversal</a></li>
+<li><a href="steel.html#check">Initial positive branch</a></li>
+<li><a href="steel.html#sources">References</a></li>
+</ol></details>
+<details><summary>3 &nbsp; Compression-only concrete</summary>
+<a class="topic" href="concrete.html">Overview</a><ol><li><a href="concrete.html#envelope">Envelope and sign</a></li>
+<li><a href="concrete.html#history">Unloading and closing</a></li>
+<li><a href="concrete.html#check">Peak and residual branch checks</a></li>
+<li><a href="concrete.html#sources">References</a></li>
+</ol></details>
+<details open><summary>4 &nbsp; Biaxial fiber section response</summary>
+<a class="topic" aria-current="page" href="section.html">Overview</a><ol><li><a href="section.html#axes">Work-conjugate signs</a></li>
+<li><a href="section.html#parent">Linearization at one accepted state</a></li>
+<li><a href="section.html#check">Check moments, virtual work and the tangent</a></li>
+<li><a href="section.html#sources">References</a></li>
+</ol></details>
+<details><summary>5 &nbsp; Corotational beam kinematics</summary>
+<a class="topic" href="corotational.html">Overview</a><ol><li><a href="corotational.html#frame">Separate rigid motion from deformation</a></li>
+<li><a href="corotational.html#strain">Reference-length interpolation</a></li>
+<li><a href="corotational.html#derivative">From basic forces to the spatial tangent</a></li>
+<li><a href="corotational.html#check">Rotate a straight beam, then bend it</a></li>
+<li><a href="corotational.html#sources">References</a></li>
+</ol></details>
+<details><summary>6 &nbsp; Bowing and axial compatibility</summary>
+<a class="topic" href="bowing.html">Overview</a><ol><li><a href="bowing.html#extension">Chord and centerline length</a></li>
+<li><a href="bowing.html#compatibility">Local force balance and length constraint</a></li>
+<li><a href="bowing.html#condensation">Eliminate only equilibrated internal variables</a></li>
+<li><a href="bowing.html#check">An elastic beam with opposite end rotations</a></li>
+<li><a href="bowing.html#sources">References</a></li>
+</ol></details>
+
+<div class="references"><b>Appendix</b>
+<a href="implementation.html#chapter-4">Source code and versions</a></div>
+</div></nav>
+<main id="main"><div class="trail"><div><a href="index.html">Theory Guide</a> &nbsp; / &nbsp; Chapter 4</div><a href="corotational.html">Next topic ›</a></div>
+<article>
+<h1>Biaxial fiber section response</h1>
+<p>How does yielding at one side of a section change axial and bending stiffness? Start with the signed fiber coordinates and keep the same material history throughout a tangent check.</p>
+<section><h2 id="axes">1 &nbsp; Work-conjugate signs</h2>
+<p>The local x axis follows the member. Measure each pair (yᵢ, zᵢ) from the chosen reference axis in meters. Use positive axial tension and the section deformation vector e = [ε₀, κᵧ, κ<sub>z</sub>]ᵀ. Each fiber provides one uniaxial strain.</p><div class="eq" id="eq-4.1"><span>bᵢ = [1, zᵢ, −yᵢ], &nbsp; εᵢ = bᵢ e</span><a href="#eq-4.1" aria-label="Equation 4.1">(4.1)</a></div><p class="basis" data-for="4.1">Plane sections in local y and z coordinates &nbsp;<a href="#ref-1">[1]</a></p><div class="eq" id="eq-4.2"><span>q = [N, Mᵧ, M<sub>z</sub>]ᵀ = ∑ᵢ Aᵢ bᵢᵀ σᵢ</span><a href="#eq-4.2" aria-label="Equation 4.2">(4.2)</a></div><p class="basis" data-for="4.2">Derived by virtual work with the indicated signs &nbsp;<a href="#ref-1">[1]</a></p><p>The moments in N·m follow from virtual work. Positive axial force at positive y produces negative M<sub>z</sub>. These point fibers do not supply torsional rigidity. The member specifies that separately.</p></section>
+<section><h2 id="parent">2 &nbsp; Linearization at one accepted state</h2>
+<p>Evaluate every trial from the same parent material blocks, preserving their identities and point order. At a smooth point on the active branch let Eᵢᵗ be the derivative of trial stress with respect to fiber strain.</p><div class="eq" id="eq-4.3"><span>Kₛ = ∂q/∂e = ∑ᵢ Aᵢ Eᵢᵗ bᵢᵀ bᵢ</span><a href="#eq-4.3" aria-label="Equation 4.3">(4.3)</a></div><p class="basis" data-for="4.3">Derivative at fixed committed history &nbsp;<a href="#ref-1">[1]</a></p><p>Yielding on one side changes the stiffness-weighted centroid. Do not discard coupling terms merely because the area centroid lies at the origin. For the example’s virgin bilinear law with elastic modulus E and plastic hardening modulus H, consistency during active flow gives the branch slope</p><div class="eq" id="eq-4.4"><span>Eᵗ = E H / (E + H)</span><a href="#eq-4.4" aria-label="Equation 4.4">(4.4)</a></div><p class="basis" data-for="4.4">Linear kinematic hardening during plastic flow &nbsp;<a href="#ref-2">[2]</a></p><p>Elastic unloading uses E. At exact yield, a two-sided difference can sample two branches. A singular tangent can occur when the effective fiber positions cannot span the requested modes.</p></section>
+<section><h2 id="check">3 &nbsp; Check moments, virtual work and the tangent</h2>
+<p>Two of four fibers exceed first yield. Verify the signed sums without using the section assembly routine, then compare the tangent with a centered difference. Neither perturbed trial advances the parent.</p><pre><code class="python">import numpy as np
+from structdesignpy import fiber
+
+yz = np.array([[-.1,-.05], [-.1,.05],
+               [ .1,-.05], [ .1,.05]])
+layout = fiber.FiberLayout3D(
+    (&quot;a&quot;,&quot;b&quot;,&quot;c&quot;,&quot;d&quot;), np.arange(4, dtype=np.int64),
+    yz, np.full(4, .001), np.zeros(4, dtype=np.int64)
+)
+law = fiber.SteelBilinearKinematic(200e9, 250e6, 2e9)
+sec = fiber.AmbientFiberSection(layout, (law,))
+p = sec.initialize()
+e = np.array([.00075, .004, .009])
+a = sec.evaluate(p, e)
+y, z = yz.T
+eps = e[0] + z*e[1] - y*e[2]
+np.testing.assert_allclose(a.strain, eps)
+assert np.count_nonzero(abs(eps) &gt; .00125) == 2
+f = .001*a.stress_Pa
+np.testing.assert_allclose(
+    a.force_basic, [f.sum(), z @ f, -y @ f]
+)
+v = np.array([.8, -4., 3.])
+h = 1e-8
+def q(x):
+    return sec.evaluate(p, x).force_basic
+fd = (q(e+h*v) - q(e-h*v))/(2*h)
+np.testing.assert_allclose(fd, a.tangent_basic @ v, rtol=1e-7)
+np.testing.assert_allclose(
+    v @ a.force_basic, (v[0]+z*v[1]-y*v[2]) @ f
+)
+assert p.generation == 0 and a.trial.generation == 1</code></pre></section>
+
+<h2 id="sources">References</h2>
+<p>Equation numbers on this page belong to this guide. Bracketed links below each equation identify its sources. Follow a guide equation link to return. Locators in the bibliography refer to the original works.</p>
+<ol class="refs"><li id="ref-1"><a href="https://doi.org/10.1002/%28SICI%291096-9845%28199607%2925%3A7%3C711%3A%3AAID-EQE576%3E3.0.CO%3B2-9">Spacone, Filippou &amp; Taucer (1996).</a> <i>Fibre beam-column model for non-linear analysis of R/C frames. Part I, Formulation</i>. Earthquake Engineering &amp; Structural Dynamics 25, 711–725. Background on fiber discretization. The signs, axes and discrete tangent here follow this implementation. <span class="backlinks">Guide equations <a href="#eq-4.1">(4.1)</a> <a href="#eq-4.2">(4.2)</a> <a href="#eq-4.3">(4.3)</a></span></li>
+<li id="ref-2">Yaw, L. L. (2017). <i>Nonlinear Static — 1D Plasticity — Isotropic and Kinematic Hardening</i>. Walla Walla University, January 18 draft, §3.1, Eq. (3.11). Set the isotropic hardening derivative to zero. <span class="backlinks">Guide equations <a href="#eq-4.4">(4.4)</a></span></li></ol>
+<p><a href="implementation.html#chapter-4">Source files and example versions for Chapter 4</a></p>
+<p class="scope">These checks address the stated equations only. Experimental validation is unassigned and production use is on hold.</p>
+</article>
+<footer><a href="concrete.html">‹ Previous topic</a><a href="#top">Back to top</a><a href="corotational.html">Next topic ›</a></footer>
+</main></div></body></html>

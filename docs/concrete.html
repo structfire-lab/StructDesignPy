@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compression-only concrete | StructDesignPy Theory Guide</title>
+<link rel="stylesheet" href="manual.css">
+<link rel="stylesheet" href="theory.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to topic</a>
+<header><a class="brand" href="index.html">StructDesignPy</a><span>Theory Guide</span>
+<a class="repo" href="https://github.com/structfire-lab/StructDesignPy">GitHub repository</a></header>
+<div class="layout">
+<nav aria-label="Theory contents">
+<input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">Contents</label>
+<div class="caption">Theory Guide</div>
+<div id="topics"><details><summary>1 &nbsp; Force interpolation in a planar fiber member</summary>
+<a class="topic" href="index.html">Overview</a><ol><li><a href="index.html#balance">Section resultants</a></li>
+<li><a href="index.html#work">Compatibility by virtual work</a></li>
+<li><a href="index.html#check">Triangular load on a cantilever</a></li>
+<li><a href="index.html#sources">References</a></li>
+</ol></details>
+<details><summary>2 &nbsp; Steel under load reversal</summary>
+<a class="topic" href="steel.html">Overview</a><ol><li><a href="steel.html#stress">Normalized strain and stress</a></li>
+<li><a href="steel.html#slope">Branch tangent and reversal</a></li>
+<li><a href="steel.html#check">Initial positive branch</a></li>
+<li><a href="steel.html#sources">References</a></li>
+</ol></details>
+<details open><summary>3 &nbsp; Compression-only concrete</summary>
+<a class="topic" aria-current="page" href="concrete.html">Overview</a><ol><li><a href="concrete.html#envelope">Envelope and sign</a></li>
+<li><a href="concrete.html#history">Unloading and closing</a></li>
+<li><a href="concrete.html#check">Peak and residual branch checks</a></li>
+<li><a href="concrete.html#sources">References</a></li>
+</ol></details>
+<details><summary>4 &nbsp; Biaxial fiber section response</summary>
+<a class="topic" href="section.html">Overview</a><ol><li><a href="section.html#axes">Work-conjugate signs</a></li>
+<li><a href="section.html#parent">Linearization at one accepted state</a></li>
+<li><a href="section.html#check">Check moments, virtual work and the tangent</a></li>
+<li><a href="section.html#sources">References</a></li>
+</ol></details>
+<details><summary>5 &nbsp; Corotational beam kinematics</summary>
+<a class="topic" href="corotational.html">Overview</a><ol><li><a href="corotational.html#frame">Separate rigid motion from deformation</a></li>
+<li><a href="corotational.html#strain">Reference-length interpolation</a></li>
+<li><a href="corotational.html#derivative">From basic forces to the spatial tangent</a></li>
+<li><a href="corotational.html#check">Rotate a straight beam, then bend it</a></li>
+<li><a href="corotational.html#sources">References</a></li>
+</ol></details>
+<details><summary>6 &nbsp; Bowing and axial compatibility</summary>
+<a class="topic" href="bowing.html">Overview</a><ol><li><a href="bowing.html#extension">Chord and centerline length</a></li>
+<li><a href="bowing.html#compatibility">Local force balance and length constraint</a></li>
+<li><a href="bowing.html#condensation">Eliminate only equilibrated internal variables</a></li>
+<li><a href="bowing.html#check">An elastic beam with opposite end rotations</a></li>
+<li><a href="bowing.html#sources">References</a></li>
+</ol></details>
+
+<div class="references"><b>Appendix</b>
+<a href="implementation.html#chapter-3">Source code and versions</a></div>
+</div></nav>
+<main id="main"><div class="trail"><div><a href="index.html">Theory Guide</a> &nbsp; / &nbsp; Chapter 3</div><a href="section.html">Next topic ›</a></div>
+<article>
+<h1>Compression-only concrete</h1>
+<p>The ambient Kent–Scott–Park model takes a signed peak and a residual endpoint as inputs. Assign parameters separately for each core or cover region.</p>
+<section><h2 id="envelope">1 &nbsp; Envelope and sign</h2>
+<p>Compressive strain and stress are negative. Let p be the peak strain, f the peak stress, t the terminal strain and g the residual stress. The ordering is t &lt; p &lt; 0 and f ≤ g ≤ 0. Set r = ε/p.</p><div class="eq" id="eq-3.1"><span>σ = f r (2 − r) &nbsp; for p &lt; ε ≤ 0</span><a href="#eq-3.1" aria-label="Equation 3.1">(3.1)</a></div><p class="basis" data-for="3.1">Ascending envelope &nbsp;<a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></p><div class="eq" id="eq-3.2"><span>σ = f + (g − f)(ε − p)/(t − p) &nbsp; for t &lt; ε ≤ p</span><a href="#eq-3.2" aria-label="Equation 3.2">(3.2)</a></div><p class="basis" data-for="3.2">Descending envelope &nbsp;<a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></p><p>The stress stays at g beyond t in compression. On the rising branch the initial tangent is 2f/p. At p the implementation selects the descending tangent. At t the tangent is zero. Tension carries no stress.</p></section>
+<section><h2 id="history">2 &nbsp; Unloading and closing</h2>
+<p>The history records the most compressive strain εₘ. The offset calculation uses η = max(εₘ, t)/p. The code selects the normalized plastic offset according to</p><div class="eq" id="eq-3.3"><span>ε<sub>off</sub>/p = 0.145η² + 0.13η &nbsp; for η &lt; 2</span><a href="#eq-3.3" aria-label="Equation 3.3">(3.3)</a></div><p class="basis" data-for="3.3">Offset below the breakpoint &nbsp;<a href="#ref-3">[3]</a> <a href="#ref-4">[4]</a></p><div class="eq" id="eq-3.4"><span>ε<sub>off</sub>/p = 0.707(η − 2) + 0.834 &nbsp; for η ≥ 2</span><a href="#eq-3.4" aria-label="Equation 3.4">(3.4)</a></div><p class="basis" data-for="3.4">Offset at and above the breakpoint &nbsp;<a href="#ref-3">[3]</a> <a href="#ref-4">[4]</a></p><p>The return line starts at the minimum point. Its slope is capped by the initial modulus. When the cap governs, the zero-stress intercept is recomputed. The stress remains zero on the open side. No confining pressure or tensile softening is inferred.</p></section>
+<section><h2 id="check">3 &nbsp; Peak and residual branch checks</h2>
+<pre><code class="python">import numpy as np
+from structdesignpy.fiber import ConcreteKentScottPark
+
+law = ConcreteKentScottPark(-30e6, -.002, -6e6, -.006)
+parent = law.initialize(np.arange(4))
+trial = law.evaluate(parent, np.array([-.001, -.002, -.006, .001]))
+np.testing.assert_allclose(trial.stress_Pa, [-22.5e6, -30e6, -6e6, 0.])
+np.testing.assert_allclose(trial.tangent_Pa, [15e9, -6e9, 0., 0.])
+reopen = law.evaluate(trial.trial, np.zeros(4))
+np.testing.assert_allclose(reopen.stress_Pa, 0.)</code></pre></section>
+
+<h2 id="sources">References</h2>
+<p>Equation numbers on this page belong to this guide. Bracketed links below each equation identify its sources. Follow a guide equation link to return. Locators in the bibliography refer to the original works.</p>
+<ol class="refs"><li id="ref-1"><a href="https://doi.org/10.1061/JSDEAG.0002957">Kent &amp; Park (1971).</a> <i>Flexural Members with Confined Concrete</i>. Fig. 3. Envelope shape. <span class="backlinks">Guide equations <a href="#eq-3.1">(3.1)</a> <a href="#eq-3.2">(3.2)</a></span></li>
+<li id="ref-2"><a href="https://www.concrete.org/publications/internationalconcreteabstractsportal/m/details/id/10875">Scott, Park &amp; Priestley (1982).</a> <i>Stress-Strain Behavior of Concrete Confined by Overlapping Hoops at Low and High Strain Rates</i>. ACI Journal. Eqs. (1)–(2). Envelope context. Strengths and strain limits here are inputs. <span class="backlinks">Guide equations <a href="#eq-3.1">(3.1)</a> <a href="#eq-3.2">(3.2)</a></span></li>
+<li id="ref-3"><a href="https://doi.org/10.1061/JSDEAG.0002424">Karsan &amp; Jirsa (1969).</a> <i>Behavior of Concrete Under Compressive Loadings</i>. Experimental background on unloading and reloading. <span class="backlinks">Guide equations <a href="#eq-3.3">(3.3)</a> <a href="#eq-3.4">(3.4)</a></span></li>
+<li id="ref-4"><a href="https://nehrpsearch.nist.gov/article/PB94-117629/XAB">Taucer, Spacone &amp; Filippou (1991).</a> <i>Fiber Beam-Column Element for Seismic Response Analysis of Reinforced Concrete Structures</i>. UCB/EERC-91/17, Eqs. (3.19)–(3.20) and Fig. 3.5. The slope cap and endpoint tangents are implementation choices. <span class="backlinks">Guide equations <a href="#eq-3.3">(3.3)</a> <a href="#eq-3.4">(3.4)</a></span></li></ol>
+<p><a href="implementation.html#chapter-3">Source files and example versions for Chapter 3</a></p>
+<p class="scope">These checks address the stated equations only. Experimental validation is unassigned and production use is on hold.</p>
+</article>
+<footer><a href="steel.html">‹ Previous topic</a><a href="#top">Back to top</a><a href="section.html">Next topic ›</a></footer>
+</main></div></body></html>
