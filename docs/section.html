@@ -6,11 +6,12 @@
 <title>Biaxial fiber section response | StructDesignPy Theory Guide</title>
 <link rel="stylesheet" href="manual.css">
 <link rel="stylesheet" href="theory.css">
+<link rel="alternate" hreflang="ko" href="ko/section.html">
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to topic</a>
 <header><a class="brand" href="index.html">StructDesignPy</a><span>Theory Guide</span>
-<a class="repo" href="https://github.com/structfire-lab/StructDesignPy">GitHub repository</a></header>
+<a class="repo" href="https://github.com/structfire-lab/StructDesignPy">GitHub repository</a><a id="language" hreflang="ko" lang="ko" href="ko/section.html">한국어</a></header>
 <div class="layout">
 <nav aria-label="Theory contents">
 <input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">Contents</label>
@@ -52,6 +53,34 @@
 <li><a href="bowing.html#condensation">Eliminate only equilibrated internal variables</a></li>
 <li><a href="bowing.html#check">An elastic beam with opposite end rotations</a></li>
 <li><a href="bowing.html#sources">References</a></li>
+</ol></details>
+<details><summary>7 &nbsp; Member axes and end forces</summary>
+<a class="topic" href="axes.html">Overview</a><ol><li><a href="axes.html#frame">Axes from two nodes and a direction</a></li>
+<li><a href="axes.html#transform">Change of axes</a></li>
+<li><a href="axes.html#signs">Freedoms and signs</a></li>
+<li><a href="axes.html#check">Axes of a beam, a column and a brace</a></li>
+<li><a href="axes.html#sources">References</a></li>
+</ol></details>
+<details><summary>8 &nbsp; Virtual work, assembly and constraints</summary>
+<a class="topic" href="assembly.html">Overview</a><ol><li><a href="assembly.html#work">Weak form of equilibrium</a></li>
+<li><a href="assembly.html#interpolation">Interpolation and tangent</a></li>
+<li><a href="assembly.html#reduction">Assembly and constraints</a></li>
+<li><a href="assembly.html#check">A beam with a rigid arm</a></li>
+<li><a href="assembly.html#sources">References</a></li>
+</ol></details>
+<details><summary>9 &nbsp; Linear beam element</summary>
+<a class="topic" href="linear.html">Overview</a><ol><li><a href="linear.html#range">Assumptions</a></li>
+<li><a href="linear.html#stiffness">Stiffness</a></li>
+<li><a href="linear.html#load">Member loads</a></li>
+<li><a href="linear.html#check">Cantilever under a uniform load</a></li>
+<li><a href="linear.html#sources">References</a></li>
+</ol></details>
+<details><summary>10 &nbsp; Linear buckling and natural frequencies</summary>
+<a class="topic" href="stability.html">Overview</a><ol><li><a href="stability.html#geometric">Geometric stiffness and buckling</a></li>
+<li><a href="stability.html#frequency">Natural frequencies</a></li>
+<li><a href="stability.html#participation">Mass that takes part in ground motion</a></li>
+<li><a href="stability.html#check">Buckling load and frequency of a cantilever</a></li>
+<li><a href="stability.html#sources">References</a></li>
 </ol></details>
 
 <div class="references"><b>Verification</b><a href="verification.html#ch-4">Checks for this chapter</a><b>Appendix</b>
@@ -107,4 +136,12 @@ assert p.generation == 0 and a.trial.generation == 1</code></pre></section>
 <p class="scope">These checks address the stated equations only. Experimental validation is unassigned and production use is on hold.</p>
 </article>
 <footer><a href="concrete.html">‹ Previous topic</a><a href="#top">Back to top</a><a href="corotational.html">Next topic ›</a></footer>
-</main></div></body></html>
+</main></div><script>
+(function () {
+  const link = document.getElementById("language");
+  const target = link.getAttribute("href");
+  function sync() { link.href = target + location.hash; }
+  sync();
+  window.addEventListener("hashchange", sync);
+})();
+</script></body></html>

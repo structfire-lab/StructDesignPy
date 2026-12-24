@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>압축만 받는 콘크리트 | StructDesignPy 이론 매뉴얼</title>
+<link rel="stylesheet" href="../manual.css">
+<link rel="stylesheet" href="../theory.css">
+<link rel="alternate" hreflang="en" href="../concrete.html">
+</head>
+<body id="top">
+<a class="skip" href="#main">본문으로</a>
+<header><a class="brand" href="index.html">StructDesignPy</a><span>이론 매뉴얼</span>
+<a class="repo" href="https://github.com/structfire-lab/StructDesignPy">GitHub 저장소</a><a id="language" hreflang="en" lang="en" href="../concrete.html">English</a></header>
+<div class="layout">
+<nav aria-label="이론 목차">
+<input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">목차</label>
+<div class="caption">이론 매뉴얼</div>
+<div id="topics"><details><summary>1 &nbsp; 평면 파이버 부재의 힘 보간</summary>
+<a class="topic" href="index.html">개요</a><ol><li><a href="index.html#balance">단면력</a></li>
+<li><a href="index.html#work">가상일로 구한 적합조건</a></li>
+<li><a href="index.html#check">삼각형 하중을 받는 캔틸레버</a></li>
+<li><a href="index.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>2 &nbsp; 하중 방향이 바뀌는 강재</summary>
+<a class="topic" href="steel.html">개요</a><ol><li><a href="steel.html#stress">정규화한 변형률과 응력</a></li>
+<li><a href="steel.html#slope">가지의 접선과 방향 전환</a></li>
+<li><a href="steel.html#check">처음 인장 방향으로 재하한 가지</a></li>
+<li><a href="steel.html#sources">참고문헌</a></li>
+</ol></details>
+<details open><summary>3 &nbsp; 압축만 받는 콘크리트</summary>
+<a class="topic" aria-current="page" href="concrete.html">개요</a><ol><li><a href="concrete.html#envelope">포락선과 부호</a></li>
+<li><a href="concrete.html#history">제하와 균열의 닫힘</a></li>
+<li><a href="concrete.html#check">최대점과 잔여응력 구간의 검산</a></li>
+<li><a href="concrete.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>4 &nbsp; 두 축 휨을 받는 파이버 단면</summary>
+<a class="topic" href="section.html">개요</a><ol><li><a href="section.html#axes">일이 맞는 부호</a></li>
+<li><a href="section.html#parent">확정 상태(accepted)에서의 선형화</a></li>
+<li><a href="section.html#check">모멘트, 가상일, 접선강성의 검산</a></li>
+<li><a href="section.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>5 &nbsp; 보의 Corotational 정식화</summary>
+<a class="topic" href="corotational.html">개요</a><ol><li><a href="corotational.html#frame">강체운동과 변형의 분리</a></li>
+<li><a href="corotational.html#strain">처음 길이를 기준으로 한 보간</a></li>
+<li><a href="corotational.html#derivative">기본 힘에서 공간 접선강성까지</a></li>
+<li><a href="corotational.html#check">곧은 보를 돌린 뒤 휘기</a></li>
+<li><a href="corotational.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>6 &nbsp; 보잉 효과와 축방향 적합조건</summary>
+<a class="topic" href="bowing.html">개요</a><ol><li><a href="bowing.html#extension">현의 길이와 중심선의 길이</a></li>
+<li><a href="bowing.html#compatibility">국부 힘의 평형과 길이 조건</a></li>
+<li><a href="bowing.html#condensation">평형을 맞춘 내부 변수의 소거</a></li>
+<li><a href="bowing.html#check">양 끝이 반대로 회전하는 탄성 보</a></li>
+<li><a href="bowing.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>7 &nbsp; 부재 축과 단부력의 부호</summary>
+<a class="topic" href="axes.html">개요</a><ol><li><a href="axes.html#frame">두 절점과 방향벡터로 정하는 축</a></li>
+<li><a href="axes.html#transform">좌표변환</a></li>
+<li><a href="axes.html#signs">자유도와 부호</a></li>
+<li><a href="axes.html#check">보, 기둥, 가새의 축</a></li>
+<li><a href="axes.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>8 &nbsp; 가상일, 조립, 구속</summary>
+<a class="topic" href="assembly.html">개요</a><ol><li><a href="assembly.html#work">평형의 약형</a></li>
+<li><a href="assembly.html#interpolation">보간과 접선강성</a></li>
+<li><a href="assembly.html#reduction">조립과 구속</a></li>
+<li><a href="assembly.html#check">강체 팔이 달린 보</a></li>
+<li><a href="assembly.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>9 &nbsp; 선형 보 요소</summary>
+<a class="topic" href="linear.html">개요</a><ol><li><a href="linear.html#range">가정</a></li>
+<li><a href="linear.html#stiffness">강성</a></li>
+<li><a href="linear.html#load">부재하중</a></li>
+<li><a href="linear.html#check">등분포하중을 받는 캔틸레버</a></li>
+<li><a href="linear.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>10 &nbsp; 선형 좌굴과 고유진동</summary>
+<a class="topic" href="stability.html">개요</a><ol><li><a href="stability.html#geometric">기하강성과 좌굴</a></li>
+<li><a href="stability.html#frequency">고유진동</a></li>
+<li><a href="stability.html#participation">지반운동에 대한 참여질량</a></li>
+<li><a href="stability.html#check">캔틸레버의 좌굴하중과 진동수</a></li>
+<li><a href="stability.html#sources">참고문헌</a></li>
+</ol></details>
+
+<div class="references"><b>검산</b><a href="verification.html#ch-3">이 장의 검산</a><b>부록</b>
+<a href="implementation.html#chapter-3">소스 코드와 버전</a></div>
+</div></nav>
+<main id="main"><div class="trail"><div><a href="index.html">이론 매뉴얼</a> &nbsp; / &nbsp; 제3장</div><a href="section.html">다음 항목 ›</a></div>
+<article>
+<h1>압축만 받는 콘크리트</h1>
+<p>상온용 Kent–Scott–Park 모델은 부호가 있는 최대점과 잔여응력 구간의 시작점을 입력으로 받는다. 심부와 피복의 값은 따로 준다.</p>
+<section><h2 id="envelope">1 &nbsp; 포락선과 부호</h2>
+<p>압축 변형률과 압축응력은 음이다. p는 최대응력의 변형률, f는 최대응력, t는 하강이 끝나는 변형률, g는 잔여응력이다. t &lt; p &lt; 0이고 f ≤ g ≤ 0이어야 한다. r = ε/p로 둔다.</p><div class="eq" id="eq-3.1"><span>σ = f r (2 − r) &nbsp; for p &lt; ε ≤ 0</span><a href="#eq-3.1" aria-label="식 3.1">(3.1)</a></div><p class="basis" data-for="3.1">상승 구간의 포락선 &nbsp;<a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></p><details class="symbols" data-eq="3.1" open><summary>기호와 단위 (3.1)</summary><dl><dt>σ, f</dt><dd>콘크리트 응력과 최대응력 (Pa). 압축이 음이다.</dd><dt>r, ε, p</dt><dd>변형률의 비 ε/p, 현재 변형률, 최대응력의 변형률.</dd></dl></details><div class="eq" id="eq-3.2"><span>σ = f + (g − f)(ε − p)/(t − p) &nbsp; for t &lt; ε ≤ p</span><a href="#eq-3.2" aria-label="식 3.2">(3.2)</a></div><p class="basis" data-for="3.2">하강 구간의 포락선 &nbsp;<a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></p><details class="symbols" data-eq="3.2" open><summary>기호와 단위 (3.2)</summary><dl><dt>σ, f, g</dt><dd>현재, 최대, 잔여 압축응력 (Pa).</dd><dt>ε, p, t</dt><dd>현재 변형률, 최대응력의 변형률, 하강이 끝나는 변형률. 압축이 음이다.</dd></dl></details><p>압축 변형률이 t를 넘으면 응력은 g로 유지된다. 상승 구간의 처음 접선계수는 2f/p이다. p에서는 하강 쪽 접선을 쓰고, t에서는 접선이 0이다. 인장응력은 없다.</p></section>
+<section><h2 id="history">2 &nbsp; 제하와 균열의 닫힘</h2>
+<p>이력에는 가장 큰 압축 변형률 εₘ을 저장한다. 잔류변형률은 η = max(εₘ, t)/p로 계산하며, 다음 식을 골라 쓴다.</p><div class="eq" id="eq-3.3"><span>ε<sub>off</sub>/p = 0.145η² + 0.13η &nbsp; for η &lt; 2</span><a href="#eq-3.3" aria-label="식 3.3">(3.3)</a></div><p class="basis" data-for="3.3">경계값 아래의 잔류변형률 &nbsp;<a href="#ref-3">[3]</a> <a href="#ref-4">[4]</a></p><details class="symbols" data-eq="3.3" open><summary>기호와 단위 (3.3)</summary><dl><dt>ε<sub>off</sub>, p</dt><dd>응력이 0이 되는 변형률과 최대응력의 변형률.</dd><dt>η</dt><dd>하강이 끝나는 변형률로 제한한 최대 압축 변형률을 p로 나눈 값.</dd></dl></details><div class="eq" id="eq-3.4"><span>ε<sub>off</sub>/p = 0.707(η − 2) + 0.834 &nbsp; for η ≥ 2</span><a href="#eq-3.4" aria-label="식 3.4">(3.4)</a></div><p class="basis" data-for="3.4">경계값 이상의 잔류변형률 &nbsp;<a href="#ref-3">[3]</a> <a href="#ref-4">[4]</a></p><details class="symbols" data-eq="3.4" open><summary>기호와 단위 (3.4)</summary><dl><dt>ε<sub>off</sub>, p, η</dt><dd>응력이 0이 되는 변형률, 최대응력의 변형률, 정규화한 압축 이력 max(εₘ, t)/p. 모두 무차원이다.</dd></dl></details><p>제하 직선은 압축이 가장 컸던 점에서 시작한다. 기울기는 처음 접선계수를 넘지 않는다. 이 상한에 걸리면 응력이 0이 되는 점을 다시 계산한다. 균열이 열린 쪽에서는 응력이 0이다. 구속압이나 인장연화는 고려하지 않는다.</p></section>
+<section><h2 id="check">3 &nbsp; 최대점과 잔여응력 구간의 검산</h2>
+<pre><code class="python">import numpy as np
+from structdesignpy.fiber import ConcreteKentScottPark
+
+law = ConcreteKentScottPark(-30e6, -.002, -6e6, -.006)
+parent = law.initialize(np.arange(4))
+trial = law.evaluate(parent, np.array([-.001, -.002, -.006, .001]))
+np.testing.assert_allclose(trial.stress_Pa, [-22.5e6, -30e6, -6e6, 0.])
+np.testing.assert_allclose(trial.tangent_Pa, [15e9, -6e9, 0., 0.])
+reopen = law.evaluate(trial.trial, np.zeros(4))
+np.testing.assert_allclose(reopen.stress_Pa, 0.)</code></pre></section>
+
+<h2 id="sources">참고문헌</h2>
+<p>식 번호는 이 매뉴얼의 번호이다. 식 아래 대괄호의 번호를 누르면 출처로 이동하고, 출처의 식 번호를 누르면 돌아온다. 참고문헌에 적은 쪽과 식 번호는 원문의 것이다.</p>
+<ol class="refs"><li id="ref-1"><a href="https://doi.org/10.1061/JSDEAG.0002957">Kent &amp; Park (1971).</a> <i>Flexural Members with Confined Concrete</i>. Fig. 3. 포락선의 모양. <span class="backlinks">식 <a href="#eq-3.1">(3.1)</a> <a href="#eq-3.2">(3.2)</a></span></li>
+<li id="ref-2"><a href="https://www.concrete.org/publications/internationalconcreteabstractsportal/m/details/id/10875">Scott, Park &amp; Priestley (1982).</a> <i>Stress-Strain Behavior of Concrete Confined by Overlapping Hoops at Low and High Strain Rates</i>. ACI Journal. Eqs. (1)–(2). 포락선의 배경. 강도와 변형률 한계는 사용자가 정한다. <span class="backlinks">식 <a href="#eq-3.1">(3.1)</a> <a href="#eq-3.2">(3.2)</a></span></li>
+<li id="ref-3"><a href="https://doi.org/10.1061/JSDEAG.0002424">Karsan &amp; Jirsa (1969).</a> <i>Behavior of Concrete Under Compressive Loadings</i>. 제하와 재재하의 실험적 배경. <span class="backlinks">식 <a href="#eq-3.3">(3.3)</a> <a href="#eq-3.4">(3.4)</a></span></li>
+<li id="ref-4"><a href="https://nehrpsearch.nist.gov/article/PB94-117629/XAB">Taucer, Spacone &amp; Filippou (1991).</a> <i>Fiber Beam-Column Element for Seismic Response Analysis of Reinforced Concrete Structures</i>. UCB/EERC-91/17, Eqs. (3.19)–(3.20) and Fig. 3.5. 기울기의 상한과 구간 끝의 접선은 이 프로그램에서 정한 것이다. <span class="backlinks">식 <a href="#eq-3.3">(3.3)</a> <a href="#eq-3.4">(3.4)</a></span></li></ol>
+<p><a href="implementation.html#chapter-3">제3장의 소스 파일과 예제 버전</a></p>
+<p class="scope">이 검산은 위의 식만 확인한다. 실험 검증은 지정되지 않았고 실무 사용은 보류 상태이다.</p>
+</article>
+<footer><a href="steel.html">‹ 이전 항목</a><a href="#top">맨 위로</a><a href="section.html">다음 항목 ›</a></footer>
+</main></div><script>
+(function () {
+  const link = document.getElementById("language");
+  const target = link.getAttribute("href");
+  function sync() { link.href = target + location.hash; }
+  sync();
+  window.addEventListener("hashchange", sync);
+})();
+</script></body></html>

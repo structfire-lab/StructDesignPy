@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>하중 방향이 바뀌는 강재 | StructDesignPy 이론 매뉴얼</title>
+<link rel="stylesheet" href="../manual.css">
+<link rel="stylesheet" href="../theory.css">
+<link rel="alternate" hreflang="en" href="../steel.html">
+</head>
+<body id="top">
+<a class="skip" href="#main">본문으로</a>
+<header><a class="brand" href="index.html">StructDesignPy</a><span>이론 매뉴얼</span>
+<a class="repo" href="https://github.com/structfire-lab/StructDesignPy">GitHub 저장소</a><a id="language" hreflang="en" lang="en" href="../steel.html">English</a></header>
+<div class="layout">
+<nav aria-label="이론 목차">
+<input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">목차</label>
+<div class="caption">이론 매뉴얼</div>
+<div id="topics"><details><summary>1 &nbsp; 평면 파이버 부재의 힘 보간</summary>
+<a class="topic" href="index.html">개요</a><ol><li><a href="index.html#balance">단면력</a></li>
+<li><a href="index.html#work">가상일로 구한 적합조건</a></li>
+<li><a href="index.html#check">삼각형 하중을 받는 캔틸레버</a></li>
+<li><a href="index.html#sources">참고문헌</a></li>
+</ol></details>
+<details open><summary>2 &nbsp; 하중 방향이 바뀌는 강재</summary>
+<a class="topic" aria-current="page" href="steel.html">개요</a><ol><li><a href="steel.html#stress">정규화한 변형률과 응력</a></li>
+<li><a href="steel.html#slope">가지의 접선과 방향 전환</a></li>
+<li><a href="steel.html#check">처음 인장 방향으로 재하한 가지</a></li>
+<li><a href="steel.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>3 &nbsp; 압축만 받는 콘크리트</summary>
+<a class="topic" href="concrete.html">개요</a><ol><li><a href="concrete.html#envelope">포락선과 부호</a></li>
+<li><a href="concrete.html#history">제하와 균열의 닫힘</a></li>
+<li><a href="concrete.html#check">최대점과 잔여응력 구간의 검산</a></li>
+<li><a href="concrete.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>4 &nbsp; 두 축 휨을 받는 파이버 단면</summary>
+<a class="topic" href="section.html">개요</a><ol><li><a href="section.html#axes">일이 맞는 부호</a></li>
+<li><a href="section.html#parent">확정 상태(accepted)에서의 선형화</a></li>
+<li><a href="section.html#check">모멘트, 가상일, 접선강성의 검산</a></li>
+<li><a href="section.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>5 &nbsp; 보의 Corotational 정식화</summary>
+<a class="topic" href="corotational.html">개요</a><ol><li><a href="corotational.html#frame">강체운동과 변형의 분리</a></li>
+<li><a href="corotational.html#strain">처음 길이를 기준으로 한 보간</a></li>
+<li><a href="corotational.html#derivative">기본 힘에서 공간 접선강성까지</a></li>
+<li><a href="corotational.html#check">곧은 보를 돌린 뒤 휘기</a></li>
+<li><a href="corotational.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>6 &nbsp; 보잉 효과와 축방향 적합조건</summary>
+<a class="topic" href="bowing.html">개요</a><ol><li><a href="bowing.html#extension">현의 길이와 중심선의 길이</a></li>
+<li><a href="bowing.html#compatibility">국부 힘의 평형과 길이 조건</a></li>
+<li><a href="bowing.html#condensation">평형을 맞춘 내부 변수의 소거</a></li>
+<li><a href="bowing.html#check">양 끝이 반대로 회전하는 탄성 보</a></li>
+<li><a href="bowing.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>7 &nbsp; 부재 축과 단부력의 부호</summary>
+<a class="topic" href="axes.html">개요</a><ol><li><a href="axes.html#frame">두 절점과 방향벡터로 정하는 축</a></li>
+<li><a href="axes.html#transform">좌표변환</a></li>
+<li><a href="axes.html#signs">자유도와 부호</a></li>
+<li><a href="axes.html#check">보, 기둥, 가새의 축</a></li>
+<li><a href="axes.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>8 &nbsp; 가상일, 조립, 구속</summary>
+<a class="topic" href="assembly.html">개요</a><ol><li><a href="assembly.html#work">평형의 약형</a></li>
+<li><a href="assembly.html#interpolation">보간과 접선강성</a></li>
+<li><a href="assembly.html#reduction">조립과 구속</a></li>
+<li><a href="assembly.html#check">강체 팔이 달린 보</a></li>
+<li><a href="assembly.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>9 &nbsp; 선형 보 요소</summary>
+<a class="topic" href="linear.html">개요</a><ol><li><a href="linear.html#range">가정</a></li>
+<li><a href="linear.html#stiffness">강성</a></li>
+<li><a href="linear.html#load">부재하중</a></li>
+<li><a href="linear.html#check">등분포하중을 받는 캔틸레버</a></li>
+<li><a href="linear.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>10 &nbsp; 선형 좌굴과 고유진동</summary>
+<a class="topic" href="stability.html">개요</a><ol><li><a href="stability.html#geometric">기하강성과 좌굴</a></li>
+<li><a href="stability.html#frequency">고유진동</a></li>
+<li><a href="stability.html#participation">지반운동에 대한 참여질량</a></li>
+<li><a href="stability.html#check">캔틸레버의 좌굴하중과 진동수</a></li>
+<li><a href="stability.html#sources">참고문헌</a></li>
+</ol></details>
+
+<div class="references"><b>검산</b><a href="verification.html#ch-2">이 장의 검산</a><b>부록</b>
+<a href="implementation.html#chapter-2">소스 코드와 버전</a></div>
+</div></nav>
+<main id="main"><div class="trail"><div><a href="index.html">이론 매뉴얼</a> &nbsp; / &nbsp; 제2장</div><a href="concrete.html">다음 항목 ›</a></div>
+<article>
+<h1>하중 방향이 바뀌는 강재</h1>
+<p>상온용 Menegotto–Pinto 모델은 탄성 직선과 경화 직선을 매끄러운 곡선으로 잇는다. 응력 0에서 시작한다.</p>
+<section><h2 id="stress">1 &nbsp; 정규화한 변형률과 응력</h2>
+<p>(εᵣ, σᵣ)은 하중 방향이 바뀐 점, ε₀은 두 점근선이 만나는 변형률, E는 탄성계수 (Pa), b는 경화비이다. Δε = ε − εᵣ로 둔다. 가지의 길이가 0이 아닐 때 다음과 같이 적는다.</p><div class="eq" id="eq-2.1"><span>u = Δε / (ε₀ − εᵣ), &nbsp; h = (1 + |u|<sup>R</sup>)<sup>−1/R</sup></span><a href="#eq-2.1" aria-label="식 2.1">(2.1)</a></div><p class="basis" data-for="2.1">정규화한 가지 좌표 &nbsp;<a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></p><details class="symbols" data-eq="2.1" open><summary>기호와 단위 (2.1)</summary><dl><dt>Δε, ε₀, εᵣ</dt><dd>방향이 바뀐 점에서 잰 변형률, 점근선이 만나는 변형률, 방향이 바뀐 점의 변형률.</dd><dt>u, h, R</dt><dd>정규화한 변형률, 매끄러운 전이함수, 곡률 매개변수 (무차원).</dd></dl></details><div class="eq" id="eq-2.2"><span>σ = σᵣ + E Δε [b + (1 − b) h]</span><a href="#eq-2.2" aria-label="식 2.2">(2.2)</a></div><p class="basis" data-for="2.2">방향이 바뀐 뒤의 가지 &nbsp;<a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></p><details class="symbols" data-eq="2.2" open><summary>기호와 단위 (2.2)</summary><dl><dt>σ, σᵣ, E</dt><dd>부호가 있는 응력, 방향이 바뀐 점의 응력, 탄성계수 (Pa).</dd><dt>Δε, b, h</dt><dd>방향이 바뀐 뒤의 변형률 변화, 경화비, 매끄러운 전이함수.</dd></dl></details><p>둘째 점근선에 다가가는 모양은 전이 매개변수 R이 정한다. 코드는 중간값이 지나치게 커지지 않도록 거듭제곱을 로그로 계산한다.</p></section>
+<section><h2 id="slope">2 &nbsp; 가지의 접선과 방향 전환</h2>
+<p>한 가지 안에서 u h를 u로 미분하면 h의 R + 1제곱이 된다. 방향이 바뀌면 갱신한 가지의 매개변수를 쓴다.</p><div class="eq" id="eq-2.3"><span>E<sub>t</sub> = E [b + (1 − b) h<sup>R+1</sup>]</span><a href="#eq-2.3" aria-label="식 2.3">(2.3)</a></div><p class="basis" data-for="2.3">가지의 매개변수를 고정한 미분 &nbsp;<a href="#ref-2">[2]</a></p><details class="symbols" data-eq="2.3" open><summary>기호와 단위 (2.3)</summary><dl><dt>Eₜ, E</dt><dd>현재 가지의 접선계수와 탄성계수 (Pa).</dd><dt>b, h, R</dt><dd>경화비, 전이함수, 곡률 매개변수.</dd></dl></details><div class="eq" id="eq-2.4"><span>R = R₀ [1 − c₁ d / (c₂ + d)]</span><a href="#eq-2.4" aria-label="식 2.4">(2.4)</a></div><p class="basis" data-for="2.4">코드의 기호로 적은 곡률의 변화 &nbsp;<a href="#ref-2">[2]</a></p><details class="symbols" data-eq="2.4" open><summary>기호와 단위 (2.4)</summary><dl><dt>R, R₀</dt><dd>현재와 처음의 전이 곡률 매개변수.</dd><dt>c₁, c₂, d</dt><dd>무차원 형상계수와 항복변형률로 나눈 변형률 이동량.</dd></dl></details><p>무차원 이동량 d는 저장한 방향별 극값에서 ε₀까지의 거리를 항복변형률로 나눈 값이다. 방향별 증가계수가 있으면 방향이 바뀔 때 점근선의 교점이 옮겨질 수 있다. 0이 아닌 초기 응력은 거절한다. 복원력만 비교해서는 모든 가지의 이력을 확인할 수 없다.</p></section>
+<section><h2 id="check">3 &nbsp; 처음 인장 방향으로 재하한 가지</h2>
+<pre><code class="python">import numpy as np
+from structdesignpy.fiber import SteelMenegottoPinto
+
+law = SteelMenegottoPinto(200e9, 300e6, .01)
+parent = law.initialize(np.array([1]))
+trial = law.evaluate(parent, np.array([.0015]))
+h = 2**(-1/20)
+np.testing.assert_allclose(trial.stress_Pa, [300e6 * (.01 + .99*h)])
+np.testing.assert_allclose(trial.tangent_Pa, [200e9 * (.01 + .99*h**21)])</code></pre></section>
+
+<h2 id="sources">참고문헌</h2>
+<p>식 번호는 이 매뉴얼의 번호이다. 식 아래 대괄호의 번호를 누르면 출처로 이동하고, 출처의 식 번호를 누르면 돌아온다. 참고문헌에 적은 쪽과 식 번호는 원문의 것이다.</p>
+<ol class="refs"><li id="ref-1"><a href="https://doi.org/10.5169/seals-13741">Menegotto &amp; Pinto (1973).</a> <i>Method of analysis for cyclically loaded R.C. plane frames including changes in geometry and non-elastic behaviour of elements under combined normal force and bending</i>. IABSE Reports 13, Fig. 2. 하중 방향이 바뀔 때의 기하학적 정의. <span class="backlinks">식 <a href="#eq-2.1">(2.1)</a> <a href="#eq-2.2">(2.2)</a></span></li>
+<li id="ref-2"><a href="https://doi.org/10.1061/JMCEE7.MTENG-17314">Georgantzia et al. (2024).</a> <i>Modeling Nonlinear Stress–Strain Behavior of 6000 Series Aluminum Alloys under Cyclic Loading</i>. Journal of Materials in Civil Engineering 36(6), 04024133. 식 (2)–(8)에서 정규화한 형태를 인용한다. 알루미늄에 맞춘 값은 강재 매개변수의 근거가 되지 않는다. <span class="backlinks">식 <a href="#eq-2.1">(2.1)</a> <a href="#eq-2.2">(2.2)</a> <a href="#eq-2.3">(2.3)</a> <a href="#eq-2.4">(2.4)</a></span></li></ol>
+<p><a href="implementation.html#chapter-2">제2장의 소스 파일과 예제 버전</a></p>
+<p class="scope">이 검산은 위의 식만 확인한다. 실험 검증은 지정되지 않았고 실무 사용은 보류 상태이다.</p>
+</article>
+<footer><a href="index.html">‹ 이전 항목</a><a href="#top">맨 위로</a><a href="concrete.html">다음 항목 ›</a></footer>
+</main></div><script>
+(function () {
+  const link = document.getElementById("language");
+  const target = link.getAttribute("href");
+  function sync() { link.href = target + location.hash; }
+  sync();
+  window.addEventListener("hashchange", sync);
+})();
+</script></body></html>

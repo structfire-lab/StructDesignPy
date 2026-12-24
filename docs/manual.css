@@ -76,3 +76,12 @@ th:first-child, td:first-child { text-align: left; }
   pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   .table { overflow: visible; }
 }
+
+/* Language link and Korean text. */
+header { flex-wrap: wrap; }
+header #language { font-size: 13px; padding: 2px 10px; border-left: 1px solid #858f94; font-weight: 600; }
+html[lang="ko"] body, html[lang="ko"] :is(h1,h2,h3,svg) { font-family: "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",Arial,sans-serif; }
+html[lang="ko"] :is(article p,td,dd,li,summary,h1,h2,h3) { word-break: keep-all; overflow-wrap: anywhere; }
+html[lang="ko"] article p { line-height: 1.8; }
+html[lang="ko"] :is(h1,h2) { font-weight: 600; }
+html[lang="ko"] :is(code,pre) { word-break: normal; }

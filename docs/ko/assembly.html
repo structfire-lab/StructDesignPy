@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가상일, 조립, 구속 | StructDesignPy 이론 매뉴얼</title>
+<link rel="stylesheet" href="../manual.css">
+<link rel="stylesheet" href="../theory.css">
+<link rel="alternate" hreflang="en" href="../assembly.html">
+</head>
+<body id="top">
+<a class="skip" href="#main">본문으로</a>
+<header><a class="brand" href="index.html">StructDesignPy</a><span>이론 매뉴얼</span>
+<a class="repo" href="https://github.com/structfire-lab/StructDesignPy">GitHub 저장소</a><a id="language" hreflang="en" lang="en" href="../assembly.html">English</a></header>
+<div class="layout">
+<nav aria-label="이론 목차">
+<input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">목차</label>
+<div class="caption">이론 매뉴얼</div>
+<div id="topics"><details><summary>1 &nbsp; 평면 파이버 부재의 힘 보간</summary>
+<a class="topic" href="index.html">개요</a><ol><li><a href="index.html#balance">단면력</a></li>
+<li><a href="index.html#work">가상일로 구한 적합조건</a></li>
+<li><a href="index.html#check">삼각형 하중을 받는 캔틸레버</a></li>
+<li><a href="index.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>2 &nbsp; 하중 방향이 바뀌는 강재</summary>
+<a class="topic" href="steel.html">개요</a><ol><li><a href="steel.html#stress">정규화한 변형률과 응력</a></li>
+<li><a href="steel.html#slope">가지의 접선과 방향 전환</a></li>
+<li><a href="steel.html#check">처음 인장 방향으로 재하한 가지</a></li>
+<li><a href="steel.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>3 &nbsp; 압축만 받는 콘크리트</summary>
+<a class="topic" href="concrete.html">개요</a><ol><li><a href="concrete.html#envelope">포락선과 부호</a></li>
+<li><a href="concrete.html#history">제하와 균열의 닫힘</a></li>
+<li><a href="concrete.html#check">최대점과 잔여응력 구간의 검산</a></li>
+<li><a href="concrete.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>4 &nbsp; 두 축 휨을 받는 파이버 단면</summary>
+<a class="topic" href="section.html">개요</a><ol><li><a href="section.html#axes">일이 맞는 부호</a></li>
+<li><a href="section.html#parent">확정 상태(accepted)에서의 선형화</a></li>
+<li><a href="section.html#check">모멘트, 가상일, 접선강성의 검산</a></li>
+<li><a href="section.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>5 &nbsp; 보의 Corotational 정식화</summary>
+<a class="topic" href="corotational.html">개요</a><ol><li><a href="corotational.html#frame">강체운동과 변형의 분리</a></li>
+<li><a href="corotational.html#strain">처음 길이를 기준으로 한 보간</a></li>
+<li><a href="corotational.html#derivative">기본 힘에서 공간 접선강성까지</a></li>
+<li><a href="corotational.html#check">곧은 보를 돌린 뒤 휘기</a></li>
+<li><a href="corotational.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>6 &nbsp; 보잉 효과와 축방향 적합조건</summary>
+<a class="topic" href="bowing.html">개요</a><ol><li><a href="bowing.html#extension">현의 길이와 중심선의 길이</a></li>
+<li><a href="bowing.html#compatibility">국부 힘의 평형과 길이 조건</a></li>
+<li><a href="bowing.html#condensation">평형을 맞춘 내부 변수의 소거</a></li>
+<li><a href="bowing.html#check">양 끝이 반대로 회전하는 탄성 보</a></li>
+<li><a href="bowing.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>7 &nbsp; 부재 축과 단부력의 부호</summary>
+<a class="topic" href="axes.html">개요</a><ol><li><a href="axes.html#frame">두 절점과 방향벡터로 정하는 축</a></li>
+<li><a href="axes.html#transform">좌표변환</a></li>
+<li><a href="axes.html#signs">자유도와 부호</a></li>
+<li><a href="axes.html#check">보, 기둥, 가새의 축</a></li>
+<li><a href="axes.html#sources">참고문헌</a></li>
+</ol></details>
+<details open><summary>8 &nbsp; 가상일, 조립, 구속</summary>
+<a class="topic" aria-current="page" href="assembly.html">개요</a><ol><li><a href="assembly.html#work">평형의 약형</a></li>
+<li><a href="assembly.html#interpolation">보간과 접선강성</a></li>
+<li><a href="assembly.html#reduction">조립과 구속</a></li>
+<li><a href="assembly.html#check">강체 팔이 달린 보</a></li>
+<li><a href="assembly.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>9 &nbsp; 선형 보 요소</summary>
+<a class="topic" href="linear.html">개요</a><ol><li><a href="linear.html#range">가정</a></li>
+<li><a href="linear.html#stiffness">강성</a></li>
+<li><a href="linear.html#load">부재하중</a></li>
+<li><a href="linear.html#check">등분포하중을 받는 캔틸레버</a></li>
+<li><a href="linear.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>10 &nbsp; 선형 좌굴과 고유진동</summary>
+<a class="topic" href="stability.html">개요</a><ol><li><a href="stability.html#geometric">기하강성과 좌굴</a></li>
+<li><a href="stability.html#frequency">고유진동</a></li>
+<li><a href="stability.html#participation">지반운동에 대한 참여질량</a></li>
+<li><a href="stability.html#check">캔틸레버의 좌굴하중과 진동수</a></li>
+<li><a href="stability.html#sources">참고문헌</a></li>
+</ol></details>
+
+<div class="references"><b>검산</b><a href="verification.html#ch-8">이 장의 검산</a><b>부록</b>
+<a href="implementation.html#chapter-8">소스 코드와 버전</a></div>
+</div></nav>
+<main id="main"><div class="trail"><div><a href="index.html">이론 매뉴얼</a> &nbsp; / &nbsp; 제8장</div><a href="linear.html">다음 항목 ›</a></div>
+<article>
+<h1>가상일, 조립, 구속</h1>
+<p>구조물의 평형을 유한한 수의 절점 변위로 나타내는 방법이다.</p>
+<section><h2 id="work">1 &nbsp; 평형의 약형</h2>
+<p>평형 상태에서는 임의의 가상변위에 대해 내부 가상일과 외부 가상일이 같다. 관성력은 뺐다.</p><div class="eq" id="eq-8.1"><span>∫ δεᵀ σ dV = δdᵀ f<sub>ext</sub></span><a href="#eq-8.1" aria-label="식 8.1">(8.1)</a></div><p class="basis" data-for="8.1">가상일의 원리 &nbsp;<a href="#ref-1">[1]</a></p><details class="symbols" data-eq="8.1" open><summary>기호와 단위 (8.1)</summary><dl><dt>σ, ε</dt><dd>응력 (Pa)과 변형률.</dd><dt>d, f<sub>ext</sub></dt><dd>절점 변위 (m, rad)와 절점 하중 (N, N·m).</dd><dt>δ, V</dt><dd>가상 변화량과 부피 (m³).</dd></dl></details></section>
+<section><h2 id="interpolation">2 &nbsp; 보간과 접선강성</h2>
+<p>요소 안의 변위를 절점 변위로 보간하면 변형률의 증분은 행렬 B로 나타난다. 식 (8.1)이 모든 δd에 성립하려면 내력은 다음과 같아야 한다.</p><div class="eq" id="eq-8.2"><span>dε = B dd, &nbsp; f = ∫ Bᵀ σ dV</span><a href="#eq-8.2" aria-label="식 8.2">(8.2)</a></div><p class="basis" data-for="8.2">변형률의 보간과 내력 &nbsp;<a href="#ref-1">[1]</a></p><details class="symbols" data-eq="8.2" open><summary>기호와 단위 (8.2)</summary><dl><dt>B</dt><dd>변형률과 절점 변위의 관계 (변위에는 1/m).</dd><dt>f, d</dt><dd>요소의 내력 (N, N·m)과 절점 변위 (m, rad).</dd></dl></details><div class="eq" id="eq-8.3"><span>K = ∂f/∂d = ∫ Bᵀ E<sub>t</sub> B dV + ∫ (∂Bᵀ/∂d) σ dV</span><a href="#eq-8.3" aria-label="식 8.3">(8.3)</a></div><p class="basis" data-for="8.3">재료와 기하 부분의 강성 &nbsp;<a href="#ref-1">[1]</a></p><details class="symbols" data-eq="8.3" open><summary>기호와 단위 (8.3)</summary><dl><dt>K, E<sub>t</sub></dt><dd>접선강성 (N/m 등)과 재료의 접선계수 dσ/dε (Pa).</dd><dt>B, σ, f, d</dt><dd>변형률 보간행렬, 응력 (Pa), 내력, 절점 변위.</dd></dl></details><p>첫 항은 재료의 강성이다. 둘째 항은 힘을 받는 상태에서 형상이 변하는 효과인 기하강성이다. 변형률–변위 행렬 B가 변위와 무관하면 둘째 항은 0이다. 안정성 해석에서는 작은 증분에 대해서도 초기 축력에 의한 기하강성을 고려할 수 있다.</p></section>
+<section><h2 id="reduction">3 &nbsp; 조립과 구속</h2>
+<p>요소의 힘과 강성을 전역 자유도에 더한다. 지점과 종속 변위는 독립 자유도 q로 나타내어 한 번에 없앤다. 구속력은 δu = T δq에 일을 하지 않으므로 Tᵀ를 곱하면 사라진다.</p><div class="eq" id="eq-8.4"><span>u = u₀ + T q, &nbsp; (Tᵀ K T) q = Tᵀ (F − K u₀)</span><a href="#eq-8.4" aria-label="식 8.4">(8.4)</a></div><p class="basis" data-for="8.4">종속 자유도의 소거. 선형 구속인 경우 &nbsp;<a href="#ref-2">[2]</a></p><details class="symbols" data-eq="8.4" open><summary>기호와 단위 (8.4)</summary><dl><dt>q, u</dt><dd>독립 자유도와 전체 변위 (m, rad).</dd><dt>u₀, T</dt><dd>주어진 지점 변위와 상수항 (m, rad), 종속 관계를 담은 행렬.</dd><dt>K, F</dt><dd>전역 강성 (N/m 등)과 전역 하중 (N, N·m).</dd></dl></details><p>식 (8.4)는 고정된 아핀 구속을 갖는 선형 평형식이다. 지점만 구속한 경우에는 R = K u − F의 구속 성분에서 반력을 읽는다. 강체 연결이 있으면 종속절점에서 전달되는 힘과 모멘트를 물리 지점반력에 한 번만 합산한다. 순환하거나 겹치는 구속은 거절한다.</p></section>
+<h3 id="convergence">비선형 해석의 수렴 판정</h3>
+<p>변위제어와 호장제어에서는 불평형 벡터를 자유좌표에 투영한다. 병진력에는 기준 길이를 곱하고 모멘트는 그대로 둔 뒤 기준 일로 나눈다. 이 벡터의 2-노름은 10⁻⁹ 이하여야 하며, 정규화된 제어식의 절댓값도 10⁻¹⁰ 이하여야 한다.</p>
+<p>기준 절점하중이 0이 아니면 척도를 적용한 하중의 노름과 기준 힘에 기준 길이를 곱한 값 중 작은 값을 기준 일로 쓴다. 비례 부재하중만 기준 하중으로 작용하면 기준 힘과 기준 길이의 곱을 쓴다. 결과 비교 시 두 척도를 함께 기록한다. 요소 내부의 변형 적합조건과 선형계의 해는 별도로 검사한다.</p>
+<p>응답이 민감하면 증분을 줄여 재계산한다. 두 경로가 모두 수락한 지점에서 반력과 변위를 비교하고 처음 거절된 목표값을 기록한다. <a href="https://github.com/structfire-lab/StructDesignPy/blob/c1d73c65d4b66f46bae3ac315cea3825e96e308e/src/structdesignpy/solvers/spatial_control.py">경로 제어 구현</a>에서 판정식을 확인할 수 있다.</p>
+<section><h2 id="check">4 &nbsp; 강체 팔이 달린 보</h2>
+<p>길이 6 m인 보의 끝에 0.3 m의 강체 팔을 붙이고 팔 끝에 10 kN을 아래로 준다. 보만 휘므로 처짐은 P[(L + a)³ − a³]/(3EI) = 52.0875 mm이다. 지점반력은 10 kN과 63 kN·m이다.</p><pre><code class="python">import numpy as np
+import structdesignpy as sd
+
+E, A, I, L, arm = 200e9, .01, 8e-5, 6., .3
+beam = sd.ElasticFrame2D((0, 0), (L, 0), E, A, I)
+K = beam.linear_operators().stiffness_global
+T = np.zeros((6, 3))                 # node i fixed, node j on the arm
+T[3:] = [[1, 0, 0], [0, 1, -arm], [0, 0, 1]]
+F = np.array([0., -10e3, 0.])        # load at the end of the arm
+q = np.linalg.solve(T.T @ K @ T, F)
+u = T @ q
+a = L + arm                          # only the beam bends
+tip = -10e3 * (a**3 - arm**3) / (3 * E * I)
+np.testing.assert_allclose(q[1], tip, rtol=1e-10)
+reaction = (K @ u)[:3]
+np.testing.assert_allclose(reaction, [0, 10e3, 10e3 * a],
+                           rtol=1e-10, atol=1e-6)
+np.testing.assert_allclose(q @ F, u @ K @ u, rtol=1e-10)</code></pre></section>
+
+<h2 id="sources">참고문헌</h2>
+<p>식 번호는 이 매뉴얼의 번호이다. 식 아래 대괄호의 번호를 누르면 출처로 이동하고, 출처의 식 번호를 누르면 돌아온다. 참고문헌에 적은 쪽과 식 번호는 원문의 것이다.</p>
+<ol class="refs"><li id="ref-1"><a href="https://people.duke.edu/~hpgavin/StructuralDynamics/StructuralElements.pdf">Gavin, H. P. (2020).</a> <i>Structural Element Stiffness, Mass, and Damping Matrices</i>. CEE 541 Structural Dynamics, Duke University. 식 (14), (28)–(32), 2쪽과 8–9쪽. 가상일, 변형률 보간, 탄성강성과 기하강성. <span class="backlinks">식 <a href="#eq-8.1">(8.1)</a> <a href="#eq-8.2">(8.2)</a> <a href="#eq-8.3">(8.3)</a></span></li>
+<li id="ref-2"><a href="https://doi.org/10.1007/s00466-024-02463-7">Boungard &amp; Wackerfuß (2024).</a> <i>Master–slave elimination scheme for arbitrary smooth nonlinear multi-point constraints</i>. Computational Mechanics 74, 955–992. §4.1. 선형 구속에서는 기존 소거법과 같다고 밝힌다. <span class="backlinks">식 <a href="#eq-8.4">(8.4)</a></span></li></ol>
+<p><a href="implementation.html#chapter-8">제8장의 소스 파일과 예제 버전</a></p>
+<p class="scope">이 검산은 위의 식만 확인한다. 실험 검증은 지정되지 않았고 실무 사용은 보류 상태이다.</p>
+</article>
+<footer><a href="axes.html">‹ 이전 항목</a><a href="#top">맨 위로</a><a href="linear.html">다음 항목 ›</a></footer>
+</main></div><script>
+(function () {
+  const link = document.getElementById("language");
+  const target = link.getAttribute("href");
+  function sync() { link.href = target + location.hash; }
+  sync();
+  window.addEventListener("hashchange", sync);
+})();
+</script></body></html>

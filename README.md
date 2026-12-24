@@ -57,7 +57,12 @@ interface. It does not change the license or imply confidentiality.
 ## Theory Guide
 
 Browse the [Theory Guide](https://structfire-lab.github.io/StructDesignPy/index.html) or open the [local copy](docs/index.html).
+[한국어 이론 매뉴얼](docs/ko/index.html) · [국문 검산 목록](docs/ko/verification.html)
+
 Each equation includes local symbol definitions, units and source links.
+Use the language link to switch between English and Korean at the same section.
+To check links, notation, references and examples across the two editions, run
+`python -I -B verification/check_languages.py` from the repository root.
 Use the [verification index](docs/verification.html) to find its chapter check. The appendix records the
 example environment and links to the corresponding source revision.
 

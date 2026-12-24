@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Member axes and end forces | StructDesignPy Theory Guide</title>
+<link rel="stylesheet" href="manual.css">
+<link rel="stylesheet" href="theory.css">
+<link rel="alternate" hreflang="ko" href="ko/axes.html">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to topic</a>
+<header><a class="brand" href="index.html">StructDesignPy</a><span>Theory Guide</span>
+<a class="repo" href="https://github.com/structfire-lab/StructDesignPy">GitHub repository</a><a id="language" hreflang="ko" lang="ko" href="ko/axes.html">한국어</a></header>
+<div class="layout">
+<nav aria-label="Theory contents">
+<input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">Contents</label>
+<div class="caption">Theory Guide</div>
+<div id="topics"><details><summary>1 &nbsp; Force interpolation in a planar fiber member</summary>
+<a class="topic" href="index.html">Overview</a><ol><li><a href="index.html#balance">Section resultants</a></li>
+<li><a href="index.html#work">Compatibility by virtual work</a></li>
+<li><a href="index.html#check">Triangular load on a cantilever</a></li>
+<li><a href="index.html#sources">References</a></li>
+</ol></details>
+<details><summary>2 &nbsp; Steel under load reversal</summary>
+<a class="topic" href="steel.html">Overview</a><ol><li><a href="steel.html#stress">Normalized strain and stress</a></li>
+<li><a href="steel.html#slope">Branch tangent and reversal</a></li>
+<li><a href="steel.html#check">Initial positive branch</a></li>
+<li><a href="steel.html#sources">References</a></li>
+</ol></details>
+<details><summary>3 &nbsp; Compression-only concrete</summary>
+<a class="topic" href="concrete.html">Overview</a><ol><li><a href="concrete.html#envelope">Envelope and sign</a></li>
+<li><a href="concrete.html#history">Unloading and closing</a></li>
+<li><a href="concrete.html#check">Peak and residual branch checks</a></li>
+<li><a href="concrete.html#sources">References</a></li>
+</ol></details>
+<details><summary>4 &nbsp; Biaxial fiber section response</summary>
+<a class="topic" href="section.html">Overview</a><ol><li><a href="section.html#axes">Work-conjugate signs</a></li>
+<li><a href="section.html#parent">Linearization at one accepted state</a></li>
+<li><a href="section.html#check">Check moments, virtual work and the tangent</a></li>
+<li><a href="section.html#sources">References</a></li>
+</ol></details>
+<details><summary>5 &nbsp; Corotational beam kinematics</summary>
+<a class="topic" href="corotational.html">Overview</a><ol><li><a href="corotational.html#frame">Separate rigid motion from deformation</a></li>
+<li><a href="corotational.html#strain">Reference-length interpolation</a></li>
+<li><a href="corotational.html#derivative">From basic forces to the spatial tangent</a></li>
+<li><a href="corotational.html#check">Rotate a straight beam, then bend it</a></li>
+<li><a href="corotational.html#sources">References</a></li>
+</ol></details>
+<details><summary>6 &nbsp; Bowing and axial compatibility</summary>
+<a class="topic" href="bowing.html">Overview</a><ol><li><a href="bowing.html#extension">Chord and centerline length</a></li>
+<li><a href="bowing.html#compatibility">Local force balance and length constraint</a></li>
+<li><a href="bowing.html#condensation">Eliminate only equilibrated internal variables</a></li>
+<li><a href="bowing.html#check">An elastic beam with opposite end rotations</a></li>
+<li><a href="bowing.html#sources">References</a></li>
+</ol></details>
+<details open><summary>7 &nbsp; Member axes and end forces</summary>
+<a class="topic" aria-current="page" href="axes.html">Overview</a><ol><li><a href="axes.html#frame">Axes from two nodes and a direction</a></li>
+<li><a href="axes.html#transform">Change of axes</a></li>
+<li><a href="axes.html#signs">Freedoms and signs</a></li>
+<li><a href="axes.html#check">Axes of a beam, a column and a brace</a></li>
+<li><a href="axes.html#sources">References</a></li>
+</ol></details>
+<details><summary>8 &nbsp; Virtual work, assembly and constraints</summary>
+<a class="topic" href="assembly.html">Overview</a><ol><li><a href="assembly.html#work">Weak form of equilibrium</a></li>
+<li><a href="assembly.html#interpolation">Interpolation and tangent</a></li>
+<li><a href="assembly.html#reduction">Assembly and constraints</a></li>
+<li><a href="assembly.html#check">A beam with a rigid arm</a></li>
+<li><a href="assembly.html#sources">References</a></li>
+</ol></details>
+<details><summary>9 &nbsp; Linear beam element</summary>
+<a class="topic" href="linear.html">Overview</a><ol><li><a href="linear.html#range">Assumptions</a></li>
+<li><a href="linear.html#stiffness">Stiffness</a></li>
+<li><a href="linear.html#load">Member loads</a></li>
+<li><a href="linear.html#check">Cantilever under a uniform load</a></li>
+<li><a href="linear.html#sources">References</a></li>
+</ol></details>
+<details><summary>10 &nbsp; Linear buckling and natural frequencies</summary>
+<a class="topic" href="stability.html">Overview</a><ol><li><a href="stability.html#geometric">Geometric stiffness and buckling</a></li>
+<li><a href="stability.html#frequency">Natural frequencies</a></li>
+<li><a href="stability.html#participation">Mass that takes part in ground motion</a></li>
+<li><a href="stability.html#check">Buckling load and frequency of a cantilever</a></li>
+<li><a href="stability.html#sources">References</a></li>
+</ol></details>
+
+<div class="references"><b>Verification</b><a href="verification.html#ch-7">Checks for this chapter</a><b>Appendix</b>
+<a href="implementation.html#chapter-7">Source code and versions</a></div>
+</div></nav>
+<main id="main"><div class="trail"><div><a href="index.html">Theory Guide</a> &nbsp; / &nbsp; Chapter 7</div><a href="assembly.html">Next topic ›</a></div>
+<article>
+<h1>Member axes and end forces</h1>
+<p>How the member axes follow from two nodes and which end forces are positive. The other chapters use the same conventions.</p>
+<section><h2 id="frame">1 &nbsp; Axes from two nodes and a direction</h2>
+<figure><svg viewBox="0 0 250 140" role="img" aria-label="Member axes and global axes">
+<g stroke="#34566e" stroke-width="1.6" fill="none"><path d="M17 96L139 70" stroke-width="5" stroke="#c4ced5"/><path d="M14 93h6v6h-6z M136 67h6v6h-6z" fill="#34566e"/>
+<path stroke="#b14c23" d="M78 83l42 -9l-7 -2m7 2l-5 5 M78 83l-9 -42l-2 7m2 -7l5 5 M78 83l22 22l-2 -7m2 7l-7 -2"/>
+<path d="M190 96h36l-6 -3m6 3l-6 3 M190 96v-36l-3 6m3 -6l3 6 M190 96l-19 19l2 -7m-2 7l7 -2"/><g font-size="12" fill="#2d485d" stroke="none"><text x="6" y="114">i</text><text x="146" y="70">j</text><text x="116" y="92">x</text><text x="56" y="44">y</text><text x="104" y="113">z</text><text x="230" y="100">X</text><text x="186" y="55">Y</text><text x="160" y="124">Z</text><text x="178" y="136">global axes</text></g></g></svg>
+<figcaption>The member axis x runs from node i to node j.</figcaption></figure><p>Choose a nonzero vector v in the local x–z plane. If v is omitted, the default is global Z. The program switches to global X if the sine of the angle between the chord and global Z is at most 10⁻⁸. An explicit vector that close to parallel or antiparallel to the chord is rejected.</p><div class="eq" id="eq-7.1"><span>z = (v − (v·x) x) / ‖v − (v·x) x‖, &nbsp; y = z × x</span><a href="#eq-7.1" aria-label="Equation 7.1">(7.1)</a></div><p class="basis" data-for="7.1">The local y axis has the direction of v × x &nbsp;<a href="#ref-1">[1]</a></p><details class="symbols" data-eq="7.1" open><summary>Symbols and units (7.1)</summary><dl><dt>x, y, z</dt><dd>Unit vectors of the member axes.</dd><dt>v</dt><dd>Direction given by the user (<code>vecxz</code>).</dd></dl></details></section>
+<section><h2 id="transform">2 &nbsp; Change of axes</h2>
+<p>T holds the rotation with the member axes as rows, once for each group of three components. The forces use Tᵀ because the virtual work must be equal in both systems.</p><div class="eq" id="eq-7.2"><span>d = T u, &nbsp; f<sub>glb</sub> = Tᵀ f, &nbsp; K<sub>glb</sub> = Tᵀ K T</span><a href="#eq-7.2" aria-label="Equation 7.2">(7.2)</a></div><p class="basis" data-for="7.2">Displacements, forces and stiffness &nbsp;<a href="#ref-2">[2]</a></p><details class="symbols" data-eq="7.2" open><summary>Symbols and units (7.2)</summary><dl><dt>u, d</dt><dd>End displacements in global and member axes (m, rad).</dd><dt>f, f<sub>glb</sub></dt><dd>End forces in member and global axes (N, N·m).</dd><dt>K, K<sub>glb</sub>, T</dt><dd>Stiffness in member and global axes and the orthogonal transformation.</dd></dl></details></section>
+<section><h2 id="signs">3 &nbsp; Freedoms and signs</h2>
+<div style="overflow-x:auto"><table><thead><tr><th>Item</th><th>Convention</th></tr></thead><tbody>
+<tr><td>Node freedoms</td><td>UX, UY, UZ, RX, RY, RZ. Planar models use UX, UY, RZ</td></tr>
+<tr><td>Rotations</td><td>Right-hand rule</td></tr>
+<tr><td>End forces</td><td>Forces that the nodes apply to the member. Tension is positive at end j and negative at end i</td></tr>
+<tr><td>Section forces</td><td>Axial force N, tension positive, and moments M<sub>y</sub>, M<sub>z</sub></td></tr>
+<tr><td>Units</td><td>m, N, Pa, kg, s, rad</td></tr>
+</tbody></table></div><p><a href="section.html#axes">Chapter 4</a> defines the sign of the section moment M<sub>z</sub>.</p></section>
+<section><h2 id="check">4 &nbsp; Axes of a beam, a column and a brace</h2>
+<p>Compare the axes of a horizontal beam, a vertical column and an inclined brace with values by hand. Check that z = x × y and that force times displacement is the same in both systems.</p><pre><code class="python">import numpy as np
+from structdesignpy.elements import ReferenceFrame3D
+
+cases = (((6, 0, 0), None, [[1, 0, 0], [0, 1, 0], [0, 0, 1]]),
+         ((0, 0, 4), None, [[0, 0, 1], [0, -1, 0], [1, 0, 0]]),
+         ((3, 0, 4), (0, 1, 0),
+          [[.6, 0, .8], [.8, 0, -.6], [0, 1, 0]]))
+for end, vecxz, rows in cases:
+    frame = ReferenceFrame3D.from_endpoints((0, 0, 0), end, vecxz)
+    Q = np.array(frame.basis_rows)
+    np.testing.assert_allclose(Q, rows, atol=1e-15)
+    np.testing.assert_allclose(np.cross(Q[0], Q[1]), Q[2], atol=1e-15)
+    # Virtual work of a force is the same in both systems.
+    force = np.array([3., -2., 5.])
+    move = np.array([.1, .4, -.2])
+    np.testing.assert_allclose((Q @ force) @ (Q @ move), force @ move)</code></pre></section>
+
+<h2 id="sources">References</h2>
+<p>Equation numbers on this page belong to this guide. Bracketed links below each equation identify its sources. Follow a guide equation link to return. Locators in the bibliography refer to the original works.</p>
+<ol class="refs"><li id="ref-1"><a href="https://openseespydoc.readthedocs.io/en/latest/src/LinearTransf.html">OpenSeesPy documentation.</a> <i>Linear Transformation</i>. Definition of the vector in the local x–z plane. The default direction and the rejection limit are those of this program. <span class="backlinks">Guide equations <a href="#eq-7.1">(7.1)</a></span></li>
+<li id="ref-2"><a href="https://www.hochschule-rhein-waal.de/sites/default/files/documents/2019/07/30/lecturesnotes_chapter10_matrixmethods.pdf">Østergaard, N. H.</a> <i>Introduction to Strength of Materials, Ch. 10, Introduction to matrix methods in structural mechanics</i>. Lecture notes, Rhine-Waal University. §10.3.4, Eqs. (20)–(24). <span class="backlinks">Guide equations <a href="#eq-7.2">(7.2)</a></span></li></ol>
+<p><a href="implementation.html#chapter-7">Source files and example versions for Chapter 7</a></p>
+<p class="scope">These checks address the stated equations only. Experimental validation is unassigned and production use is on hold.</p>
+</article>
+<footer><a href="bowing.html">‹ Previous topic</a><a href="#top">Back to top</a><a href="assembly.html">Next topic ›</a></footer>
+</main></div><script>
+(function () {
+  const link = document.getElementById("language");
+  const target = link.getAttribute("href");
+  function sync() { link.href = target + location.hash; }
+  sync();
+  window.addEventListener("hashchange", sync);
+})();
+</script></body></html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>선형 좌굴과 고유진동 | StructDesignPy 이론 매뉴얼</title>
+<link rel="stylesheet" href="../manual.css">
+<link rel="stylesheet" href="../theory.css">
+<link rel="alternate" hreflang="en" href="../stability.html">
+</head>
+<body id="top">
+<a class="skip" href="#main">본문으로</a>
+<header><a class="brand" href="index.html">StructDesignPy</a><span>이론 매뉴얼</span>
+<a class="repo" href="https://github.com/structfire-lab/StructDesignPy">GitHub 저장소</a><a id="language" hreflang="en" lang="en" href="../stability.html">English</a></header>
+<div class="layout">
+<nav aria-label="이론 목차">
+<input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">목차</label>
+<div class="caption">이론 매뉴얼</div>
+<div id="topics"><details><summary>1 &nbsp; 평면 파이버 부재의 힘 보간</summary>
+<a class="topic" href="index.html">개요</a><ol><li><a href="index.html#balance">단면력</a></li>
+<li><a href="index.html#work">가상일로 구한 적합조건</a></li>
+<li><a href="index.html#check">삼각형 하중을 받는 캔틸레버</a></li>
+<li><a href="index.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>2 &nbsp; 하중 방향이 바뀌는 강재</summary>
+<a class="topic" href="steel.html">개요</a><ol><li><a href="steel.html#stress">정규화한 변형률과 응력</a></li>
+<li><a href="steel.html#slope">가지의 접선과 방향 전환</a></li>
+<li><a href="steel.html#check">처음 인장 방향으로 재하한 가지</a></li>
+<li><a href="steel.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>3 &nbsp; 압축만 받는 콘크리트</summary>
+<a class="topic" href="concrete.html">개요</a><ol><li><a href="concrete.html#envelope">포락선과 부호</a></li>
+<li><a href="concrete.html#history">제하와 균열의 닫힘</a></li>
+<li><a href="concrete.html#check">최대점과 잔여응력 구간의 검산</a></li>
+<li><a href="concrete.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>4 &nbsp; 두 축 휨을 받는 파이버 단면</summary>
+<a class="topic" href="section.html">개요</a><ol><li><a href="section.html#axes">일이 맞는 부호</a></li>
+<li><a href="section.html#parent">확정 상태(accepted)에서의 선형화</a></li>
+<li><a href="section.html#check">모멘트, 가상일, 접선강성의 검산</a></li>
+<li><a href="section.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>5 &nbsp; 보의 Corotational 정식화</summary>
+<a class="topic" href="corotational.html">개요</a><ol><li><a href="corotational.html#frame">강체운동과 변형의 분리</a></li>
+<li><a href="corotational.html#strain">처음 길이를 기준으로 한 보간</a></li>
+<li><a href="corotational.html#derivative">기본 힘에서 공간 접선강성까지</a></li>
+<li><a href="corotational.html#check">곧은 보를 돌린 뒤 휘기</a></li>
+<li><a href="corotational.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>6 &nbsp; 보잉 효과와 축방향 적합조건</summary>
+<a class="topic" href="bowing.html">개요</a><ol><li><a href="bowing.html#extension">현의 길이와 중심선의 길이</a></li>
+<li><a href="bowing.html#compatibility">국부 힘의 평형과 길이 조건</a></li>
+<li><a href="bowing.html#condensation">평형을 맞춘 내부 변수의 소거</a></li>
+<li><a href="bowing.html#check">양 끝이 반대로 회전하는 탄성 보</a></li>
+<li><a href="bowing.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>7 &nbsp; 부재 축과 단부력의 부호</summary>
+<a class="topic" href="axes.html">개요</a><ol><li><a href="axes.html#frame">두 절점과 방향벡터로 정하는 축</a></li>
+<li><a href="axes.html#transform">좌표변환</a></li>
+<li><a href="axes.html#signs">자유도와 부호</a></li>
+<li><a href="axes.html#check">보, 기둥, 가새의 축</a></li>
+<li><a href="axes.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>8 &nbsp; 가상일, 조립, 구속</summary>
+<a class="topic" href="assembly.html">개요</a><ol><li><a href="assembly.html#work">평형의 약형</a></li>
+<li><a href="assembly.html#interpolation">보간과 접선강성</a></li>
+<li><a href="assembly.html#reduction">조립과 구속</a></li>
+<li><a href="assembly.html#check">강체 팔이 달린 보</a></li>
+<li><a href="assembly.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>9 &nbsp; 선형 보 요소</summary>
+<a class="topic" href="linear.html">개요</a><ol><li><a href="linear.html#range">가정</a></li>
+<li><a href="linear.html#stiffness">강성</a></li>
+<li><a href="linear.html#load">부재하중</a></li>
+<li><a href="linear.html#check">등분포하중을 받는 캔틸레버</a></li>
+<li><a href="linear.html#sources">참고문헌</a></li>
+</ol></details>
+<details open><summary>10 &nbsp; 선형 좌굴과 고유진동</summary>
+<a class="topic" aria-current="page" href="stability.html">개요</a><ol><li><a href="stability.html#geometric">기하강성과 좌굴</a></li>
+<li><a href="stability.html#frequency">고유진동</a></li>
+<li><a href="stability.html#participation">지반운동에 대한 참여질량</a></li>
+<li><a href="stability.html#check">캔틸레버의 좌굴하중과 진동수</a></li>
+<li><a href="stability.html#sources">참고문헌</a></li>
+</ol></details>
+
+<div class="references"><b>검산</b><a href="verification.html#ch-10">이 장의 검산</a><b>부록</b>
+<a href="implementation.html#chapter-10">소스 코드와 버전</a></div>
+</div></nav>
+<main id="main"><div class="trail"><div><a href="index.html">이론 매뉴얼</a> &nbsp; / &nbsp; 제10장</div></div>
+<article>
+<h1>선형 좌굴과 고유진동</h1>
+<p>두 문제 모두 행렬 두 개의 고유값 문제이다. 좌굴에는 기하강성, 진동에는 질량을 쓴다.</p>
+<section><h2 id="geometric">1 &nbsp; 기하강성과 좌굴</h2>
+<p>기하강성은 축력 N이 휜 부재의 길이 변화에 하는 일에서 나온다. 인장이면 강성이 늘고 압축이면 줄어든다.</p><div class="eq" id="eq-10.1"><span>K<sub>g</sub> = N ∫₀ᴸ H′ᵀ H′ dx</span><a href="#eq-10.1" aria-label="식 10.1">(10.1)</a></div><p class="basis" data-for="10.1">½N∫v′²dx의 2차 미분 &nbsp;<a href="#ref-1">[1]</a></p><details class="symbols" data-eq="10.1" open><summary>기호와 단위 (10.1)</summary><dl><dt>N, L</dt><dd>인장이 양인 축력 (N)과 부재 길이 (m).</dd><dt>H′</dt><dd>처짐의 3차 형상함수를 x로 미분한 행.</dd><dt>K<sub>g</sub></dt><dd>기하강성 (N/m 등).</dd></dl></details><div class="eq" id="eq-10.2"><span>(K + λ K<sub>g</sub>) φ = 0</span><a href="#eq-10.2" aria-label="식 10.2">(10.2)</a></div><p class="basis" data-for="10.2">선형 좌굴. K<sub>g</sub>는 기준하중의 축력으로 계산한다 &nbsp;<a href="#ref-2">[2]</a></p><details class="symbols" data-eq="10.2" open><summary>기호와 단위 (10.2)</summary><dl><dt>λ, φ</dt><dd>기준하중에 곱하는 좌굴하중계수와 좌굴 모양.</dd><dt>K, K<sub>g</sub></dt><dd>탄성강성과 기준하중의 기하강성 (N/m 등).</dd></dl></details><p>이 예제는 초기 휨이 없는 기둥을 가정하고 재료를 탄성으로 모델링한다. 선형 좌굴하중은 비교 기준이다. 축선의 초기 휨, 항복, 잔류응력에 따라 실제 최대하중이 감소할 수 있다.</p></section>
+<section><h2 id="frequency">2 &nbsp; 고유진동</h2>
+<div class="eq" id="eq-10.3"><span>K φ = ω² M φ, &nbsp; M = ρA ∫₀ᴸ Hᵀ H dx</span><a href="#eq-10.3" aria-label="식 10.3">(10.3)</a></div><p class="basis" data-for="10.3">비감쇠 자유진동과 일관질량 &nbsp;<a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></p><details class="symbols" data-eq="10.3" open><summary>기호와 단위 (10.3)</summary><dl><dt>ω, φ</dt><dd>고유 각진동수 (rad/s)와 모드 형상.</dd><dt>K, M</dt><dd>강성행렬 (N/m 등)과 질량행렬 (kg 등).</dd><dt>ρ, A, H</dt><dd>밀도 (kg/m³), 단면적 (m²), 횡변위의 형상함수 행.</dd></dl></details><p>축방향과 비틀림의 질량은 따로 더한다. 질량을 절점에 모은 집중질량도 선택할 수 있다.</p></section>
+<section><h2 id="participation">3 &nbsp; 지반운동에 대한 참여질량</h2>
+<div class="eq" id="eq-10.4"><span>Γ<sub>k</sub> = φ<sub>k</sub>ᵀ M r / (φ<sub>k</sub>ᵀ M φ<sub>k</sub>), &nbsp; m<sub>k</sub> = Γ<sub>k</sub>² φ<sub>k</sub>ᵀ M φ<sub>k</sub></span><a href="#eq-10.4" aria-label="식 10.4">(10.4)</a></div><p class="basis" data-for="10.4">모드 참여계수와 유효질량 &nbsp;<a href="#ref-3">[3]</a></p><details class="symbols" data-eq="10.4" open><summary>기호와 단위 (10.4)</summary><dl><dt>Γ<sub>k</sub>, m<sub>k</sub></dt><dd>모드 k의 참여계수와 유효질량 (kg).</dd><dt>φ<sub>k</sub>, M, r</dt><dd>모드 형상, 질량행렬, 지반운동 방향의 단위 강체변위.</dd></dl></details><p>주어진 영향벡터 r에 대해 모든 모드의 유효질량을 합하면 구속조건을 만족하는 변위 공간에 투영된 질량과 같다. 모드 참여계수 계산에서는 비진동 모드를 포함해 이 합을 확인한다. 일부 모드만 합산하면 그 값에 미치지 못할 수 있다.</p></section>
+<section><h2 id="check">4 &nbsp; 캔틸레버의 좌굴하중과 진동수</h2>
+<p>좌굴하중 π²EI/(4L²)과 1차 진동수를 요소 1, 2, 4개로 계산한다. 요소 수를 두 배로 늘리면 오차가 약 1/10에서 1/16로 줄어든다.</p><div style="overflow-x:auto"><table><thead><tr><th>요소 수</th><th>좌굴하중의 오차 (%)</th><th>1차 진동수의 오차 (%)</th></tr></thead><tbody>
+<tr><td>1</td><td>0.7522</td><td>0.4754</td></tr>
+<tr><td>2</td><td>0.0512</td><td>0.0483</td></tr>
+<tr><td>4</td><td>0.0033</td><td>0.0033</td></tr>
+</tbody></table></div><pre><code class="python">import math
+import numpy as np
+from scipy.linalg import eigh
+import structdesignpy as sd
+from structdesignpy.elements.element_mass import frame_mass
+from structdesignpy.solvers.buckling import geometric_stiffness
+
+E, A, I, L, rho = 205e9, .01, 8e-5, 5., 7850.
+P = math.pi**2 * E * I / (4 * L**2)
+omega = 1.8751040687**2 * math.sqrt(E * I / (rho * A * L**4))
+errors = []
+for m in (1, 2, 4):
+    n, h = 3*(m + 1), L/m
+    K, G, M = (np.zeros((n, n)) for _ in range(3))
+    for e in range(m):
+        beam = sd.ElasticFrame2D((e*h, 0.), ((e + 1)*h, 0.), E, A, I)
+        d = slice(3*e, 3*e + 6)
+        K[d, d] += beam.linear_operators().stiffness_global
+        G[d, d] += geometric_stiffness(beam, -1.)
+        M[d, d] += frame_mass(beam, rho, lumped=False,
+                              bending_rotary=False).mass_global
+    free = [k for k in range(3, n) if k % 3]   # clamped at node 0
+    at = np.ix_(free, free)
+    load = 1 / eigh(-G[at], K[at], eigvals_only=True)[-1]
+    w = math.sqrt(eigh(K[at], M[at], eigvals_only=True)[0])
+    errors.append((load/P - 1, w/omega - 1))
+np.testing.assert_allclose(
+    100*np.array(errors),
+    [[.7522, .4754], [.0512, .0483], [.0033, .0033]], atol=6e-5)</code></pre></section>
+
+<h2 id="sources">참고문헌</h2>
+<p>식 번호는 이 매뉴얼의 번호이다. 식 아래 대괄호의 번호를 누르면 출처로 이동하고, 출처의 식 번호를 누르면 돌아온다. 참고문헌에 적은 쪽과 식 번호는 원문의 것이다.</p>
+<ol class="refs"><li id="ref-1"><a href="https://people.duke.edu/~hpgavin/StructuralDynamics/StructuralElements.pdf">Gavin, H. P. (2020).</a> <i>Structural Element Stiffness, Mass, and Damping Matrices</i>. CEE 541 Structural Dynamics, Duke University. 식 (30), (32), (72)–(75), 9쪽과 15–17쪽. 일관질량과 인장이 양인 기하강성. <span class="backlinks">식 <a href="#eq-10.1">(10.1)</a> <a href="#eq-10.3">(10.3)</a></span></li>
+<li id="ref-2"><a href="https://www.hochschule-rhein-waal.de/sites/default/files/documents/2019/07/30/lecturesnotes_chapter10_matrixmethods.pdf">Østergaard, N. H.</a> <i>Introduction to Strength of Materials, Ch. 10, Introduction to matrix methods in structural mechanics</i>. Lecture notes, Rhine-Waal University. §§10.4.4–10.4.5, 식 (49)–(60), 18–20쪽. 축력의 부호는 식 (10.1)을 따른다. <span class="backlinks">식 <a href="#eq-10.2">(10.2)</a> <a href="#eq-10.3">(10.3)</a></span></li>
+<li id="ref-3"><a href="https://docs.oasys-software.com/structural/gsa/references-theory/participation-factor-and-effective-mass">Oasys.</a> <i>GSA theory, Participation Factor And Effective Mass</i>. 모드 질량, 참여계수, 유효질량의 정의. <span class="backlinks">식 <a href="#eq-10.4">(10.4)</a></span></li></ol>
+<p><a href="implementation.html#chapter-10">제10장의 소스 파일과 예제 버전</a></p>
+<p class="scope">이 검산은 위의 식만 확인한다. 실험 검증은 지정되지 않았고 실무 사용은 보류 상태이다.</p>
+</article>
+<footer><a href="linear.html">‹ 이전 항목</a><a href="#top">맨 위로</a></footer>
+</main></div><script>
+(function () {
+  const link = document.getElementById("language");
+  const target = link.getAttribute("href");
+  function sync() { link.href = target + location.hash; }
+  sync();
+  window.addEventListener("hashchange", sync);
+})();
+</script></body></html>

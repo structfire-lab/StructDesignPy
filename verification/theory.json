@@ -34,5 +34,29 @@
     "references": "dd4d6fafd9404aca145e301d3af5fa27646fe3249e052866034e70b0bba3a871",
     "notation": "2906c7511032f92cf26fb881a82f4291e2155860633c5e8b25784d4ff2bb2760",
     "equations": 5
+  },
+  "axes.html": {
+    "python": "f6538568bc566a76f3b93466269cc982c2cfd9868298cde9744348be4d288cae",
+    "references": "c811333a1f9df914152faf46c76b646715e2cc757789354254eb91dc966339e6",
+    "notation": "db475cf482f5ca20b35c8fb82435bef5334ef1a0f1b1e7f8a41a3d3cb6f26bc3",
+    "equations": 2
+  },
+  "assembly.html": {
+    "python": "5dee2d58c8782f159f2d1fbe7a0e05e7c4060161a596e05c63734ca8a3503480",
+    "references": "f68bbf3c4ebbbfb8766f5e2cb3f4e01069dda2061920e6d3350e6274983940af",
+    "notation": "3ac4a7000ede8b2281d7d22c7935280910ff29e12c579a504110472b9f295d34",
+    "equations": 4
+  },
+  "linear.html": {
+    "python": "e84060d69e199c1276c15faf51b9231ba3554c0afbb10151b84a808e566062e6",
+    "references": "9a510033415c16ca10a0d7dee81db9ab9e2ff16bb098022a8f2127bd23db6bc5",
+    "notation": "a75d83187e6671439cbb9403f3ef5e780a61d50428fa8c5874f1e6145d18910e",
+    "equations": 3
+  },
+  "stability.html": {
+    "python": "687edd947ad65143e596aa88929f40bc1afa0caee5cd8bd7035de07d07d517ef",
+    "references": "c3cd5ef481177c266f5ad6cd0f7f0b93f069777c644330c2202b391bcd80651e",
+    "notation": "1cff94fca884f942ff08378ef1162e3652facb7d6799fd148f4b8e9ed8b1d70c",
+    "equations": 4
   }
 }
