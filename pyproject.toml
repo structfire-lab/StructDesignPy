@@ -8,10 +8,16 @@ license-files = ["LICENSE"]
 classifiers = ["Development Status :: 4 - Beta"]
 readme = "README.md"
 name = "structdesignpy"
-version = "0.1.0rc7"
+version = "0.1.0rc8"
 description = "StructDesignPy ambient structural analysis for building frames"
 requires-python = ">=3.12"
 dependencies = ["numpy>=1.26,<3", "scipy>=1.17,<2"]
+
+[project.urls]
+"Documentation" = "https://structfire-lab.github.io/StructDesignPy/"
+"Korean manual" = "https://structfire-lab.github.io/StructDesignPy/ko/index.html"
+"Source" = "https://github.com/structfire-lab/StructDesignPy"
+"Issues" = "https://github.com/structfire-lab/StructDesignPy/issues"
 
 [project.optional-dependencies]
 test = ["pytest>=8"]

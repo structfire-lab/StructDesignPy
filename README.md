@@ -13,7 +13,7 @@ The ambient engine can be installed independently of FireDesignPy. Each release 
 Use a clean environment with Python 3.12 or later.
 
 ```console
-python -m pip install "structdesignpy==0.1.0rc7"
+python -m pip install "structdesignpy==0.1.0rc8"
 python -m pip check
 ```
 
@@ -27,7 +27,7 @@ from importlib.metadata import version
 
 from structdesignpy.fiber import ForceBasedFiberFrame2D
 
-assert version("structdesignpy") == "0.1.0rc7"
+assert version("structdesignpy") == "0.1.0rc8"
 ```
 
 The force-based element is an explicit option for ambient planar models.
@@ -36,7 +36,7 @@ This import check does not establish structural capacity or design suitability.
 
 ## What the example checks
 
-The following check uses the ambient planar force-based element in 0.1.0rc7.
+The following check uses the ambient planar force-based element in 0.1.0rc8.
 
 ```python
 from math import isclose
@@ -56,14 +56,14 @@ interface. It does not change the license or imply confidentiality.
 
 ## Theory Guide
 
-Browse the [Theory Guide](https://structfire-lab.github.io/StructDesignPy/index.html) or open the [local copy](docs/index.html).
-[한국어 이론 매뉴얼](docs/ko/index.html) · [국문 검산 목록](docs/ko/verification.html)
+Browse the [Theory Guide](https://structfire-lab.github.io/StructDesignPy/index.html) or open the corresponding HTML file in your checkout.
+[한국어 이론 매뉴얼](https://structfire-lab.github.io/StructDesignPy/ko/index.html) · [국문 검산 목록](https://structfire-lab.github.io/StructDesignPy/ko/verification.html)
 
 Each equation includes local symbol definitions, units and source links.
 Use the language link to switch between English and Korean at the same section.
 To check links, notation, references and examples across the two editions, run
 `python -I -B verification/check_languages.py` from the repository root.
-Use the [verification index](docs/verification.html) to find its chapter check. The appendix records the
+Use the [verification index](https://structfire-lab.github.io/StructDesignPy/verification.html) to find its chapter check. The appendix records the
 example environment and links to the corresponding source revision.
 
 To run the examples, use the matching installed wheel from a clean

@@ -1,4 +1,7 @@
-"""Bordered spatial displacement control and translation-weighted arc length."""
+"""Bordered spatial displacement control and translation-weighted arc length.
+
+Equations, scales, limits and stop reasons: docs/path_control.md.
+"""
 
 import math
 from dataclasses import dataclass, replace
@@ -9,7 +12,12 @@ from ..core.element_inputs import real_array
 from structdesignpy.core import Dof
 from ..elements.fiber_corotational import MaterialEvaluationError
 from .continuation_border import bordered_tangent
-from .sparse_equilibrium import solve_reduced
+from .sparse_equilibrium import (
+    ResidualCheckError,
+    _factor_equilibrated,
+    _guarded_solution,
+    solve_reduced,
+)
 from .spatial_nonlinear import (
     SpatialEquilibriumError,
     SpatialModel,
@@ -25,6 +33,10 @@ from .spatial_nonlinear import (
     _solve_spatial_target,
     _work_coordinates,
 )
+
+
+# Largest estimated error of an arc direction, relative to its largest scaled entry.
+_DIRECTION_ERROR = 1e-8
 
 
 @dataclass(frozen=True, slots=True)
@@ -53,6 +65,49 @@ class _Equations:
     load_direction: np.ndarray
     material_trial: _MaterialTrial | None
     full_residual: np.ndarray
+
+
+def _solve_correction(border, rhs, gradient):
+    """Solve the bordered equations, with an exact answer for a control row of one term.
+
+    Displacement control gives g dq_c = b. Rounding of a solution that should be zero is as
+    large as the row itself and fails the componentwise check. Only after such a rejection
+    dq_c is set to b / g, and all rows are checked again with the same limit.
+    """
+    tangent = _csr(border)
+    try:
+        return solve_reduced(tangent, rhs)
+    except ResidualCheckError:
+        terms = np.flatnonzero(gradient)
+        if len(terms) != 1:
+            raise
+    (c,) = terms
+    scaled, scaled_rhs, col_max, factor, floor = _factor_equilibrated(tangent, rhs)
+    solution = factor.solve(scaled_rhs)
+    solution[c] = rhs[-1] / gradient[c] * col_max[c]
+    return _guarded_solution(scaled, scaled_rhs, col_max, solution, floor)
+
+
+def _solve_predictor(tangent, rhs):
+    """Direction of the next arc. It only starts the corrector and is never accepted itself.
+
+    Beyond a limit point ordinary rows can exceed the row check slightly. After such a
+    rejection the error e of the same direction y is estimated from A e = b - A y with the
+    same factors. The direction is used unchanged if max |e| <= 1e-8 max |y|. Small entries
+    have no relative accuracy then. Equilibrium, control equation, orientation and every
+    correction keep their own checks.
+    """
+    scaled, scaled_rhs, col_max, factor, floor = _factor_equilibrated(tangent, rhs)
+    solution = factor.solve(scaled_rhs)
+    try:
+        return _guarded_solution(scaled, scaled_rhs, col_max, solution, floor)
+    except ResidualCheckError:
+        error = factor.solve(scaled_rhs - scaled @ solution)
+        if not np.isfinite(error).all() or not (
+            abs(error).max() <= _DIRECTION_ERROR * abs(solution).max()
+        ):
+            raise
+    return solution / col_max
 
 
 class _SpatialControls:
@@ -148,10 +203,15 @@ class _SpatialControls:
             merit = np.linalg.norm(residual)
             if not math.isfinite(merit):
                 raise SpatialEquilibriumError("NONFINITE_CONTROL_RESIDUAL")
-            border = bordered_tangent(point.stiffness, point.load_direction, gradient)
-            delta = solve_reduced(_csr(border), -residual)
             error = float(np.linalg.norm(point.residual))
-            if error <= 1e-9 and abs(control) <= 1e-10:
+            converged = error <= 1e-9 and abs(control) <= 1e-10
+            border = bordered_tangent(point.stiffness, point.load_direction, gradient)
+            # The correction of a converged point is not used. Solve with a zero right side,
+            # as origin() does, to keep the factorization and pivot checks only. Rounding
+            # noise as the right side can fail the componentwise residual check.
+            rhs = np.zeros(len(residual)) if converged else -residual
+            delta = _solve_correction(border, rhs, gradient)
+            if converged:
                 return point, ControlledPoint(
                     point.factor, point.state, error, float(control), iteration
                 )
@@ -187,14 +247,24 @@ class _SpatialControls:
         def constraint(trial):
             return trial.coordinates[index] - target, selector
 
-        if point.state.material_history is not None:
-            control_error, gradient = constraint(point)
-            if control_error:
-                # A yield crossing can change the directional tangent. Start
-                # the corrector at the displacement predictor in this case.
-                border = bordered_tangent(point.stiffness, point.load_direction, gradient)
-                predictor = solve_reduced(_csr(border), -np.r_[point.residual, control_error])
-                point = self.trial(point, predictor)
+        control_error, gradient = constraint(point)
+        if control_error:
+            # Start the corrector at the displacement predictor. A yield crossing can change
+            # the directional tangent. In a slender elastic frame a full step from the old
+            # point adds axial strain by rotation, and the line search would cut it to
+            # steps that are too short to converge.
+            border = bordered_tangent(point.stiffness, point.load_direction, gradient)
+            predictor = solve_reduced(_csr(border), -np.r_[point.residual, control_error])
+            try:
+                start = self.trial(point, predictor)
+                usable = np.isfinite(start.residual).all()
+            except (ValueError, OverflowError):
+                if point.state.material_history is not None:
+                    raise
+                usable = False
+            # An elastic model outside its element range starts from the old point instead.
+            if usable or point.state.material_history is not None:
+                point = start
         return self.correct(point, constraint)
 
     def accept(self, point, result):
@@ -312,7 +382,9 @@ def solve_spatial_arc_length_path(
             predictor_matrix = bordered_tangent(
                 parent.stiffness, parent.load_direction, predictor_row
             )
-            predictor = solve_reduced(_csr(predictor_matrix), np.r_[np.zeros(len(metric)), 1.0])
+            predictor = _solve_predictor(
+                _csr(predictor_matrix), np.r_[np.zeros(len(metric)), 1.0]
+            )
             metric_direction = np.r_[predictor[:-1][metric], weight * predictor[-1]]
             predictor *= radius / math.hypot(*metric_direction)
             trial = controls.trial(parent, predictor)

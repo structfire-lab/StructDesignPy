@@ -13,8 +13,16 @@ from ..assembly import CSRMatrix, SparseSystem, recover_reactions
 from structdesignpy.constraints.affine import Transformation
 
 
+# Published constant of the threshold below which a row holds rounding only.
+_ROUNDING_ROW = 1000
+
+
 class UnresolvedStiffnessError(ArithmeticError):
     """Rank or factorization failure in the reduced stiffness equations."""
+
+
+class ResidualCheckError(ArithmeticError):
+    """A finite solution of a factorized system leaves more than rounding in an equation."""
 
 
 @dataclass(frozen=True, slots=True, eq=False)
@@ -94,13 +102,32 @@ def _guarded_solution(scaled, scaled_rhs, col_max, scaled_solution, pivot_floor)
     balance = abs(scaled @ scaled_solution - scaled_rhs)
     scale = abs(scaled) @ abs(scaled_solution) + abs(scaled_rhs)
     solution = scaled_solution / col_max
-    if (
-        not np.isfinite(balance).all()
-        or not np.isfinite(scale).all()
-        or not np.isfinite(solution).all()
-        or (balance > pivot_floor * scale).any()
-    ):
-        raise ArithmeticError("sparse solve failed the scaled residual check")
+    if not all(np.isfinite(value).all() for value in (balance, scale, solution)):
+        # The rows cannot be judged. This is not a residual that a second check may accept.
+        raise ArithmeticError("nonfinite sparse solution or row scale")
+    if (balance > pivot_floor * scale).any():
+        # The sway equation of a symmetric frame under gravity has only rounding in it, and
+        # so has its residual. Such a row has no scale of its own and is measured against the
+        # largest unknown (Arioli, Demmel and Duff 1989, doi:10.1137/0610013). All other rows
+        # keep the first limit.
+        size = abs(scaled)
+        largest = abs(scaled_solution).max()
+        threshold = _ROUNDING_ROW * len(scaled_rhs) * np.finfo(np.float64).eps
+        row_max = size.max(axis=1).toarray().ravel()
+        # A nonfinite replacement scale would let an invalid trial pass. Only
+        # evaluate the enlarged scale on rows that actually use it.
+        with np.errstate(over="ignore", invalid="ignore"):
+            reference = row_max * largest + abs(scaled_rhs)
+            if not np.isfinite(reference).all():
+                raise ArithmeticError("nonfinite sparse row reference")
+            noise = scale <= threshold * reference
+            if noise.any():
+                row_sum = np.asarray(size.sum(axis=1)).ravel()
+                scale[noise] = (size @ abs(scaled_solution))[noise] + row_sum[noise] * largest
+                if not np.isfinite(scale[noise]).all():
+                    raise ArithmeticError("nonfinite sparse replacement row scale")
+        if not (balance <= pivot_floor * scale).all():
+            raise ResidualCheckError("sparse solve failed the scaled residual check")
     return solution
 
 
