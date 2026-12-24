@@ -85,3 +85,23 @@ html[lang="ko"] :is(article p,td,dd,li,summary,h1,h2,h3) { word-break: keep-all;
 html[lang="ko"] article p { line-height: 1.8; }
 html[lang="ko"] :is(h1,h2) { font-weight: 600; }
 html[lang="ko"] :is(code,pre) { word-break: normal; }
+
+/* StructFire Lab masthead */
+header { padding: 6px 20px; background: #fff; }
+header .brand { display: inline-flex; align-items: center; gap: 11px; color: #172f57; }
+header .lab-mark { flex: none; width: 50px; height: 50px; display: block; }
+@media (max-width: 610px) {
+  header { padding: 6px 12px 9px; gap: 7px 12px; }
+  header .brand { font-size: 19px; gap: 8px; padding-right: 10px; }
+  header .brand { order: -2; flex: 1 0 calc(100% - 92px); border-right: 0; }
+  header #language { order: -1; margin-left: auto; padding: 2px 4px; border: 0; }
+  header .repo { margin-left: auto; }
+  header > span, header .overview { font-size: 12px; }
+  header .lab-mark { width: 40px; height: 40px; }
+}
+@media (max-width: 420px) {
+  header { gap: 6px 9px; }
+  header .brand { font-size: 18px; }
+  header .version { font-size: 11px; }
+}
+@media print { header { display: none; } }

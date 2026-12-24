@@ -7,10 +7,13 @@
 <link rel="stylesheet" href="../manual.css">
 <link rel="stylesheet" href="../theory.css">
 <link rel="alternate" hreflang="en" href="../assembly.html">
+<link rel="stylesheet" href="../find.css">
+<script defer src="../lookup.js"></script>
+<script defer src="../find.js"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">본문으로</a>
-<header><a class="brand" href="index.html">StructDesignPy</a><span>이론 매뉴얼</span>
+<header><a class="brand" href="index.html"><img class="lab-mark" src="../assets/structfire-lab.png" alt="StructFire Lab" width="50" height="50">StructDesignPy</a><span>이론 매뉴얼</span>
 <a class="repo" href="https://github.com/structfire-lab/StructDesignPy">GitHub 저장소</a><a id="language" hreflang="en" lang="en" href="../assembly.html">English</a></header>
 <div class="layout">
 <nav aria-label="이론 목차">
@@ -97,7 +100,7 @@
 <section><h2 id="reduction">3 &nbsp; 조립과 구속</h2>
 <p>요소의 힘과 강성을 전역 자유도에 더한다. 지점과 종속 변위는 독립 자유도 q로 나타내어 한 번에 없앤다. 구속력은 δu = T δq에 일을 하지 않으므로 Tᵀ를 곱하면 사라진다.</p><div class="eq" id="eq-8.4"><span>u = u₀ + T q, &nbsp; (Tᵀ K T) q = Tᵀ (F − K u₀)</span><a href="#eq-8.4" aria-label="식 8.4">(8.4)</a></div><p class="basis" data-for="8.4">종속 자유도의 소거. 선형 구속인 경우 &nbsp;<a href="#ref-2">[2]</a></p><details class="symbols" data-eq="8.4" open><summary>기호와 단위 (8.4)</summary><dl><dt>q, u</dt><dd>독립 자유도와 전체 변위 (m, rad).</dd><dt>u₀, T</dt><dd>주어진 지점 변위와 상수항 (m, rad), 종속 관계를 담은 행렬.</dd><dt>K, F</dt><dd>전역 강성 (N/m 등)과 전역 하중 (N, N·m).</dd></dl></details><p>식 (8.4)는 고정된 아핀 구속을 갖는 선형 평형식이다. 지점만 구속한 경우에는 R = K u − F의 구속 성분에서 반력을 읽는다. 강체 연결이 있으면 종속절점에서 전달되는 힘과 모멘트를 물리 지점반력에 한 번만 합산한다. 순환하거나 겹치는 구속은 거절한다.</p></section>
 <h3 id="convergence">비선형 해석의 수렴 판정</h3>
-<p>변위제어와 호장제어에서는 불평형 벡터를 자유좌표에 투영한다. 병진력에는 기준 길이를 곱하고 모멘트는 그대로 둔 뒤 기준 일로 나눈다. 이 벡터의 2-노름은 10⁻⁹ 이하여야 하며, 정규화된 제어식의 절댓값도 10⁻¹⁰ 이하여야 한다.</p>
+<p>변위제어 또는 arc-length method를 사용할 때는 불평형 벡터를 자유좌표에 투영한다. 병진력에는 기준 길이를 곱하고 모멘트는 그대로 둔 뒤 기준 일로 나눈다. 이 벡터의 2-노름은 10⁻⁹ 이하여야 하며, 정규화된 제어식의 절댓값도 10⁻¹⁰ 이하여야 한다.</p>
 <p>기준 절점하중이 0이 아니면 척도를 적용한 하중의 노름과 기준 힘에 기준 길이를 곱한 값 중 작은 값을 기준 일로 쓴다. 비례 부재하중만 기준 하중으로 작용하면 기준 힘과 기준 길이의 곱을 쓴다. 결과 비교 시 두 척도를 함께 기록한다. 요소 내부의 변형 적합조건과 선형계의 해는 별도로 검사한다.</p>
 <p>응답이 민감하면 증분을 줄여 재계산한다. 두 경로가 모두 수락한 지점에서 반력과 변위를 비교하고 처음 거절된 목표값을 기록한다. <a href="https://github.com/structfire-lab/StructDesignPy/blob/c1d73c65d4b66f46bae3ac315cea3825e96e308e/src/structdesignpy/solvers/spatial_control.py">경로 제어 구현</a>에서 판정식을 확인할 수 있다.</p>
 <section><h2 id="check">4 &nbsp; 강체 팔이 달린 보</h2>
