@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>보의 Corotational 정식화 | StructDesignPy 이론 매뉴얼</title>
+<link rel="stylesheet" href="../manual.css">
+<link rel="stylesheet" href="../theory.css">
+<link rel="alternate" hreflang="en" href="../corotational.html">
+</head>
+<body id="top">
+<a class="skip" href="#main">본문으로</a>
+<header><a class="brand" href="index.html">StructDesignPy</a><span>이론 매뉴얼</span>
+<a class="repo" href="https://github.com/structfire-lab/StructDesignPy">GitHub 저장소</a><a id="language" hreflang="en" lang="en" href="../corotational.html">English</a></header>
+<div class="layout">
+<nav aria-label="이론 목차">
+<input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">목차</label>
+<div class="caption">이론 매뉴얼</div>
+<div id="topics"><details><summary>1 &nbsp; 평면 파이버 부재의 힘 보간</summary>
+<a class="topic" href="index.html">개요</a><ol><li><a href="index.html#balance">단면력</a></li>
+<li><a href="index.html#work">가상일로 구한 적합조건</a></li>
+<li><a href="index.html#check">삼각형 하중을 받는 캔틸레버</a></li>
+<li><a href="index.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>2 &nbsp; 하중 방향이 바뀌는 강재</summary>
+<a class="topic" href="steel.html">개요</a><ol><li><a href="steel.html#stress">정규화한 변형률과 응력</a></li>
+<li><a href="steel.html#slope">가지의 접선과 방향 전환</a></li>
+<li><a href="steel.html#check">처음 인장 방향으로 재하한 가지</a></li>
+<li><a href="steel.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>3 &nbsp; 압축만 받는 콘크리트</summary>
+<a class="topic" href="concrete.html">개요</a><ol><li><a href="concrete.html#envelope">포락선과 부호</a></li>
+<li><a href="concrete.html#history">제하와 균열의 닫힘</a></li>
+<li><a href="concrete.html#check">최대점과 잔여응력 구간의 검산</a></li>
+<li><a href="concrete.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>4 &nbsp; 두 축 휨을 받는 파이버 단면</summary>
+<a class="topic" href="section.html">개요</a><ol><li><a href="section.html#axes">일이 맞는 부호</a></li>
+<li><a href="section.html#parent">확정 상태(accepted)에서의 선형화</a></li>
+<li><a href="section.html#check">모멘트, 가상일, 접선강성의 검산</a></li>
+<li><a href="section.html#sources">참고문헌</a></li>
+</ol></details>
+<details open><summary>5 &nbsp; 보의 Corotational 정식화</summary>
+<a class="topic" aria-current="page" href="corotational.html">개요</a><ol><li><a href="corotational.html#frame">강체운동과 변형의 분리</a></li>
+<li><a href="corotational.html#strain">처음 길이를 기준으로 한 보간</a></li>
+<li><a href="corotational.html#derivative">기본 힘에서 공간 접선강성까지</a></li>
+<li><a href="corotational.html#check">곧은 보를 돌린 뒤 휘기</a></li>
+<li><a href="corotational.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>6 &nbsp; 보잉 효과와 축방향 적합조건</summary>
+<a class="topic" href="bowing.html">개요</a><ol><li><a href="bowing.html#extension">현의 길이와 중심선의 길이</a></li>
+<li><a href="bowing.html#compatibility">국부 힘의 평형과 길이 조건</a></li>
+<li><a href="bowing.html#condensation">평형을 맞춘 내부 변수의 소거</a></li>
+<li><a href="bowing.html#check">양 끝이 반대로 회전하는 탄성 보</a></li>
+<li><a href="bowing.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>7 &nbsp; 부재 축과 단부력의 부호</summary>
+<a class="topic" href="axes.html">개요</a><ol><li><a href="axes.html#frame">두 절점과 방향벡터로 정하는 축</a></li>
+<li><a href="axes.html#transform">좌표변환</a></li>
+<li><a href="axes.html#signs">자유도와 부호</a></li>
+<li><a href="axes.html#check">보, 기둥, 가새의 축</a></li>
+<li><a href="axes.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>8 &nbsp; 가상일, 조립, 구속</summary>
+<a class="topic" href="assembly.html">개요</a><ol><li><a href="assembly.html#work">평형의 약형</a></li>
+<li><a href="assembly.html#interpolation">보간과 접선강성</a></li>
+<li><a href="assembly.html#reduction">조립과 구속</a></li>
+<li><a href="assembly.html#check">강체 팔이 달린 보</a></li>
+<li><a href="assembly.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>9 &nbsp; 선형 보 요소</summary>
+<a class="topic" href="linear.html">개요</a><ol><li><a href="linear.html#range">가정</a></li>
+<li><a href="linear.html#stiffness">강성</a></li>
+<li><a href="linear.html#load">부재하중</a></li>
+<li><a href="linear.html#check">등분포하중을 받는 캔틸레버</a></li>
+<li><a href="linear.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>10 &nbsp; 선형 좌굴과 고유진동</summary>
+<a class="topic" href="stability.html">개요</a><ol><li><a href="stability.html#geometric">기하강성과 좌굴</a></li>
+<li><a href="stability.html#frequency">고유진동</a></li>
+<li><a href="stability.html#participation">지반운동에 대한 참여질량</a></li>
+<li><a href="stability.html#check">캔틸레버의 좌굴하중과 진동수</a></li>
+<li><a href="stability.html#sources">참고문헌</a></li>
+</ol></details>
+
+<div class="references"><b>검산</b><a href="verification.html#ch-5">이 장의 검산</a><b>부록</b>
+<a href="implementation.html#chapter-5">소스 코드와 버전</a></div>
+</div></nav>
+<main id="main"><div class="trail"><div><a href="index.html">이론 매뉴얼</a> &nbsp; / &nbsp; 제5장</div><a href="bowing.html">다음 항목 ›</a></div>
+<article>
+<h1>보의 Corotational 정식화</h1>
+<p>보는 파이버에 변형률이 생기지 않고도 크게 회전할 수 있다. 변형을 재려면 양 끝을 잇는 현을 따라가며, 움직이는 좌표계에서 단부의 회전을 나타낸다.</p>
+<section><h2 id="frame">1 &nbsp; 강체운동과 변형의 분리</h2>
+<figure><svg viewBox="0 0 250 140" role="img" aria-label="처음과 회전한 현, 양 끝의 단면 방향벡터">
+<g stroke="#34566e" stroke-width="1.6" fill="none"><path stroke-dasharray="5 3" d="M17 112H222"/>
+<path d="M27 92L215 33 M20 71L34 113 M208 12L222 54"/>
+<path stroke="#b14c23" d="M121 62l34 -11l-7 -2m7 2l-5 6 M121 62l-10 -29l-2 7m2 -7l6 4"/><g font-size="12" fill="#2d485d" stroke="none"><text x="8" y="94">i</text><text x="228" y="36">j</text><text x="159" y="51">x</text><text x="100" y="30">z</text><text x="80" y="128">기준선</text></g></g></svg>
+<figcaption>국부 x축은 현을 따른다. 함께 회전하는 방향벡터가 축 둘레의 회전을 정한다.</figcaption></figure><p>아래의 정의에는 전역좌표를 쓴다. Xᵢ와 Xⱼ는 처음 위치, uᵢ와 uⱼ는 병진변위이다. Q₀과 Q는 처음과 현재의 국부 단위벡터를 행으로 갖는다. Rₐ는 기준 벡터를 현재 방향으로 돌린다.</p><div class="eq" id="eq-5.1"><span>c = Xⱼ − Xᵢ + uⱼ − uᵢ, &nbsp; Δ = ‖c‖ − L</span><a href="#eq-5.1" aria-label="식 5.1">(5.1)</a></div><p class="basis" data-for="5.1">현재의 현과 길이 변화 &nbsp;<a href="#ref-1">[1]</a></p><details class="symbols" data-eq="5.1" open><summary>기호와 단위 (5.1)</summary><dl><dt>Xᵢ, Xⱼ, uᵢ, uⱼ</dt><dd>단부 i와 j의 처음 위치와 병진변위 (m).</dd><dt>c, L, Δ</dt><dd>현재의 현 벡터, 처음 길이, 현의 신장 (m). 이중 막대는 길이를 뜻한다.</dd></dl></details><p>현재의 국부 x방향은 c/‖c‖이다. 양 끝에서 회전한 기준 z벡터의 평균을 x에 수직인 평면에 투영하고, 길이를 1로 맞춘 뒤 오른손 좌표계를 완성한다. 단부 회전벡터는 다음 상대회전행렬의 주 회전벡터이다.</p><div class="eq" id="eq-5.2"><span>φₐ = rotvec(Q Rₐ Q₀ᵀ), &nbsp; a ∈ {i, j}</span><a href="#eq-5.2" aria-label="식 5.2">(5.2)</a></div><p class="basis" data-for="5.2">이 프로그램에서 쓰는 상대회전 &nbsp;<a href="#ref-1">[1]</a></p><details class="symbols" data-eq="5.2" open><summary>기호와 단위 (5.2)</summary><dl><dt>φₐ, rotvec</dt><dd>단부 a의 국부 회전벡터 (rad)와 회전행렬에서 주 회전벡터를 구하는 연산.</dd><dt>Q, Q₀, Rₐ</dt><dd>현재와 처음의 전역–국부 좌표변환, 단부의 회전행렬. ᵀ는 전치를 뜻한다.</dd></dl></details><p>현의 길이가 0이 되거나, 방향벡터를 잃거나, 상대회전이 π에 가까우면 이 방법을 쓸 수 없다. 코드는 자릿수 손실을 줄이려고 처음 국부좌표에서 계산한다. 기본 변형 7개는 Δ와 두 단부의 국부 회전벡터이며, 절점 성분 12개에서 구한다.</p></section>
+<section><h2 id="strain">2 &nbsp; 처음 길이를 기준으로 한 보간</h2>
+<p>ξ는 i에서 0, j에서 1이다. 휨 성분 α(y 또는 z)의 곡률은 현을 기준으로 한 3차 Hermite 보간에서 얻는다. 변위 기반 요소는 일정한 축변형률과 별도의 탄성 비틀림을 쓴다.</p><div class="eq" id="eq-5.3"><span>κ<sub>α</sub> = [(6ξ − 4) φ<sub>iα</sub> + (6ξ − 2) φ<sub>jα</sub>] / L</span><a href="#eq-5.3" aria-label="식 5.3">(5.3)</a></div><p class="basis" data-for="5.3">두 단부 회전에서 구한 곡률 &nbsp;<a href="#ref-2">[2]</a></p><details class="symbols" data-eq="5.3" open><summary>기호와 단위 (5.3)</summary><dl><dt>κ<sub>α</sub>, ξ, L</dt><dd>국부 y축 또는 z축의 곡률 (m⁻¹), 위치의 비, 처음 길이 (m).</dd><dt>φ<sub>iα</sub>, φ<sub>jα</sub></dt><dd>선택한 축에 대해 현을 기준으로 잰 단부 회전 (rad).</dd></dl></details><div class="eq" id="eq-5.4"><span>ε₀ = Δ/L, &nbsp; τ = (φⱼₓ − φᵢₓ)/L</span><a href="#eq-5.4" aria-label="식 5.4">(5.4)</a></div><p class="basis" data-for="5.4">처음 길이로 나눈 축변형률과 선형으로 보간한 비틀림 &nbsp;<a href="#ref-2">[2]</a> <a href="#ref-3">[3]</a></p><details class="symbols" data-eq="5.4" open><summary>기호와 단위 (5.4)</summary><dl><dt>ε₀, Δ, L</dt><dd>기준축의 변형률, 현의 신장, 처음 길이 (m).</dd><dt>τ, φⱼₓ, φᵢₓ</dt><dd>길이당 비틀림각 (rad/m)과 국부 x축의 단부 회전 (rad).</dd></dl></details><p>τ에는 GJ를 곱한다. <a href="section.html#axes">파이버 단면력</a> 3개는 정규화한 Lobatto 가중치에 L을 곱해 적분한다. 단면마다 항복 정도가 다르면 축변형률이 일정해도 적분점의 축력은 서로 다를 수 있다. <a href="bowing.html#compatibility">제6장</a>에서 다른 적합조건을 다룬다.</p></section>
+<section><h2 id="derivative">3 &nbsp; 기본 힘에서 공간 접선강성까지</h2>
+<p>d는 기본 변형 벡터이고, J는 공간 병진과 회전벡터의 증분에 대한 야코비 행렬이다. Hₐ는 같은 증분에 대한 dₐ의 2차 미분이다. p는 기본 힘, Kᵦ는 재료 이력을 고정한 p의 미분이다.</p><div class="eq" id="eq-5.5"><span>f = Jᵀ p, &nbsp; K<sub>chart</sub> = Jᵀ Kᵦ J + ∑ₐ pₐ Hₐ</span><a href="#eq-5.5" aria-label="식 5.5">(5.5)</a></div><p class="basis" data-for="5.5">기본 변형에 대한 연쇄법칙 &nbsp;<a href="#ref-1">[1]</a></p><details class="symbols" data-eq="5.5" open><summary>기호와 단위 (5.5)</summary><dl><dt>f, p</dt><dd>절점과 기본 좌표의 힘과 모멘트 (N, N·m).</dd><dt>J, Hₐ</dt><dd>절점 증분에 대한 기본 변형의 1차 미분과 성분 a의 2차 미분.</dd><dt>K<sub>chart</sub>, Kᵦ</dt><dd>증분 좌표의 접선강성과 기본 접선강성. 각각 변형의 증분을 힘의 증분으로 바꾼다.</dd></dl></details><p>시험 상태의 회전은 현재 방향의 왼쪽에 곱한다. [m]× v = m × v라고 할 때, 코드는 현재 단부 모멘트 m으로 대각 회전 블록을 공간 미분으로 바꾼다.</p><div class="eq" id="eq-5.6"><span>K<sub>rot,rot</sub> = K<sub>chart,rot,rot</sub> − [m]× / 2</span><a href="#eq-5.6" aria-label="식 5.6">(5.6)</a></div><p class="basis" data-for="5.6">코드에서 왼쪽에 곱하는 공간 증분에 대한 보정 &nbsp;<a href="#ref-1">[1]</a></p><details class="symbols" data-eq="5.6" open><summary>기호와 단위 (5.6)</summary><dl><dt>K<sub>rot,rot</sub>, K<sub>chart,rot,rot</sub></dt><dd>공간 좌표와 증분 좌표의 대각 회전강성 블록 (N·m/rad).</dd><dt>[m]×</dt><dd>현재 단부 모멘트 벡터 (N·m)와의 외적을 나타내는 반대칭행렬.</dd></dl></details><p>이 보정은 증분을 정의하는 방법에 따라 달라진다. 공간 미분을 전치행렬과 평균해 대칭으로 만들면 모멘트의 회전 효과를 잃는다. 미분을 확인할 때는 요소와 같은 회전 갱신을 써야 한다.</p></section>
+<section><h2 id="check">4 &nbsp; 곧은 보를 돌린 뒤 휘기</h2>
+<p>첫 계산은 양 끝을 함께 옮기고 돌린다. 둘째 계산은 작은 변형을 더하고, j단의 공간 회전에 대해 힘과 모멘트 성분 12개를 모두 미분한다. 두 계산 모두 하중을 받은 적이 없는 단면에서 시작한다.</p><pre><code class="python">import numpy as np
+from structdesignpy import fiber
+
+yz = np.array([[-.1,-.05], [-.1,.05],
+               [ .1,-.05], [ .1,.05]])
+layout = fiber.FiberLayout3D(
+    (&quot;a&quot;,&quot;b&quot;,&quot;c&quot;,&quot;d&quot;), np.arange(4, dtype=np.int64),
+    yz, np.full(4, .001), np.zeros(4, dtype=np.int64)
+)
+from structdesignpy.core.kinematics.spatial import NodePose3D
+from structdesignpy.elements.frame3d import ReferenceFrame3D
+
+E, L = 200e9, 2.
+sec = fiber.AmbientFiberSection(
+    layout, (fiber.LinearElasticMaterial(E),)
+)
+frame = ReferenceFrame3D.from_endpoints((0,0,0), (L,0,0))
+i = NodePose3D.initial(frame.origin_m)
+j = NodePose3D.initial(frame.end_m)
+beam = fiber.FiberCorotationalElement(frame, sec, 1e6)
+p = beam.initialize_state(&quot;beam&quot;)
+angle = .37
+shift = np.array([.1,-.1,.2])
+turn = [0.,0.,angle]
+offset = L*np.array([np.cos(angle)-1, np.sin(angle), 0.])
+a = i.trial(shift, turn)
+b = j.trial(shift+offset, turn)
+def response(node):
+    return beam.evaluate(a, node, p).spatial
+assert np.max(abs(response(b).force)) &lt; 1e-6
+
+c = b.trial([.002, .001, -.0007], [.01, .03, -.02])
+r = response(c)
+v = np.array([0.,0.,0., .2,-.3,.4])
+def force(h):
+    return response(c.trial(h*v[:3], h*v[3:])).force
+h = 1e-6
+fd = (force(h) - force(-h))/(2*h)
+np.testing.assert_allclose(
+    fd, r.tangent[:,6:] @ v, rtol=2e-6, atol=1e-4
+)
+assert p.generation == 0</code></pre></section>
+
+<h2 id="sources">참고문헌</h2>
+<p>식 번호는 이 매뉴얼의 번호이다. 식 아래 대괄호의 번호를 누르면 출처로 이동하고, 출처의 식 번호를 누르면 돌아온다. 참고문헌에 적은 쪽과 식 번호는 원문의 것이다.</p>
+<ol class="refs"><li id="ref-1"><a href="https://doi.org/10.1016/0045-7825(90)90106-V">Crisfield, M. A. (1990).</a> <i>A consistent co-rotational formulation for non-linear, three-dimensional, beam-elements</i>. Computer Methods in Applied Mechanics and Engineering 81, 131–150. 일관된 선형화의 근거. 방향벡터의 규칙과 공간 증분의 정의는 이 프로그램에서 정한 것이다. <span class="backlinks">식 <a href="#eq-5.1">(5.1)</a> <a href="#eq-5.2">(5.2)</a> <a href="#eq-5.5">(5.5)</a> <a href="#eq-5.6">(5.6)</a></span></li>
+<li id="ref-2"><a href="https://teachbooks.tudelft.nl/computational-modelling/structural_linear/euler_bernouilli.html">Delft University of Technology.</a> <i>Computational Modelling, §4.1, Euler–Bernoulli beam elements</i>. Hermite 보간과 2차 미분. 국부 부호는 이 매뉴얼에서 정한 것을 쓴다. <span class="backlinks">식 <a href="#eq-5.3">(5.3)</a> <a href="#eq-5.4">(5.4)</a></span></li>
+<li id="ref-3"><a href="https://doi.org/10.1002/%28SICI%291096-9845%28199607%2925%3A7%3C711%3A%3AAID-EQE576%3E3.0.CO%3B2-9">Spacone, Filippou &amp; Taucer (1996).</a> <i>Fibre beam-column model for non-linear analysis of R/C frames. Part I, Formulation</i>. Earthquake Engineering &amp; Structural Dynamics 25, 711–725. 파이버 분할의 배경. 부호, 축, 이산화한 접선강성은 이 프로그램의 구현을 따른다. <span class="backlinks">식 <a href="#eq-5.4">(5.4)</a></span></li></ol>
+<p><a href="implementation.html#chapter-5">제5장의 소스 파일과 예제 버전</a></p>
+<p class="scope">이 검산은 위의 식만 확인한다. 실험 검증은 지정되지 않았고 실무 사용은 보류 상태이다.</p>
+</article>
+<footer><a href="section.html">‹ 이전 항목</a><a href="#top">맨 위로</a><a href="bowing.html">다음 항목 ›</a></footer>
+</main></div><script>
+(function () {
+  const link = document.getElementById("language");
+  const target = link.getAttribute("href");
+  function sync() { link.href = target + location.hash; }
+  sync();
+  window.addEventListener("hashchange", sync);
+})();
+</script></body></html>

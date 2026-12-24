@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>장별 검산 | StructDesignPy 이론 매뉴얼</title>
+<link rel="stylesheet" href="../manual.css">
+<link rel="stylesheet" href="../theory.css">
+<link rel="alternate" hreflang="en" href="../verification.html">
+</head>
+<body id="top">
+<a class="skip" href="#main">본문으로</a>
+<header><a class="brand" href="index.html">StructDesignPy</a><span>이론 매뉴얼</span>
+<a class="repo" href="https://github.com/structfire-lab/StructDesignPy">GitHub 저장소</a><a id="language" hreflang="en" lang="en" href="../verification.html">English</a></header>
+<div class="layout">
+<nav aria-label="이론 목차">
+<input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">목차</label>
+<div class="caption">이론 매뉴얼</div>
+<div id="topics"><details><summary>1 &nbsp; 평면 파이버 부재의 힘 보간</summary>
+<a class="topic" href="index.html">개요</a><ol><li><a href="index.html#balance">단면력</a></li>
+<li><a href="index.html#work">가상일로 구한 적합조건</a></li>
+<li><a href="index.html#check">삼각형 하중을 받는 캔틸레버</a></li>
+<li><a href="index.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>2 &nbsp; 하중 방향이 바뀌는 강재</summary>
+<a class="topic" href="steel.html">개요</a><ol><li><a href="steel.html#stress">정규화한 변형률과 응력</a></li>
+<li><a href="steel.html#slope">가지의 접선과 방향 전환</a></li>
+<li><a href="steel.html#check">처음 인장 방향으로 재하한 가지</a></li>
+<li><a href="steel.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>3 &nbsp; 압축만 받는 콘크리트</summary>
+<a class="topic" href="concrete.html">개요</a><ol><li><a href="concrete.html#envelope">포락선과 부호</a></li>
+<li><a href="concrete.html#history">제하와 균열의 닫힘</a></li>
+<li><a href="concrete.html#check">최대점과 잔여응력 구간의 검산</a></li>
+<li><a href="concrete.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>4 &nbsp; 두 축 휨을 받는 파이버 단면</summary>
+<a class="topic" href="section.html">개요</a><ol><li><a href="section.html#axes">일이 맞는 부호</a></li>
+<li><a href="section.html#parent">확정 상태(accepted)에서의 선형화</a></li>
+<li><a href="section.html#check">모멘트, 가상일, 접선강성의 검산</a></li>
+<li><a href="section.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>5 &nbsp; 보의 Corotational 정식화</summary>
+<a class="topic" href="corotational.html">개요</a><ol><li><a href="corotational.html#frame">강체운동과 변형의 분리</a></li>
+<li><a href="corotational.html#strain">처음 길이를 기준으로 한 보간</a></li>
+<li><a href="corotational.html#derivative">기본 힘에서 공간 접선강성까지</a></li>
+<li><a href="corotational.html#check">곧은 보를 돌린 뒤 휘기</a></li>
+<li><a href="corotational.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>6 &nbsp; 보잉 효과와 축방향 적합조건</summary>
+<a class="topic" href="bowing.html">개요</a><ol><li><a href="bowing.html#extension">현의 길이와 중심선의 길이</a></li>
+<li><a href="bowing.html#compatibility">국부 힘의 평형과 길이 조건</a></li>
+<li><a href="bowing.html#condensation">평형을 맞춘 내부 변수의 소거</a></li>
+<li><a href="bowing.html#check">양 끝이 반대로 회전하는 탄성 보</a></li>
+<li><a href="bowing.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>7 &nbsp; 부재 축과 단부력의 부호</summary>
+<a class="topic" href="axes.html">개요</a><ol><li><a href="axes.html#frame">두 절점과 방향벡터로 정하는 축</a></li>
+<li><a href="axes.html#transform">좌표변환</a></li>
+<li><a href="axes.html#signs">자유도와 부호</a></li>
+<li><a href="axes.html#check">보, 기둥, 가새의 축</a></li>
+<li><a href="axes.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>8 &nbsp; 가상일, 조립, 구속</summary>
+<a class="topic" href="assembly.html">개요</a><ol><li><a href="assembly.html#work">평형의 약형</a></li>
+<li><a href="assembly.html#interpolation">보간과 접선강성</a></li>
+<li><a href="assembly.html#reduction">조립과 구속</a></li>
+<li><a href="assembly.html#check">강체 팔이 달린 보</a></li>
+<li><a href="assembly.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>9 &nbsp; 선형 보 요소</summary>
+<a class="topic" href="linear.html">개요</a><ol><li><a href="linear.html#range">가정</a></li>
+<li><a href="linear.html#stiffness">강성</a></li>
+<li><a href="linear.html#load">부재하중</a></li>
+<li><a href="linear.html#check">등분포하중을 받는 캔틸레버</a></li>
+<li><a href="linear.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>10 &nbsp; 선형 좌굴과 고유진동</summary>
+<a class="topic" href="stability.html">개요</a><ol><li><a href="stability.html#geometric">기하강성과 좌굴</a></li>
+<li><a href="stability.html#frequency">고유진동</a></li>
+<li><a href="stability.html#participation">지반운동에 대한 참여질량</a></li>
+<li><a href="stability.html#check">캔틸레버의 좌굴하중과 진동수</a></li>
+<li><a href="stability.html#sources">참고문헌</a></li>
+</ol></details>
+
+<div class="references"><b>검산</b><a href="verification.html">검산</a><b>부록</b>
+<a href="implementation.html">소스 코드와 버전</a></div>
+</div></nav>
+<main id="main"><div class="trail"><div><a href="index.html">이론 매뉴얼</a> &nbsp; / &nbsp; 장별 검산</div></div>
+<article>
+<h1>장별 검산</h1>
+<p>각 검산은 정해 둔 수치나 이론의 성질을 확인한다. 실험 검증은 지정되지 않았고 실무 사용은 보류 상태이다.</p>
+<p><a href="implementation.html">같은 버전의 wheel과 의존 패키지</a>를 쓴다. 신뢰할 수 있는 저장소 사본의 최상위 폴더에서 다음 명령을 실행하면 검토한 식, 기호, 인용을 확인하고 예제 10개를 모두 실행한다.</p>
+<pre><code>python -I -B verification/check_theory.py</code></pre>
+<p>예제는 오프라인 매뉴얼에도 들어 있다. 전체 확인에는 저장소가 필요하다. 이 스크립트는 HTML에 있는 Python 코드를 실행하므로, 바뀐 내용을 먼저 검토한 뒤 실행한다. 해시가 맞으면 목록과 일치한다는 뜻이며, 과학적 검토는 따로 필요하다.</p>
+<section><h2 id="ch-1">1 &nbsp; 평면 파이버 부재의 힘 보간</h2>
+<p>선형으로 커지는 하중에서 자유단 변위를 확인한다.</p>
+<p><a href="index.html">이론</a> · <a href="index.html#check">Python 검산</a> · <a href="implementation.html#chapter-1">소스 파일</a></p></section><section><h2 id="ch-2">2 &nbsp; 하중 방향이 바뀌는 강재</h2>
+<p>매끄러운 강재 법칙의 처음 인장 가지를 확인한다.</p>
+<p><a href="steel.html">이론</a> · <a href="steel.html#check">Python 검산</a> · <a href="implementation.html#chapter-2">소스 파일</a></p></section><section><h2 id="ch-3">3 &nbsp; 압축만 받는 콘크리트</h2>
+<p>콘크리트 압축 포락선의 부호와 끝점을 확인한다.</p>
+<p><a href="concrete.html">이론</a> · <a href="concrete.html#check">Python 검산</a> · <a href="implementation.html#chapter-3">소스 파일</a></p></section><section><h2 id="ch-4">4 &nbsp; 두 축 휨을 받는 파이버 단면</h2>
+<p>모멘트, 단면의 일, 방향 미분을 확인한다.</p>
+<p><a href="section.html">이론</a> · <a href="section.html#check">Python 검산</a> · <a href="implementation.html#chapter-4">소스 파일</a></p></section><section><h2 id="ch-5">5 &nbsp; 보의 Corotational 정식화</h2>
+<p>강체 회전을 변형에서 분리하고 공간 접선강성을 확인한다.</p>
+<p><a href="corotational.html">이론</a> · <a href="corotational.html#check">Python 검산</a> · <a href="implementation.html#chapter-5">소스 파일</a></p></section><section><h2 id="ch-6">6 &nbsp; 보잉 효과와 축방향 적합조건</h2>
+<p>양 끝이 반대로 회전할 때의 적합조건과 내부 평형을 확인한다.</p>
+<p><a href="bowing.html">이론</a> · <a href="bowing.html#check">Python 검산</a> · <a href="implementation.html#chapter-6">소스 파일</a></p></section><section><h2 id="ch-7">7 &nbsp; 부재 축과 단부력의 부호</h2>
+<p>보, 기둥, 가새의 축과 가상일을 확인한다.</p>
+<p><a href="axes.html">이론</a> · <a href="axes.html#check">Python 검산</a> · <a href="implementation.html#chapter-7">소스 파일</a></p></section><section><h2 id="ch-8">8 &nbsp; 가상일, 조립, 구속</h2>
+<p>강체 팔이 달린 보의 처짐, 반력, 일을 확인한다.</p>
+<p><a href="assembly.html">이론</a> · <a href="assembly.html#check">Python 검산</a> · <a href="implementation.html#chapter-8">소스 파일</a></p></section><section><h2 id="ch-9">9 &nbsp; 선형 보 요소</h2>
+<p>등분포하중을 받는 캔틸레버를 이론해와 비교한다.</p>
+<p><a href="linear.html">이론</a> · <a href="linear.html#check">Python 검산</a> · <a href="implementation.html#chapter-9">소스 파일</a></p></section><section><h2 id="ch-10">10 &nbsp; 선형 좌굴과 고유진동</h2>
+<p>캔틸레버의 좌굴하중과 1차 진동수를 이론해와 비교한다.</p>
+<p><a href="stability.html">이론</a> · <a href="stability.html#check">Python 검산</a> · <a href="implementation.html#chapter-10">소스 파일</a></p></section></article>
+<footer><a href="index.html">첫 항목</a><a href="#top">맨 위로</a></footer>
+</main></div><script>
+(function () {
+  const link = document.getElementById("language");
+  const target = link.getAttribute("href");
+  function sync() { link.href = target + location.hash; }
+  sync();
+  window.addEventListener("hashchange", sync);
+})();
+</script></body></html>

@@ -35,4 +35,5 @@ jobs:
           python -m pip install --no-index dist/*.whl
           python -m pip check
           python -I -c "from structdesignpy.fiber import ForceBasedFiberFrame2D"
+          python -I -B verification/check_languages.py
           python -I -B verification/check_theory.py
