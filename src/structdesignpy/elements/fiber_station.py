@@ -13,7 +13,11 @@ def lobatto_rule(count):
     if type(count) is not int or count not in (3, 5, 7):
         raise ValueError("explicit 3, 5 or 7 Lobatto stations required")
     polynomial = Legendre.basis(count - 1)
-    points = np.r_[-1.0, np.sort(polynomial.deriv().roots()), 1.0]
+    # Legendre derivative roots are real even when stored in a complex array.
+    roots = np.asarray(polynomial.deriv().roots())
+    if (roots.imag != 0.0).any():
+        raise ArithmeticError("Lobatto stations must be real")
+    points = np.r_[-1.0, np.sort(roots.real), 1.0]
     weights = 1.0 / (count * (count - 1) * polynomial(points) ** 2)
     return tuple((float((x + 1.0) / 2.0), float(w)) for x, w in zip(points, weights, strict=True))
 
