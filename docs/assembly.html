@@ -104,7 +104,7 @@
 <p>For a nonzero reference nodal load, the work scale is the smaller of the scaled load norm and the reference force times the reference length. When only a proportional member load supplies the reference, the solver uses the latter product. Record both scales when comparing runs. These limits govern equilibrium and the control equation. Element compatibility and the linear solution have separate checks.</p>
 <p>For a sensitive response, repeat the analysis with smaller increments. Compare reactions and displacements at common accepted points and record the first rejected target. See the <a href="https://github.com/structfire-lab/StructDesignPy/blob/c1d73c65d4b66f46bae3ac315cea3825e96e308e/src/structdesignpy/solvers/spatial_control.py">path control implementation</a>.</p></section>
 <section><h2 id="check">4 &nbsp; A beam with a rigid arm</h2>
-<p>A beam of 6 m carries a rigid arm of 0.3 m with 10 kN downward at its end. Only the beam bends, so the deflection is P[(L + a)³ − a³]/(3EI) = 52.0875 mm. The reactions are 10 kN and 63 kN·m.</p><pre><code class="python">import numpy as np
+<p>A beam of 6 m carries a rigid arm of 0.3 m with 10 kN downward at its end. Only the beam bends, so the deflection is P[(L + a)³ − a³]/(3EI) ≈ 52.088 mm. The reactions are 10 kN and 63 kN·m.</p><pre><code class="python">import numpy as np
 import structdesignpy as sd
 
 E, A, I, L, arm = 200e9, .01, 8e-5, 6., .3
