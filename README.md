@@ -57,7 +57,7 @@ interface. It does not change the license or imply confidentiality.
 ## Theory Guide
 
 Browse the [Theory Guide](https://structfire-lab.github.io/StructDesignPy/index.html) or open the corresponding HTML file in your checkout.
-[한국어 이론 매뉴얼](https://structfire-lab.github.io/StructDesignPy/ko/index.html) · [국문 검산 목록](https://structfire-lab.github.io/StructDesignPy/ko/verification.html)
+[한국어 이론 매뉴얼](https://structfire-lab.github.io/StructDesignPy/ko/index.html) · [한국어 검산 목록](https://structfire-lab.github.io/StructDesignPy/ko/verification.html)
 
 Each equation includes local symbol definitions, units and source links.
 Use the language link to switch between English and Korean at the same section.
