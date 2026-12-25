@@ -85,6 +85,13 @@
 <li><a href="stability.html#check">Buckling load and frequency of a cantilever</a></li>
 <li><a href="stability.html#sources">References</a></li>
 </ol></details>
+<details><summary>11 &nbsp; H sections and a yield plateau</summary>
+<a class="topic" href="shapes.html">Overview</a><ol><li><a href="shapes.html#dimensions">Fibers from the dimensions</a></li>
+<li><a href="shapes.html#plateau">Yield plateau and hardening</a></li>
+<li><a href="shapes.html#steps">Reversal, repeated strain and step size</a></li>
+<li><a href="shapes.html#check">Moment of an H beyond the plateau</a></li>
+<li><a href="shapes.html#sources">References</a></li>
+</ol></details>
 
 <div class="references"><b>Verification</b><a href="verification.html">Verification</a><b>Appendix</b>
 <a href="implementation.html">Source code and versions</a></div>
@@ -92,7 +99,7 @@
 <main id="main"><div class="trail"><div><a href="index.html">Theory Guide</a> &nbsp; / &nbsp; Verification by chapter</div></div>
 <article><h1>Verification by chapter</h1>
 <p>Each check tests a stated numerical or analytical property. Experimental validation is unassigned and production use is on hold.</p>
-<p>Use the <a href="implementation.html">matching wheel and dependencies</a>. From the root of a trusted repository checkout, run the following command to check the reviewed equations, symbol definitions and citations and execute all 10 local examples.</p>
+<p>Use the <a href="implementation.html">matching wheel and dependencies</a>. From the root of a trusted repository checkout, run the following command to check the reviewed equations, symbol definitions and citations and execute all 11 local examples.</p>
 <pre><code>python -I -B verification/check_theory.py</code></pre>
 <p>The offline manual contains the examples. The full check requires the repository. The script runs Python from the HTML, so review any changes before running it. A matching digest establishes consistency with the manifest. Scientific review remains necessary.</p>
 <section><h2 id="ch-1">1 &nbsp; Force interpolation in a planar fiber member</h2>
@@ -115,7 +122,9 @@
 <p>Compare a cantilever under a uniform load with theory.</p>
 <p><a href="linear.html">Theory</a> · <a href="linear.html#check">Python check</a> · <a href="implementation.html#chapter-9">Source files</a></p></section><section><h2 id="ch-10">10 &nbsp; Linear buckling and natural frequencies</h2>
 <p>Compare the buckling load and first frequency of a cantilever with theory.</p>
-<p><a href="stability.html">Theory</a> · <a href="stability.html#check">Python check</a> · <a href="implementation.html#chapter-10">Source files</a></p></section></article>
+<p><a href="stability.html">Theory</a> · <a href="stability.html#check">Python check</a> · <a href="implementation.html#chapter-10">Source files</a></p></section><section><h2 id="ch-11">11 &nbsp; H sections and a yield plateau</h2>
+<p>Compare the moment of an H with the sum over its fibers, elastic, on the plateau and hardened.</p>
+<p><a href="shapes.html">Theory</a> · <a href="shapes.html#check">Python check</a> · <a href="implementation.html#chapter-11">Source files</a></p></section></article>
 <footer><a href="index.html">First topic</a><a href="#top">Back to top</a></footer>
 </main></div><script>
 (function () {
