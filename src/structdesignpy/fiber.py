@@ -23,6 +23,7 @@ from structdesignpy.materials.concrete_kent_scott_park import ConcreteKentScottP
 from structdesignpy.materials.concrete_tension import ConcreteLinearTensionSoftening
 from structdesignpy.materials.steel_bilinear_kinematic import SteelBilinearKinematic
 from structdesignpy.materials.steel_menegotto_pinto import SteelMenegottoPinto
+from structdesignpy.materials.steel_trilinear_kinematic import SteelTrilinearKinematic
 from structdesignpy.sections.ambient_fiber import AmbientFiberSection
 from structdesignpy.sections.fiber_geometry import FiberLayout3D
 from structdesignpy.solvers.ambient_session import AmbientSession, AmbientStep
@@ -74,6 +75,7 @@ __all__ = [
     "SpatialRigidLink",
     "SteelBilinearKinematic",
     "SteelMenegottoPinto",
+    "SteelTrilinearKinematic",
     "capture",
     "capture_force_based_member",
     "load_path",

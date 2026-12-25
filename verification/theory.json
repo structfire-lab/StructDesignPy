@@ -58,5 +58,11 @@
     "references": "c3cd5ef481177c266f5ad6cd0f7f0b93f069777c644330c2202b391bcd80651e",
     "notation": "1cff94fca884f942ff08378ef1162e3652facb7d6799fd148f4b8e9ed8b1d70c",
     "equations": 4
+  },
+  "shapes.html": {
+    "python": "479ecfacc2615e49cedaadfc997b45ab8cc03b73e3a920caba5c309c2081f339",
+    "references": "430a21e992502548526d18359c7c75f0f870c7d491d41dd7c87b065f82c60256",
+    "notation": "14ca65fb1ce55e288881f5d55d0ea86c1e6afdd62cc633c482bf0533c261ddb7",
+    "equations": 2
   }
 }

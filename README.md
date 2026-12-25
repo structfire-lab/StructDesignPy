@@ -10,10 +10,12 @@ The ambient engine can be installed independently of FireDesignPy. Each release 
 
 ## Installation
 
-Use a clean environment with Python 3.12 or later.
+This checkout contains the 0.1.0rc9 candidate. To run its examples, use a clean
+environment with Python 3.12 or later and install from the repository root.
+FireDesignPy 0.1.0rc4 requires StructDesignPy 0.1.0rc8. Keep that pair in a separate environment.
 
 ```console
-python -m pip install "structdesignpy==0.1.0rc8"
+python -m pip install .
 python -m pip check
 ```
 
@@ -27,7 +29,7 @@ from importlib.metadata import version
 
 from structdesignpy.fiber import ForceBasedFiberFrame2D
 
-assert version("structdesignpy") == "0.1.0rc8"
+assert version("structdesignpy") == "0.1.0rc9"
 ```
 
 The force-based element is an explicit option for ambient planar models.
@@ -36,7 +38,7 @@ This import check does not establish structural capacity or design suitability.
 
 ## What the example checks
 
-The following check uses the ambient planar force-based element in 0.1.0rc8.
+The following check uses the ambient planar force-based element in 0.1.0rc9.
 
 ```python
 from math import isclose

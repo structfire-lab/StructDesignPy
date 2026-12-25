@@ -85,6 +85,13 @@
 <li><a href="stability.html#check">캔틸레버의 좌굴하중과 진동수</a></li>
 <li><a href="stability.html#sources">참고문헌</a></li>
 </ol></details>
+<details><summary>11 &nbsp; H형강 단면과 항복평탄부</summary>
+<a class="topic" href="shapes.html">개요</a><ol><li><a href="shapes.html#dimensions">치수로 만드는 파이버</a></li>
+<li><a href="shapes.html#plateau">항복평탄부와 경화</a></li>
+<li><a href="shapes.html#steps">방향 전환, 같은 변형률의 반복, 증분의 크기</a></li>
+<li><a href="shapes.html#check">평탄부를 지난 H형강의 모멘트</a></li>
+<li><a href="shapes.html#sources">참고문헌</a></li>
+</ol></details>
 
 <div class="references"><b>검산</b><a href="verification.html">검산</a><b>부록</b>
 <a href="implementation.html">소스 코드와 버전</a></div>
@@ -93,7 +100,7 @@
 <article>
 <h1>장별 검산</h1>
 <p>각 검산은 정해 둔 수치나 이론의 성질을 확인한다. 실험 검증은 지정되지 않았고 실무 사용은 보류 상태이다.</p>
-<p><a href="implementation.html">같은 버전의 wheel과 의존 패키지</a>를 쓴다. 신뢰할 수 있는 저장소 사본의 최상위 폴더에서 다음 명령을 실행하면 검토한 식, 기호, 인용을 확인하고 예제 10개를 모두 실행한다.</p>
+<p><a href="implementation.html">같은 버전의 wheel과 의존 패키지</a>를 쓴다. 신뢰할 수 있는 저장소 사본의 최상위 폴더에서 다음 명령을 실행하면 검토한 식, 기호, 인용을 확인하고 예제 11개를 모두 실행한다.</p>
 <pre><code>python -I -B verification/check_theory.py</code></pre>
 <p>예제는 오프라인 매뉴얼에도 들어 있다. 전체 확인에는 저장소가 필요하다. 이 스크립트는 HTML에 있는 Python 코드를 실행하므로, 바뀐 내용을 먼저 검토한 뒤 실행한다. 해시가 맞으면 목록과 일치한다는 뜻이며, 과학적 검토는 따로 필요하다.</p>
 <section><h2 id="ch-1">1 &nbsp; 평면 파이버 부재의 힘 보간</h2>
@@ -116,7 +123,9 @@
 <p>등분포하중을 받는 캔틸레버를 이론해와 비교한다.</p>
 <p><a href="linear.html">이론</a> · <a href="linear.html#check">Python 검산</a> · <a href="implementation.html#chapter-9">소스 파일</a></p></section><section><h2 id="ch-10">10 &nbsp; 선형 좌굴과 고유진동</h2>
 <p>캔틸레버의 좌굴하중과 1차 진동수를 이론해와 비교한다.</p>
-<p><a href="stability.html">이론</a> · <a href="stability.html#check">Python 검산</a> · <a href="implementation.html#chapter-10">소스 파일</a></p></section></article>
+<p><a href="stability.html">이론</a> · <a href="stability.html#check">Python 검산</a> · <a href="implementation.html#chapter-10">소스 파일</a></p></section><section><h2 id="ch-11">11 &nbsp; H형강 단면과 항복평탄부</h2>
+<p>H형강의 모멘트를 탄성, 평탄부, 경화 상태에서 파이버별 합과 비교한다.</p>
+<p><a href="shapes.html">이론</a> · <a href="shapes.html#check">Python 검산</a> · <a href="implementation.html#chapter-11">소스 파일</a></p></section></article>
 <footer><a href="index.html">첫 항목</a><a href="#top">맨 위로</a></footer>
 </main></div><script>
 (function () {
