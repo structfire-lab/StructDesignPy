@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>강체 바닥 골조의 응답스펙트럼 해석 | StructDesignPy 이론 매뉴얼</title>
+<link rel="stylesheet" href="../manual.css">
+<link rel="stylesheet" href="../theory.css">
+<link rel="alternate" hreflang="en" href="../spectrum.html">
+<link rel="stylesheet" href="../find.css">
+<script defer src="../lookup.js"></script>
+<script defer src="../find.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">본문으로</a>
+<header><a class="brand" href="index.html"><img class="lab-mark" src="../assets/structfire-lab.png" alt="StructFire Lab" width="50" height="50">StructDesignPy</a><span>이론 매뉴얼</span>
+<a class="repo" href="https://github.com/structfire-lab/StructDesignPy">GitHub 저장소</a><a id="language" hreflang="en" lang="en" href="../spectrum.html">English</a></header>
+<div class="layout">
+<nav aria-label="이론 목차">
+<input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">목차</label>
+<div class="caption">이론 매뉴얼</div>
+<div id="topics"><details><summary>1 &nbsp; 평면 파이버 부재의 힘 보간</summary>
+<a class="topic" href="index.html">개요</a><ol><li><a href="index.html#balance">단면력</a></li>
+<li><a href="index.html#work">가상일로 구한 적합조건</a></li>
+<li><a href="index.html#check">삼각형 하중을 받는 캔틸레버</a></li>
+<li><a href="index.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>2 &nbsp; 하중 방향이 바뀌는 강재</summary>
+<a class="topic" href="steel.html">개요</a><ol><li><a href="steel.html#stress">정규화한 변형률과 응력</a></li>
+<li><a href="steel.html#slope">가지의 접선과 방향 전환</a></li>
+<li><a href="steel.html#check">처음 인장 방향으로 재하한 가지</a></li>
+<li><a href="steel.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>3 &nbsp; 압축만 받는 콘크리트</summary>
+<a class="topic" href="concrete.html">개요</a><ol><li><a href="concrete.html#envelope">포락선과 부호</a></li>
+<li><a href="concrete.html#history">제하와 균열의 닫힘</a></li>
+<li><a href="concrete.html#check">최대점과 잔여응력 구간의 검산</a></li>
+<li><a href="concrete.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>4 &nbsp; 두 축 휨을 받는 파이버 단면</summary>
+<a class="topic" href="section.html">개요</a><ol><li><a href="section.html#axes">일이 맞는 부호</a></li>
+<li><a href="section.html#parent">확정 상태(accepted)에서의 선형화</a></li>
+<li><a href="section.html#check">모멘트, 가상일, 접선강성의 검산</a></li>
+<li><a href="section.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>5 &nbsp; 보의 Corotational 정식화</summary>
+<a class="topic" href="corotational.html">개요</a><ol><li><a href="corotational.html#frame">강체운동과 변형의 분리</a></li>
+<li><a href="corotational.html#strain">처음 길이를 기준으로 한 보간</a></li>
+<li><a href="corotational.html#derivative">기본 힘에서 공간 접선강성까지</a></li>
+<li><a href="corotational.html#check">곧은 보를 돌린 뒤 휘기</a></li>
+<li><a href="corotational.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>6 &nbsp; 보잉 효과와 축방향 적합조건</summary>
+<a class="topic" href="bowing.html">개요</a><ol><li><a href="bowing.html#extension">현의 길이와 중심선의 길이</a></li>
+<li><a href="bowing.html#compatibility">국부 힘의 평형과 길이 조건</a></li>
+<li><a href="bowing.html#condensation">평형을 맞춘 내부 변수의 소거</a></li>
+<li><a href="bowing.html#check">양 끝이 반대로 회전하는 탄성 보</a></li>
+<li><a href="bowing.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>7 &nbsp; 부재 축과 단부력의 부호</summary>
+<a class="topic" href="axes.html">개요</a><ol><li><a href="axes.html#frame">두 절점과 방향벡터로 정하는 축</a></li>
+<li><a href="axes.html#transform">좌표변환</a></li>
+<li><a href="axes.html#signs">자유도와 부호</a></li>
+<li><a href="axes.html#check">보, 기둥, 가새의 축</a></li>
+<li><a href="axes.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>8 &nbsp; 가상일, 조립, 구속</summary>
+<a class="topic" href="assembly.html">개요</a><ol><li><a href="assembly.html#work">평형의 약형</a></li>
+<li><a href="assembly.html#interpolation">보간과 접선강성</a></li>
+<li><a href="assembly.html#reduction">조립과 구속</a></li>
+<li><a href="assembly.html#check">강체 팔이 달린 보</a></li>
+<li><a href="assembly.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>9 &nbsp; 선형 보 요소</summary>
+<a class="topic" href="linear.html">개요</a><ol><li><a href="linear.html#range">가정</a></li>
+<li><a href="linear.html#stiffness">강성</a></li>
+<li><a href="linear.html#load">부재하중</a></li>
+<li><a href="linear.html#check">등분포하중을 받는 캔틸레버</a></li>
+<li><a href="linear.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>10 &nbsp; 선형 좌굴과 고유진동</summary>
+<a class="topic" href="stability.html">개요</a><ol><li><a href="stability.html#geometric">기하강성과 좌굴</a></li>
+<li><a href="stability.html#frequency">고유진동</a></li>
+<li><a href="stability.html#participation">지반운동에 대한 참여질량</a></li>
+<li><a href="stability.html#check">캔틸레버의 좌굴하중과 진동수</a></li>
+<li><a href="stability.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>11 &nbsp; H형강 단면과 항복평탄부</summary>
+<a class="topic" href="shapes.html">개요</a><ol><li><a href="shapes.html#dimensions">치수로 만드는 파이버</a></li>
+<li><a href="shapes.html#plateau">항복평탄부와 경화</a></li>
+<li><a href="shapes.html#steps">방향 전환, 같은 변형률의 반복, 증분의 크기</a></li>
+<li><a href="shapes.html#check">평탄부를 지난 H형강의 모멘트</a></li>
+<li><a href="shapes.html#sources">참고문헌</a></li>
+</ol></details>
+
+<details open><summary>12 &nbsp; 강체 바닥 골조의 응답스펙트럼 해석</summary>
+<a class="topic" aria-current="page" href="spectrum.html">개요</a><ol><li><a href="spectrum.html#floor">바닥 운동과 질량</a></li>
+<li><a href="spectrum.html#reduce">정적 축약과 모드별 하중</a></li>
+<li><a href="spectrum.html#peaks">층간변위비와 모드 조합</a></li>
+<li><a href="spectrum.html#check">두 모드 예제와 6층 골조 검산</a></li>
+<li><a href="spectrum.html#sources">참고문헌</a></li>
+</ol></details>
+<div class="references"><b>검산</b><a href="verification.html#ch-12">이 장의 검산</a><b>부록</b>
+<a href="implementation.html#chapter-12">소스 코드와 버전</a></div>
+</div></nav>
+<main id="main"><div class="trail"><div><a href="index.html">이론 매뉴얼</a> &nbsp; / &nbsp; 제12장</div></div>
+<article>
+
+<h1>강체 바닥 골조의 응답스펙트럼 해석</h1>
+<p>같은 골조에서 1차 모드가 X방향 기초전단의 대부분을 설명하면서 Y방향에는 거의 기여하지 않는 이유는 무엇일까? 모드 순서는 고유진동수로 정해지지만 각 모드의 기여도는 가진 방향에 따라 달라진다. 조합 결과와 함께 방향별 유효질량을 확인한다.</p>
+<section><h2 id="floor">1 &nbsp; 바닥 운동과 질량</h2>
+<p>검산용 골조는 층고 4 m의 6층이며 X방향 4.2 m 두 경간, Y방향 7.2 m 한 경간이다. 네 모서리 기둥의 밑면은 고정한다. 층마다 6개 절점에 각각 5,000 kg을 둔다. 바닥 면내 운동만 구속하며 절점의 UZ, RX, RY는 독립으로 둔다.</p>
+<p>부재는 자체 질량과 기하강성을 제외한 선형 Timoshenko 골조 요소다. 탄성계수는 26.681058 GPa, 포아송비는 0.167이다. 보와 기둥의 폭×높이는 각각 0.5×0.8 m와 0.8×0.8 m이고, 비틀림상수는 0.020 m⁴와 0.058 m⁴로 지정한다. 두 방향 전단면적은 단면적의 5/6이다. 별도 비대칭 1층 검산에서는 한 모서리 기둥만 0.6×0.6 m, 0.018 m⁴로 바꾸고 1 kN·m 토크를 가한다.</p>
+<div class="eq" id="eq-12.1"><span>Uₓ = u − yθ, &nbsp; Uᵧ = v + xθ, &nbsp; R<sub>z</sub> = θ</span><a href="#eq-12.1">(12.1)</a></div>
+<p class="basis" data-for="12.1">축약 전 구속 변환에 사용하는 전역 Z축 미소 강체회전에서 유도했다. <a href="#ref-1">[1]</a></p>
+<details class="symbols" data-eq="12.1" open><summary>기호와 단위 (12.1)</summary><dl><dt>u, v, θ</dt><dd>기준점 병진변위(m)와 오른손 법칙에 따른 회전각(rad).</dd><dt>x, y</dt><dd>기준점에서 절점까지의 부호 있는 좌표차(m).</dd><dt>Uₓ, Uᵧ, R<sub>z</sub></dt><dd>절점 병진변위(m)와 회전각(rad).</dd></dl></details>
+<p>바닥 한 절점을 기준으로 구속하고 절점 운동을 평균하여 질량중심의 응답을 구한다. 이 점에서 질량 1차 모멘트는 0이다. 질량에 반경의 제곱을 곱해 합산하면 극질량관성모멘트는 741,600 kg·m²이고 각 수평방향 질량은 30,000 kg이다.</p>
+</section>
+<section><h2 id="reduce">2 &nbsp; 정적 축약과 모드별 하중</h2>
+<div class="eq" id="eq-12.2"><span>K S = Hᵀ, &nbsp; K<sub>c</sub> = (H S)⁻¹</span><a href="#eq-12.2">(12.2)</a></div>
+<p class="basis" data-for="12.2">층별 단위 일반화 하중에 대한 가상일로부터 유연도 형태를 유도했다. 이 예제에서는 질량이 없는 좌표만 소거한다. <a href="#ref-1">[1]</a></p>
+<details class="symbols" data-eq="12.2" open><summary>기호와 단위 (12.2)</summary><dl><dt>K, K<sub>c</sub></dt><dd>구속 후 강성행렬과 축약 강성행렬. 행은 N 또는 N·m, 열은 m 또는 rad에 대응한다.</dd><dt>H, Hᵀ</dt><dd>층 중심 운동을 구하는 행렬과 가상일을 보존하도록 하중을 전달하는 전치행렬.</dd><dt>S</dt><dd>층 단위 힘 또는 토크당 변위와 회전각.</dd></dl></details>
+<div class="eq" id="eq-12.3"><span>Γᵢ = φᵢᵀ M r, &nbsp; mᵢ = Γᵢ², &nbsp; Vᵢ = −mᵢ S<sub>a,i</sub></span><a href="#eq-12.3">(12.3)</a></div>
+<p class="basis" data-for="12.3">지반가속도에 대한 상대운동과 질량 정규화 모드를 사용했다. 부호는 탄성 복원력 출력에 따른다. <a href="#ref-2">[2]</a></p>
+<details class="symbols" data-eq="12.3" open><summary>기호와 단위 (12.3)</summary><dl><dt>i, φᵢ, M</dt><dd>모드 번호, 질량 정규화 모드벡터, 층 질량행렬(kg 및 kg·m²).</dd><dt>r, Γᵢ, mᵢ</dt><dd>단위 수평 가진 영향벡터, 모드 참여계수(√kg)와 유효모드질량(kg).</dd><dt>Vᵢ, S<sub>a,i</sub></dt><dd>부호 있는 탄성 기초전단력(N)과 의사가속도 스펙트럼 값(m/s²).</dd></dl></details>
+</section>
+<section><h2 id="peaks">3 &nbsp; 층간변위비와 모드 조합</h2>
+<div class="eq" id="eq-12.4"><span>d<sub>k,i</sub> = (u<sub>k,i</sub> − u<sub>k−1,i</sub>) / hₖ</span><a href="#eq-12.4">(12.4)</a></div>
+<p class="basis" data-for="12.4">각 모드의 부호 있는 응답에서 먼저 층간변위비를 계산한 뒤 조합한다. <a href="#ref-2">[2]</a></p>
+<details class="symbols" data-eq="12.4" open><summary>기호와 단위 (12.4)</summary><dl><dt>k, i, d<sub>k,i</sub></dt><dd>층 번호, 모드 번호와 무차원 층간변위비.</dd><dt>u<sub>k,i</sub>, u<sub>k−1,i</sub>, hₖ</dt><dd>가진 방향의 위·아래 층 중심 변위(m)와 층고(m). 고정 기초의 상대변위는 0이다.</dd></dl></details>
+<div class="eq" id="eq-12.5"><span>R = √(Σᵢ Σⱼ ρᵢⱼ Aᵢ Aⱼ)</span><a href="#eq-12.5">(12.5)</a></div>
+<p class="basis" data-for="12.5">완전이차조합(CQC)에서 상관행렬을 단위행렬로 두면 제곱합제곱근(SRSS)이 된다. <a href="#ref-2">[2]</a> <a href="#ref-3">[3]</a></p>
+<details class="symbols" data-eq="12.5" open><summary>기호와 단위 (12.5)</summary><dl><dt>Aᵢ, Aⱼ</dt><dd>같은 응답에 대한 모드 i, j의 부호 있는 기여분. 전단력(N) 또는 층간변위비(무차원) 등.</dd><dt>ρᵢⱼ, R</dt><dd>무차원 상관계수와 해당 응답 단위의 최대 크기 추정값. 두 합 모두 채택한 모드에 대해 계산한다.</dd></dl></details>
+<div class="eq" id="eq-12.6"><span>ρᵢⱼ = 8ζ²(1 + β)β<sup>3/2</sup> / [(1 − β²)² + 4ζ²β(1 + β)²]</span><a href="#eq-12.6">(12.6)</a></div>
+<p class="basis" data-for="12.6">검산용으로 두 모드의 감쇠비가 같을 때의 CQC 식을 정리했다. 구현은 서로 다른 감쇠비도 처리한다. <a href="#ref-2">[2]</a> <a href="#ref-3">[3]</a></p>
+<details class="symbols" data-eq="12.6" open><summary>기호와 단위 (12.6)</summary><dl><dt>ρᵢⱼ, ζ</dt><dd>모드 상관계수와 공통 감쇠비. 모두 무차원이며 여기서는 ζ = 0.05이다.</dd><dt>β, ωᵢ, ωⱼ</dt><dd>모드 i, j의 원진동수(rad/s) 중 작은 값을 큰 값으로 나눈 무차원 비.</dd></dl></details>
+</section>
+<section><h2 id="check">4 &nbsp; 두 모드 예제와 6층 골조 검산</h2>
+<p>인접한 두 모드에서 같은 응답에 +3 kN과 −4 kN이 기여하면 SRSS는 5.000 kN, CQC는 3.527 kN이다. CQC 적용 전에 절댓값을 취하면 교차항의 부호가 바뀐다.</p>
+<pre><code class="python">from math import sqrt
+from structdesignpy.dynamics import combine_signed
+
+w = [5.0, 5.5]
+z = 0.05
+v = [[3.0, -4.0]]  # two signed contributions in kN
+r = w[0] / w[1]
+rho = 8*z**2*(1+r)*r**1.5 / ((1-r*r)**2 + 4*z**2*r*(1+r)**2)
+for rule, expected in ((&quot;SRSS&quot;, 5.0), (&quot;CQC&quot;, sqrt(25 - 24*rho))):
+    peak = combine_signed(v, w, [z, z], rule=rule)[0]
+    assert abs(peak - expected) &lt; 1e-12
+    print(rule, round(float(peak), 6))</code></pre>
+<p>대칭 1층 모델에서는 방향별로 하나의 병진 모드에 30,000 kg이 참여한다. 의사가속도 1.5 m/s²를 곱하면 SRSS와 CQC의 기초전단력이 모두 45 kN이다. 6층 해석에 앞서 이 값부터 손으로 검산할 수 있다.</p>
+<p>골조 예제에는 주기 0.001~5 s 구간에서 일정한 의사가속도 1.5 m/s²와 감쇠비 5%를 적용했다. 고유진동수 순으로 모드를 채택하며 누락 질량 보정은 적용하지 않았다.</p>
+<div class="table"><table><caption>누적 유효질량비와 탄성 기초전단력</caption><thead><tr><th scope="col">모드 수</th><th scope="col">X 질량비 (%)</th><th scope="col">Y 질량비 (%)</th><th scope="col">X CQC (kN)</th><th scope="col">Y CQC (kN)</th></tr></thead><tbody><tr><td>1</td><td>79.48</td><td>0.00</td><td>214.608</td><td>0.000</td></tr><tr><td>6</td><td>90.87</td><td>91.25</td><td>216.957</td><td>217.810</td></tr><tr><td>18</td><td>100.00</td><td>100.00</td><td>217.584</td><td>218.397</td></tr></tbody></table></div>
+<p>이 골조의 1차 모드는 X방향 병진이 지배적이다. 대칭인 모델이므로 Y방향 기여는 표시 정밀도에서 0이다. 18개 모드의 유효질량 합은 각 방향 180,000 kg이다. 조합 최댓값은 응답별로 따로 추정하므로 위아래 층의 조합 최댓값을 빼서 층간변위를 구하면 안 된다.</p>
+<div class="table"><table><caption>6층 골조의 18모드 응답, X와 Y는 각각 가진</caption><thead><tr><th scope="col">방향</th><th scope="col">SRSS 전단력 (kN)</th><th scope="col">CQC 층간변위비 최대 층</th><th scope="col">최대 CQC 층간변위비 (%)</th></tr></thead><tbody><tr><td>X</td><td>217.324</td><td>3</td><td>0.0518</td></tr><tr><td>Y</td><td>218.132</td><td>3</td><td>0.0447</td></tr></tbody></table></div>
+<p>수평좌표 72개에서 부호 있는 층간변위비를 복원해 층 좌표 18개의 해와 비교한다. 두 경로가 부재 강성을 공유하므로 이 대조로 부재 강성 자체를 검증할 수는 없다. 변위 최댓값을 먼저 조합한 뒤 빼면 두 방향 모두 층간변위비가 달라진다. 별도 시험에서 편심하중의 가상일과 경사 바닥 입력 거절도 확인한다. 예제의 전단력 출력 단위는 N이므로 1,000으로 나누어 표와 비교한다.</p>
+<p><a href="verification.html#ch-12">골조 검산 실행 방법</a> · <a href="implementation.html#chapter-12">소스 파일</a></p></section>
+<h2 id="sources">참고문헌</h2><ol class="refs">
+<li id="ref-1">Guyan, R. J. (1965). <a href="https://doi.org/10.2514/3.2874">Reduction of stiffness and mass matrices</a>. <i>AIAA Journal</i> 3(2), 380. <span class="backlinks">매뉴얼 식 <a href="#eq-12.1">(12.1)</a> <a href="#eq-12.2">(12.2)</a></span></li>
+<li id="ref-2">Oasys GSA 10.2.3. <a href="https://docs.oasys-software.com/structural/gsa/version/10.2.3/references/responsespectrumanalysis-seismic/">Response Spectrum Analysis</a>. Modal response and combination. <span class="backlinks">매뉴얼 식 <a href="#eq-12.3">(12.3)</a> <a href="#eq-12.4">(12.4)</a> <a href="#eq-12.5">(12.5)</a> <a href="#eq-12.6">(12.6)</a></span></li>
+<li id="ref-3">Wilson, E. L., Der Kiureghian, A. &amp; Bayo, E. P. (1981). <a href="https://doi.org/10.1002/eqe.4290090207">A replacement for the SRSS method in seismic analysis</a>. <i>Earthquake Engineering &amp; Structural Dynamics</i> 9(2), 187–192. <span class="backlinks">매뉴얼 식 <a href="#eq-12.5">(12.5)</a> <a href="#eq-12.6">(12.6)</a></span></li>
+</ol><p class="scope">한 번에 수평 한 방향을 가진하는 탄성 응답의 수치 검산이다. 실제 건물의 내진성능과 설계기준 적합성 판단은 범위에서 제외하며 실무 적용은 보류한다.</p></article>
+<footer><a href="shapes.html">‹ 이전 항목</a><a href="#top">맨 위로</a></footer>
+</main></div><script>
+(function () {
+  const link = document.getElementById("language");
+  const target = link.getAttribute("href");
+  function sync() { link.href = target + location.hash; }
+  sync();
+  window.addEventListener("hashchange", sync);
+})();
+</script></body></html>

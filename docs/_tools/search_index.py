@@ -76,7 +76,9 @@ def main():
     expected = ("window.manualSections=" + data + ";\n").encode("utf-8")
     path = DOCS / "lookup.js"
     if args.check:
-        if path.read_bytes() != expected:
+        # A Windows patch application can use the previous checkout's EOL
+        # rules. Permit only a CRLF terminator on this one-line script.
+        if path.read_bytes() not in (expected, expected[:-1] + b"\r\n"):
             raise SystemExit("Rebuild lookup.js with python docs/_tools/search_index.py")
     else:
         path.write_bytes(expected)

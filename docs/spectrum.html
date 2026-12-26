@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Response spectra of a rigid-floor frame | StructDesignPy Theory Guide</title>
+<link rel="stylesheet" href="manual.css">
+<link rel="stylesheet" href="theory.css">
+<link rel="alternate" hreflang="ko" href="ko/spectrum.html">
+<link rel="stylesheet" href="find.css">
+<script defer src="lookup.js"></script>
+<script defer src="find.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to topic</a>
+<header><a class="brand" href="index.html"><img class="lab-mark" src="assets/structfire-lab.png" alt="StructFire Lab" width="50" height="50">StructDesignPy</a><span>Theory Guide</span>
+<a class="repo" href="https://github.com/structfire-lab/StructDesignPy">GitHub repository</a><a id="language" hreflang="ko" lang="ko" href="ko/spectrum.html">한국어</a></header>
+<div class="layout">
+<nav aria-label="Theory contents">
+<input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">Contents</label>
+<div class="caption">Theory Guide</div>
+<div id="topics"><details><summary>1 &nbsp; Force interpolation in a planar fiber member</summary>
+<a class="topic" href="index.html">Overview</a><ol><li><a href="index.html#balance">Section resultants</a></li>
+<li><a href="index.html#work">Compatibility by virtual work</a></li>
+<li><a href="index.html#check">Triangular load on a cantilever</a></li>
+<li><a href="index.html#sources">References</a></li>
+</ol></details>
+<details><summary>2 &nbsp; Steel under load reversal</summary>
+<a class="topic" href="steel.html">Overview</a><ol><li><a href="steel.html#stress">Normalized strain and stress</a></li>
+<li><a href="steel.html#slope">Branch tangent and reversal</a></li>
+<li><a href="steel.html#check">Initial positive branch</a></li>
+<li><a href="steel.html#sources">References</a></li>
+</ol></details>
+<details><summary>3 &nbsp; Compression-only concrete</summary>
+<a class="topic" href="concrete.html">Overview</a><ol><li><a href="concrete.html#envelope">Envelope and sign</a></li>
+<li><a href="concrete.html#history">Unloading and closing</a></li>
+<li><a href="concrete.html#check">Peak and residual branch checks</a></li>
+<li><a href="concrete.html#sources">References</a></li>
+</ol></details>
+<details><summary>4 &nbsp; Biaxial fiber section response</summary>
+<a class="topic" href="section.html">Overview</a><ol><li><a href="section.html#axes">Work-conjugate signs</a></li>
+<li><a href="section.html#parent">Linearization at one accepted state</a></li>
+<li><a href="section.html#check">Check moments, virtual work and the tangent</a></li>
+<li><a href="section.html#sources">References</a></li>
+</ol></details>
+<details><summary>5 &nbsp; Corotational beam kinematics</summary>
+<a class="topic" href="corotational.html">Overview</a><ol><li><a href="corotational.html#frame">Separate rigid motion from deformation</a></li>
+<li><a href="corotational.html#strain">Reference-length interpolation</a></li>
+<li><a href="corotational.html#derivative">From basic forces to the spatial tangent</a></li>
+<li><a href="corotational.html#check">Rotate a straight beam, then bend it</a></li>
+<li><a href="corotational.html#sources">References</a></li>
+</ol></details>
+<details><summary>6 &nbsp; Bowing and axial compatibility</summary>
+<a class="topic" href="bowing.html">Overview</a><ol><li><a href="bowing.html#extension">Chord and centerline length</a></li>
+<li><a href="bowing.html#compatibility">Local force balance and length constraint</a></li>
+<li><a href="bowing.html#condensation">Eliminate only equilibrated internal variables</a></li>
+<li><a href="bowing.html#check">An elastic beam with opposite end rotations</a></li>
+<li><a href="bowing.html#sources">References</a></li>
+</ol></details>
+<details><summary>7 &nbsp; Member axes and end forces</summary>
+<a class="topic" href="axes.html">Overview</a><ol><li><a href="axes.html#frame">Axes from two nodes and a direction</a></li>
+<li><a href="axes.html#transform">Change of axes</a></li>
+<li><a href="axes.html#signs">Freedoms and signs</a></li>
+<li><a href="axes.html#check">Axes of a beam, a column and a brace</a></li>
+<li><a href="axes.html#sources">References</a></li>
+</ol></details>
+<details><summary>8 &nbsp; Virtual work, assembly and constraints</summary>
+<a class="topic" href="assembly.html">Overview</a><ol><li><a href="assembly.html#work">Weak form of equilibrium</a></li>
+<li><a href="assembly.html#interpolation">Interpolation and tangent</a></li>
+<li><a href="assembly.html#reduction">Assembly and constraints</a></li>
+<li><a href="assembly.html#check">A beam with a rigid arm</a></li>
+<li><a href="assembly.html#sources">References</a></li>
+</ol></details>
+<details><summary>9 &nbsp; Linear beam element</summary>
+<a class="topic" href="linear.html">Overview</a><ol><li><a href="linear.html#range">Assumptions</a></li>
+<li><a href="linear.html#stiffness">Stiffness</a></li>
+<li><a href="linear.html#load">Member loads</a></li>
+<li><a href="linear.html#check">Cantilever under a uniform load</a></li>
+<li><a href="linear.html#sources">References</a></li>
+</ol></details>
+<details><summary>10 &nbsp; Linear buckling and natural frequencies</summary>
+<a class="topic" href="stability.html">Overview</a><ol><li><a href="stability.html#geometric">Geometric stiffness and buckling</a></li>
+<li><a href="stability.html#frequency">Natural frequencies</a></li>
+<li><a href="stability.html#participation">Mass that takes part in ground motion</a></li>
+<li><a href="stability.html#check">Buckling load and frequency of a cantilever</a></li>
+<li><a href="stability.html#sources">References</a></li>
+</ol></details>
+<details><summary>11 &nbsp; H sections and a yield plateau</summary>
+<a class="topic" href="shapes.html">Overview</a><ol><li><a href="shapes.html#dimensions">Fibers from the dimensions</a></li>
+<li><a href="shapes.html#plateau">Yield plateau and hardening</a></li>
+<li><a href="shapes.html#steps">Reversal, repeated strain and step size</a></li>
+<li><a href="shapes.html#check">Moment of an H beyond the plateau</a></li>
+<li><a href="shapes.html#sources">References</a></li>
+</ol></details>
+
+<details open><summary>12 &nbsp; Response spectra of a rigid-floor frame</summary>
+<a class="topic" aria-current="page" href="spectrum.html">Overview</a><ol><li><a href="spectrum.html#floor">Floor motion and mass</a></li>
+<li><a href="spectrum.html#reduce">Condensation and modal forces</a></li>
+<li><a href="spectrum.html#peaks">Story drift and modal combination</a></li>
+<li><a href="spectrum.html#check">Two modes and a six-story check</a></li>
+<li><a href="spectrum.html#sources">References</a></li>
+</ol></details>
+<div class="references"><b>Verification</b><a href="verification.html#ch-12">Checks for this chapter</a><b>Appendix</b>
+<a href="implementation.html#chapter-12">Source code and versions</a></div>
+</div></nav>
+<main id="main"><div class="trail"><div><a href="index.html">Theory Guide</a> &nbsp; / &nbsp; Chapter 12</div></div>
+<article>
+
+<h1>Response spectra of a rigid-floor frame</h1>
+<p>Why does the first mode capture most X shear but almost no Y shear? The modes are ordered by frequency. Each direction excites them differently. Check participating mass in each direction before interpreting a combined peak.</p>
+<section><h2 id="floor">1 &nbsp; Floor motion and mass</h2>
+<p>The synthetic frame has six 4 m stories, two 4.2 m bays along X and one 7.2 m bay along Y. Four corner columns are fixed at the base. Each floor has six 5,000 kg point masses. Only in-plane motion is rigid. UZ, RX and RY remain independent at the joints.</p>
+<p>Use linear Timoshenko members without self-mass or geometric stiffness. Young’s modulus is 26.681058 GPa and Poisson’s ratio is 0.167. Beam and column widths × depths are 0.5 × 0.8 m and 0.8 × 0.8 m. Assign torsional constants of 0.020 and 0.058 m⁴, respectively, and shear areas of 5/6 of the gross area in both directions. In a separate one-story torsion check, reduce one corner column to 0.6 × 0.6 m with a torsional constant of 0.018 m⁴ and apply a 1 kN·m torque.</p>
+<div class="eq" id="eq-12.1"><span>Uₓ = u − yθ, &nbsp; Uᵧ = v + xθ, &nbsp; R<sub>z</sub> = θ</span><a href="#eq-12.1">(12.1)</a></div>
+<p class="basis" data-for="12.1">Small rigid rotation about global Z, derived for the constraint map used before reduction. <a href="#ref-1">[1]</a></p>
+<details class="symbols" data-eq="12.1" open><summary>Symbols and units (12.1)</summary><dl><dt>u, v, θ</dt><dd>Reference translations (m) and positive right-hand rotation (rad).</dd><dt>x, y</dt><dd>Signed offsets from the reference point (m).</dd><dt>Uₓ, Uᵧ, R<sub>z</sub></dt><dd>Nodal translations (m) and rotation (rad).</dd></dl></details>
+<p>Use any floor node to impose the ties, then average nodal motions to refer results to the mass center. At that center the first mass moments vanish. Summing mass times squared radius gives a polar mass moment of 741,600 kg·m². Each horizontal mass entry is 30,000 kg.</p>
+</section>
+<section><h2 id="reduce">2 &nbsp; Condensation and modal forces</h2>
+<div class="eq" id="eq-12.2"><span>K S = Hᵀ, &nbsp; K<sub>c</sub> = (H S)⁻¹</span><a href="#eq-12.2">(12.2)</a></div>
+<p class="basis" data-for="12.2">The flexibility form follows from virtual work with unit floor actions. Only massless coordinates are eliminated here. <a href="#ref-1">[1]</a></p>
+<details class="symbols" data-eq="12.2" open><summary>Symbols and units (12.2)</summary><dl><dt>K, K<sub>c</sub></dt><dd>Constrained and condensed stiffness matrices. Rows refer to N or N·m and columns to m or rad.</dd><dt>H, Hᵀ</dt><dd>Map to floor-center motions and its transpose for work-conjugate loads.</dd><dt>S</dt><dd>Displacements and rotations per unit floor force or torque.</dd></dl></details>
+<div class="eq" id="eq-12.3"><span>Γᵢ = φᵢᵀ M r, &nbsp; mᵢ = Γᵢ², &nbsp; Vᵢ = −mᵢ S<sub>a,i</sub></span><a href="#eq-12.3">(12.3)</a></div>
+<p class="basis" data-for="12.3">Mass-normalized modes and relative motion under ground acceleration. The sign follows the elastic restoring-force output. <a href="#ref-2">[2]</a></p>
+<details class="symbols" data-eq="12.3" open><summary>Symbols and units (12.3)</summary><dl><dt>i, φᵢ, M</dt><dd>Mode index, mass-normalized mode and floor mass matrix (kg and kg·m²).</dd><dt>r, Γᵢ, mᵢ</dt><dd>Unit horizontal influence vector, participation factor (√kg) and effective modal mass (kg).</dd><dt>Vᵢ, S<sub>a,i</sub></dt><dd>Signed elastic base shear (N) and spectral pseudoacceleration (m/s²).</dd></dl></details>
+</section>
+<section><h2 id="peaks">3 &nbsp; Story drift and modal combination</h2>
+<div class="eq" id="eq-12.4"><span>d<sub>k,i</sub> = (u<sub>k,i</sub> − u<sub>k−1,i</sub>) / hₖ</span><a href="#eq-12.4">(12.4)</a></div>
+<p class="basis" data-for="12.4">Apply this linear output to each signed modal response before combining peaks. <a href="#ref-2">[2]</a></p>
+<details class="symbols" data-eq="12.4" open><summary>Symbols and units (12.4)</summary><dl><dt>k, i, d<sub>k,i</sub></dt><dd>Story, mode and dimensionless drift ratio.</dd><dt>u<sub>k,i</sub>, u<sub>k−1,i</sub>, hₖ</dt><dd>Upper and lower floor-center translations along the excitation axis (m), and story height (m). Base translation is zero.</dd></dl></details>
+<div class="eq" id="eq-12.5"><span>R = √(Σᵢ Σⱼ ρᵢⱼ Aᵢ Aⱼ)</span><a href="#eq-12.5">(12.5)</a></div>
+<p class="basis" data-for="12.5">Complete quadratic combination (CQC). Using the identity matrix gives the square root of the sum of squares (SRSS). <a href="#ref-2">[2]</a> <a href="#ref-3">[3]</a></p>
+<details class="symbols" data-eq="12.5" open><summary>Symbols and units (12.5)</summary><dl><dt>Aᵢ, Aⱼ</dt><dd>Signed contributions of modes i and j to the same output, e.g. shear (N) or drift ratio (dimensionless).</dd><dt>ρᵢⱼ, R</dt><dd>Dimensionless correlation and the estimated peak magnitude in the units of the output. Both sums cover the retained modes.</dd></dl></details>
+<div class="eq" id="eq-12.6"><span>ρᵢⱼ = 8ζ²(1 + β)β<sup>3/2</sup> / [(1 − β²)² + 4ζ²β(1 + β)²]</span><a href="#eq-12.6">(12.6)</a></div>
+<p class="basis" data-for="12.6">Equal-damping form of CQC used in the independent check. The implementation also handles unequal damping. <a href="#ref-2">[2]</a> <a href="#ref-3">[3]</a></p>
+<details class="symbols" data-eq="12.6" open><summary>Symbols and units (12.6)</summary><dl><dt>ρᵢⱼ, ζ</dt><dd>Modal correlation and common damping ratio, both dimensionless. Here ζ = 0.05.</dd><dt>β, ωᵢ, ωⱼ</dt><dd>Smaller divided by larger angular frequency (rad/s) of modes i and j. The ratio is dimensionless.</dd></dl></details>
+</section>
+<section><h2 id="check">4 &nbsp; Two modes and a six-story check</h2>
+<p>Two closely spaced modes contribute +3 and −4 kN to one response. SRSS gives 5.000 kN and CQC gives 3.527 kN. Taking absolute values before CQC would reverse the sign of the cross term.</p>
+<pre><code class="python">from math import sqrt
+from structdesignpy.dynamics import combine_signed
+
+w = [5.0, 5.5]
+z = 0.05
+v = [[3.0, -4.0]]  # two signed contributions in kN
+r = w[0] / w[1]
+rho = 8*z**2*(1+r)*r**1.5 / ((1-r*r)**2 + 4*z**2*r*(1+r)**2)
+for rule, expected in ((&quot;SRSS&quot;, 5.0), (&quot;CQC&quot;, sqrt(25 - 24*rho))):
+    peak = combine_signed(v, w, [z, z], rule=rule)[0]
+    assert abs(peak - expected) &lt; 1e-12
+    print(rule, round(float(peak), 6))</code></pre>
+<p>For one symmetric story, a single translational mode carries 30,000 kg in each direction. At 1.5 m/s² both SRSS and CQC give 45 kN. Use this as a hand check before running the six-story model.</p>
+<p>For the frame, use a flat pseudoacceleration of 1.5 m/s² over periods 0.001–5 s and 5% damping. The number retained counts modes in frequency order. No residual mass correction is used.</p>
+<div class="table"><table><caption>Cumulative effective mass and elastic base shear</caption><thead><tr><th scope="col">Modes</th><th scope="col">X mass (%)</th><th scope="col">Y mass (%)</th><th scope="col">X CQC (kN)</th><th scope="col">Y CQC (kN)</th></tr></thead><tbody><tr><td>1</td><td>79.48</td><td>0.00</td><td>214.608</td><td>0.000</td></tr><tr><td>6</td><td>90.87</td><td>91.25</td><td>216.957</td><td>217.810</td></tr><tr><td>18</td><td>100.00</td><td>100.00</td><td>217.584</td><td>218.397</td></tr></tbody></table></div>
+<p>The first mode is predominantly X translation. The rounded zero in Y reflects the symmetry of this example. With all 18 modes the effective mass is 180,000 kg per direction. The peak is an estimate for one output at a time. Do not subtract the two combined floor maxima to obtain story drift.</p>
+<div class="table"><table><caption>Six stories with 18 modes, excited separately in X and Y</caption><thead><tr><th scope="col">Direction</th><th scope="col">SRSS shear (kN)</th><th scope="col">Story of largest CQC drift ratio</th><th scope="col">Peak CQC drift ratio (%)</th></tr></thead><tbody><tr><td>X</td><td>217.324</td><td>3</td><td>0.0518</td></tr><tr><td>Y</td><td>218.132</td><td>3</td><td>0.0447</td></tr></tbody></table></div>
+<p>The check reconstructs signed story drift ratios from the 72 horizontal coordinates and compares them with the 18-coordinate floor solution. Both use the same member stiffness. Subtracting combined displacement peaks instead changes the ratios in both directions. The test also checks virtual work under an eccentric load and rejects inclined floors. The example script prints base shear in N. Divide by 1,000 for the tables.</p>
+<p><a href="verification.html#ch-12">Run the frame checks</a> · <a href="implementation.html#chapter-12">Source files</a></p></section>
+<h2 id="sources">References</h2><ol class="refs">
+<li id="ref-1">Guyan, R. J. (1965). <a href="https://doi.org/10.2514/3.2874">Reduction of stiffness and mass matrices</a>. <i>AIAA Journal</i> 3(2), 380. <span class="backlinks">Guide equations <a href="#eq-12.1">(12.1)</a> <a href="#eq-12.2">(12.2)</a></span></li>
+<li id="ref-2">Oasys GSA 10.2.3. <a href="https://docs.oasys-software.com/structural/gsa/version/10.2.3/references/responsespectrumanalysis-seismic/">Response Spectrum Analysis</a>. Modal response and combination. <span class="backlinks">Guide equations <a href="#eq-12.3">(12.3)</a> <a href="#eq-12.4">(12.4)</a> <a href="#eq-12.5">(12.5)</a> <a href="#eq-12.6">(12.6)</a></span></li>
+<li id="ref-3">Wilson, E. L., Der Kiureghian, A. &amp; Bayo, E. P. (1981). <a href="https://doi.org/10.1002/eqe.4290090207">A replacement for the SRSS method in seismic analysis</a>. <i>Earthquake Engineering &amp; Structural Dynamics</i> 9(2), 187–192. <span class="backlinks">Guide equations <a href="#eq-12.5">(12.5)</a> <a href="#eq-12.6">(12.6)</a></span></li>
+</ol><p class="scope">This numerical example covers elastic response to one horizontal component at a time. It does not establish code compliance or validate a building. Production use remains on hold.</p></article>
+<footer><a href="shapes.html">‹ Previous topic</a><a href="#top">Back to top</a></footer>
+</main></div><script>
+(function () {
+  const link = document.getElementById("language");
+  const target = link.getAttribute("href");
+  function sync() { link.href = target + location.hash; }
+  sync();
+  window.addEventListener("hashchange", sync);
+})();
+</script></body></html>

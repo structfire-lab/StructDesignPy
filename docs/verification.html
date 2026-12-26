@@ -93,6 +93,13 @@
 <li><a href="shapes.html#sources">References</a></li>
 </ol></details>
 
+<details><summary>12 &nbsp; Response spectra of a rigid-floor frame</summary>
+<a class="topic" href="spectrum.html">Overview</a><ol><li><a href="spectrum.html#floor">Floor motion and mass</a></li>
+<li><a href="spectrum.html#reduce">Condensation and modal forces</a></li>
+<li><a href="spectrum.html#peaks">Story drift and modal combination</a></li>
+<li><a href="spectrum.html#check">Two modes and a six-story check</a></li>
+<li><a href="spectrum.html#sources">References</a></li>
+</ol></details>
 <div class="references"><b>Verification</b><a href="verification.html">Verification</a><b>Appendix</b>
 <a href="implementation.html">Source code and versions</a></div>
 </div></nav>
@@ -124,7 +131,8 @@
 <p>Compare the buckling load and first frequency of a cantilever with theory.</p>
 <p><a href="stability.html">Theory</a> · <a href="stability.html#check">Python check</a> · <a href="implementation.html#chapter-10">Source files</a></p></section><section><h2 id="ch-11">11 &nbsp; H sections and a yield plateau</h2>
 <p>Compare the moment of an H with the sum over its fibers, elastic, on the plateau and hardened.</p>
-<p><a href="shapes.html">Theory</a> · <a href="shapes.html#check">Python check</a> · <a href="implementation.html#chapter-11">Source files</a></p></section></article>
+<p><a href="shapes.html">Theory</a> · <a href="shapes.html#check">Python check</a> · <a href="implementation.html#chapter-11">Source files</a></p></section><section><h2 id="ch-12">12 &nbsp; Response spectra of a rigid-floor frame</h2><p>Check the 72-coordinate flexibility solution against 18 floor modes. Run from the repository root with pytest installed.</p><pre>python -m verification.rigid_floor_spectrum
+python -m pytest -q verification/check_rigid_floor_spectrum.py</pre><p><a href="spectrum.html">Theory</a> · <a href="spectrum.html#check">Python check</a> · <a href="implementation.html#chapter-12">Source files</a></p></section></article>
 <footer><a href="index.html">First topic</a><a href="#top">Back to top</a></footer>
 </main></div><script>
 (function () {
