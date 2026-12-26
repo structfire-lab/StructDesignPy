@@ -8,7 +8,7 @@ license-files = ["LICENSE"]
 classifiers = ["Development Status :: 4 - Beta"]
 readme = "README.md"
 name = "structdesignpy"
-version = "0.1.0rc9"
+version = "0.1.0rc10"
 description = "StructDesignPy ambient structural analysis for building frames"
 requires-python = ">=3.12"
 dependencies = ["numpy>=1.26,<3", "scipy>=1.17,<2"]

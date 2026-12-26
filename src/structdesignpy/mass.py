@@ -3,7 +3,7 @@
 from dataclasses import KW_ONLY, dataclass, field
 
 from structdesignpy.core.element_inputs import real_array
-from structdesignpy.elements import ElasticTruss3D
+from structdesignpy.elements import ElasticTruss3D, FlatShellQ4
 from structdesignpy.solvers.linear_static import LinearStaticModel
 
 from .dynamics import frame_mass, truss_mass
@@ -30,18 +30,28 @@ class BoundMass:
     def __post_init__(self) -> None:
         if type(self.model) is not LinearStaticModel:
             raise TypeError("a prepared LinearStaticModel is required")
-        if type(self.element_id) is not str or self.element_id not in self.model.members:
+        if (
+            type(self.element_id) is not str
+            or self.element_id not in self.model.members
+        ):
             raise ValueError("existing element ID required")
         element = self.model.members[self.element_id].element
+        if type(element) is FlatShellQ4:
+            raise ValueError("FlatShellQ4 supports static analysis only")
         if type(self.massless) is not bool:
             raise ValueError("explicit boolean massless choice required")
         if self.massless:
-            if any(x is not None for x in (self.density_kg_m3, self.lumped, self.bending_rotary)):
+            if any(
+                x is not None
+                for x in (self.density_kg_m3, self.lumped, self.bending_rotary)
+            ):
                 raise ValueError("massless members take no mass options")
             size = 2 * len(element.node_dofs)
             block = real_array(((0.0,) * size,) * size, (size, size))
         elif self.density_kg_m3 is None or self.lumped is None:
-            raise ValueError("density and lumped choice required unless explicitly massless")
+            raise ValueError(
+                "density and lumped choice required unless explicitly massless"
+            )
         elif type(element) is ElasticTruss3D:
             if self.bending_rotary is not None:
                 raise ValueError("truss mass has no bending rotary option")

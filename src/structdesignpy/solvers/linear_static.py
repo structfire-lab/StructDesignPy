@@ -7,34 +7,43 @@ from types import MappingProxyType
 
 import numpy as np
 
+from structdesignpy.constraints.affine import AffineTie, Transformation
+from structdesignpy.constraints.rigid_link import rigid_link_ties
+from structdesignpy.core import Dof, DofManager, ElementDofSpec, Support
 from structdesignpy.core._immutable import _immutable_array
+from structdesignpy.core.node_geometry import bind_node_geometry, registered_offset
+
 from ..assembly import CSRMatrix, ElementGroup, NodalLoad, SparseSystem, assemble_csr
 from ..assembly.assembler import assemble_nodal_loads
 from ..core.element_inputs import real_array
-from structdesignpy.core import Dof, DofManager, ElementDofSpec, Support
-from structdesignpy.constraints.affine import AffineTie, Transformation
-from structdesignpy.core.node_geometry import bind_node_geometry, registered_offset
-from structdesignpy.constraints.rigid_link import rigid_link_ties
+from ..elements.flat_shell import FlatShellQ4
 from ..elements.linear import LinearElement, LinearOperators
 from .sparse_equilibrium import SparseSolution, solve_sparse
 
 
 @dataclass(frozen=True, slots=True, eq=False)
 class LinearMember:
-    """Bind an element's ordered i/j ends to node IDs and an optional local dead load."""
+    """Bind an element's ordered member ends or plate corners to node IDs and an optional local dead load."""
 
     element_id: str
-    nodes: tuple[str, str]
-    element: LinearElement
+    nodes: tuple[str, str] | tuple[str, str, str, str]
+    element: LinearElement | FlatShellQ4
     load_local: np.ndarray | None = None
 
     def __post_init__(self) -> None:
         if not isinstance(self.element_id, str) or not self.element_id.strip():
             raise ValueError("element_id must be a nonempty string")
         if isinstance(self.nodes, (str, bytes)):
-            raise ValueError("exactly two ordered node IDs are required")
+            raise ValueError("an ordered sequence of node IDs is required")  # noqa: TRY004 - preserve LinearMember's ValueError contract
         nodes = tuple(self.nodes)
-        if len(nodes) != 2:
+        if type(self.element) is FlatShellQ4:
+            if (
+                len(nodes) != 4
+                or any(not isinstance(n, str) for n in nodes)
+                or len(set(nodes)) != 4
+            ):
+                raise ValueError("four distinct ordered shell corners are required")
+        elif len(nodes) != 2:
             raise ValueError("exactly two ordered node IDs are required")
         object.__setattr__(self, "nodes", nodes)
         if self.load_local is not None:
@@ -70,21 +79,28 @@ class LinearStaticModel:
     ) -> None:
         members = tuple(members)
         if not members or any(type(member) is not LinearMember for member in members):
-            raise ValueError("a nonempty collection of LinearMember records is required")
-        by_dof: dict[tuple[Dof, ...], list[LinearMember]] = defaultdict(list)
+            raise ValueError(
+                "a nonempty collection of LinearMember records is required"
+            )
+        # A frame and a plate can share all six labels but have different topology.
+        by_dof: dict[tuple[tuple[Dof, ...], int], list[LinearMember]] = defaultdict(
+            list
+        )
         for member in sorted(members, key=lambda member: member.element_id):
             labels = tuple(member.element.node_dofs)
             if not labels or any(not isinstance(label, Dof) for label in labels):
-                raise ValueError(f"element must declare ordered Dof members: {member.element_id}")
-            by_dof[labels].append(member)
+                raise ValueError(
+                    f"element must declare ordered Dof members: {member.element_id}"
+                )
+            by_dof[labels, len(member.nodes)].append(member)
         specs = tuple(
             ElementDofSpec(
                 f"element_group_{index}",
-                tuple(member.element_id for member in by_dof[labels]),
-                tuple(member.nodes for member in by_dof[labels]),
-                labels,
+                tuple(member.element_id for member in by_dof[key]),
+                tuple(member.nodes for member in by_dof[key]),
+                key[0],
             )
-            for index, labels in enumerate(sorted(by_dof))
+            for index, key in enumerate(sorted(by_dof))
         )
         dofs = DofManager(node_ids, specs, supports)
         geometry = bind_node_geometry(
@@ -92,7 +108,8 @@ class LinearStaticModel:
             (
                 (member.nodes, points)
                 for member in members
-                if (points := getattr(member.element, "reference_endpoints_m", None)) is not None
+                if (points := getattr(member.element, "reference_endpoints_m", None))
+                is not None
             ),
         )
         object.__setattr__(self, "node_coordinates_m", geometry)
@@ -104,10 +121,10 @@ class LinearStaticModel:
             operators = []
             loads = []
             global_vectors = []
-            for member in by_dof[spec.node_dofs]:
+            for member in by_dof[spec.node_dofs, len(spec.connectivity[0])]:
                 operator = member.element.linear_operators()
                 if not isinstance(operator, LinearOperators):
-                    raise ValueError("element must return LinearOperators")
+                    raise ValueError("element must return LinearOperators")  # noqa: TRY004 - preserve the model input contract
                 local_size, global_size = operator.global_to_local.shape
                 if global_size != topology.local_dof_count:
                     raise ValueError(
@@ -133,7 +150,9 @@ class LinearStaticModel:
         object.__setattr__(self, "members", registry)
         object.__setattr__(self, "dofs", dofs)
         object.__setattr__(self, "stiffness", assemble_csr(dofs, matrices).stiffness)
-        object.__setattr__(self, "member_force_glb", _immutable_array(member_force, np.float64))
+        object.__setattr__(
+            self, "member_force_glb", _immutable_array(member_force, np.float64)
+        )
         object.__setattr__(self, "_groups", tuple(groups))
 
     def rigid_link_ties(self, master, slave, offset_m) -> tuple[AffineTie, ...]:

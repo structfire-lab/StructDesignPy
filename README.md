@@ -8,9 +8,13 @@ The distribution and its primary Python import both use `structdesignpy`. The pa
 
 The ambient engine can be installed independently of FireDesignPy. Each release will identify the supported features and the limits of its verification examples.
 
+## Static plate verification
+
+See [Chapter 13](docs/square-plate.html) and [section deformation output](docs/section_deformations.md). The plate supports static loading only. Pair StructDesignPy rc10 with FireDesignPy rc6. Use a separate environment for rc9 with FireDesignPy rc5.
+
 ## Installation
 
-This checkout contains the 0.1.0rc9 candidate. To run its examples, use a clean
+This checkout contains the 0.1.0rc10 candidate. To run its examples, use a clean
 environment with Python 3.12 or later and install from the repository root.
 FireDesignPy 0.1.0rc4 requires StructDesignPy 0.1.0rc8. Keep that pair in a separate environment.
 
@@ -33,6 +37,7 @@ a stress reversal from +235 to −235 MPa and a tip displacement of −0.625778 
 
 | Capability | Check | Limit |
 |---|---|---|
+| Static Q4 plates | Strip bending, support reactions and square plate series | Linear elastic, no plate inertia or connection model |
 | Six-coordinate frames | Elastic torsion, bending and end reactions | No seventh coordinate |
 | H sections and material history | Area, yield plateau, reversal | A zero tangent can stop force control |
 | Rigid floors and spectra | Signed modal drift followed by SRSS or CQC | Linear response, no design acceptance |
@@ -49,7 +54,7 @@ from importlib.metadata import version
 
 from structdesignpy.fiber import ForceBasedFiberFrame2D
 
-assert version("structdesignpy") == "0.1.0rc9"
+assert version("structdesignpy") == "0.1.0rc10"
 ```
 
 The force-based element is an explicit option for ambient planar models.
@@ -58,7 +63,7 @@ This import check does not establish structural capacity or design suitability.
 
 ## What the example checks
 
-The following check uses the ambient planar force-based element in 0.1.0rc9.
+The following check uses the ambient planar force-based element in 0.1.0rc10.
 
 ```python
 from math import isclose

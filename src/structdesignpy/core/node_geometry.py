@@ -10,7 +10,7 @@ from ..core.element_inputs import real_array
 
 def bind_node_geometry(
     node_ids: Iterable[str] | Mapping[str, object],
-    endpoints: Iterable[tuple[tuple[str, str], object]],
+    endpoints: Iterable[tuple[tuple[str, ...], object]],
 ) -> Mapping[str, tuple[float, float, float]]:
     """Normalize XY to XYZ at z=0 and reject conflicting physical node coordinates."""
     coordinates = {}
@@ -34,7 +34,9 @@ def bind_node_geometry(
     return MappingProxyType(coordinates)
 
 
-def registered_offset(coordinates: Mapping[str, tuple], master, slave, offset_m) -> np.ndarray:
+def registered_offset(
+    coordinates: Mapping[str, tuple], master, slave, offset_m
+) -> np.ndarray:
     """Check an explicit arm against both independently registered node coordinates."""
     arm = real_array(offset_m, (3,))
     if master not in coordinates or slave not in coordinates:

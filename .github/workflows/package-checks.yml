@@ -51,4 +51,5 @@ jobs:
         if: github.event.repository.name == 'StructDesignPy'
         run: |
           python -m pip install --only-binary=:all: pytest==9.0.2
-          python -I -B -m pytest -q -p no:cacheprovider verification/check_rigid_floor_spectrum.py
+          python -I -B -m pytest -q -p no:cacheprovider verification/check_rigid_floor_spectrum.py verification/check_static_plate.py verification/check_plate_strip.py verification/check_section_deformations.py verification/check_section_history.py
+          python -I -B verification/check_square_plate.py
