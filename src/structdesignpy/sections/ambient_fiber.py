@@ -115,7 +115,6 @@ class AmbientFiberSection:
     def _evaluate_point_strains(self, parent, strain, b):
         """Shared fixed-parent constitutive probe for explicit fibre strains.
 
-        Research warping callers own the strain mapping and its derivatives.
         The section owns block validation and detached successor issuance.
         """
         n = len(self.layout.fiber_id)

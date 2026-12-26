@@ -41,6 +41,8 @@ jobs:
           python -I -B verification/check_lobatto.py
           python -I -B verification/check_path_control.py
           python -I -B verification/check_fiber_path.py
+          python -I -B verification/check_six_dof.py
+          python -I -B examples/ambient.py
           python -I -B verification/check_arc_direction.py
           python -I -B verification/check_rounding_rows.py
           python -I -B verification/check_h_shape.py

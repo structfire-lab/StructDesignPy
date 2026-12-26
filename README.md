@@ -14,10 +14,30 @@ This checkout contains the 0.1.0rc9 candidate. To run its examples, use a clean
 environment with Python 3.12 or later and install from the repository root.
 FireDesignPy 0.1.0rc4 requires StructDesignPy 0.1.0rc8. Keep that pair in a separate environment.
 
+Spatial frame nodes in this candidate have three translations and three rotations.
+Saint-Venant torsion remains available. The experimental seventh coordinate,
+associated elements and mixed session from rc8 have been removed. Models using
+those interfaces cannot be migrated by dropping a coordinate. Reassess their
+kinematics and boundary conditions before using a six-coordinate model.
+
 ```console
 python -m pip install .
 python -m pip check
 ```
+
+## Getting started
+
+Run **python -I examples/ambient.py** from this checkout after installation.
+The three independent checks give 8192 mm² for a sharp-cornered H section,
+a stress reversal from +235 to −235 MPa and a tip displacement of −0.625778 mm.
+
+| Capability | Check | Limit |
+|---|---|---|
+| Six-coordinate frames | Elastic torsion, bending and end reactions | No seventh coordinate |
+| H sections and material history | Area, yield plateau, reversal | A zero tangent can stop force control |
+| Rigid floors and spectra | Signed modal drift followed by SRSS or CQC | Linear response, no design acceptance |
+
+[Changes and migration](CHANGELOG.md) · [Spectrum example](docs/spectrum.html) · [한국어 예제](docs/ko/spectrum.html)
 
 ## Installation checks
 

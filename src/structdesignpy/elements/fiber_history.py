@@ -173,24 +173,6 @@ class StationHistory:
             for o, old, strain in zip(self.owners, parent.stations, strains, strict=True)
         )
 
-    def evaluate_point_strains(self, parent, strains):
-        """Private extension for signed warping fields outside the 3-row section API.
-
-        Reuses the exact MaterialTrial contract and ordered partitions; returns
-        the normal N/My/Mz projection plus each point's algorithmic tangent.
-        The common section owns point evaluation, owner checks and revision issuance.
-        """
-        self.check(parent)
-        if len(strains) != len(self.owners):
-            raise ValueError("one point strain vector per station required")
-        result = []
-        for owner, old, strain in zip(self.owners, parent.stations, strains, strict=True):
-            section = owner.section
-            y, z = section.layout.centroid_loc_yz_m.T
-            B = np.column_stack((np.ones(len(y)), z, -y))
-            result.append(section._evaluate_point_strains(old, strain, B))
-        return tuple(result)
-
     def adopt(self, current, trial):
         """Check a candidate against caller's current parent; never publish it."""
         self.check(current)

@@ -144,9 +144,6 @@ class _SpatialControls:
         translation_mask[model._spatial_rows[:, :3]] = True
         self.translation = translation_mask[self.rows]
         scale = np.where(translation_mask, length, 1.0)
-        for w in model._warp_rows:
-            if w is not None:
-                scale[w] = 1.0 / length
         self.dq = scale[self.rows]
         applied = math.hypot(*(self.external * scale))
         work = (
@@ -352,7 +349,7 @@ def solve_spatial_arc_length_path(
 ) -> ControlledPath:
     """Advance a sphere in free translations divided by L and weighted load factor.
 
-    Angular/warping coordinates remain in equilibrium and are absent from the
+    Angular coordinates remain in equilibrium and are absent from the
     radius metric. The secant selects orientation. Rank failures stop the path.
     """
     controls = _SpatialControls(

@@ -23,7 +23,7 @@ class NodalInertia:
     def __post_init__(self):
         if type(self.node_id) is not str or not self.node_id.strip():
             raise ValueError("explicit node ID required")
-        if type(self.dof) is not Dof or self.dof is Dof.W:
+        if type(self.dof) is not Dof:
             raise ValueError("only mechanical translational/rotational inertia admitted")
         value = exact_real(self.value, "nodal inertia")
         if value <= 0:
@@ -56,7 +56,7 @@ def assemble_mass(dofs, element_mass, nodal_inertias=()):
     """Exactly one explicit global-layout mass per existing element ID.
 
     Zero contributions (e.g. massless spring) must be supplied explicitly.
-    No new DOF or CoordinateKey, no implicit density and no W inertia.
+    No implicit density or additional degrees of freedom.
     Point inertias are unique per existing mechanical DOF. The existing
     assemble_csr is the matrix scatter implementation, not duplicated here.
     """
@@ -65,19 +65,12 @@ def assemble_mass(dofs, element_mass, nodal_inertias=()):
     ids = {eid for group in dofs.group_ids for eid in dofs.element_ids(group)}
     if set(element_mass) != ids:
         raise ValueError("element masses must cover exactly existing element IDs")
-    warping = {
-        dofs.index(node, Dof.W) for node, labels in dofs.active_dofs_by_node.items()
-        if Dof.W in labels
-    }
     groups = {}
     for group in dofs.group_ids:
         maps = dofs.element_index(group)
         matrices = []
         for eid, indices in zip(dofs.element_ids(group), maps, strict=True):
             matrix = _admit_mass(element_mass[eid], len(indices))
-            excluded = [j for j, index in enumerate(indices) if index in warping]
-            if np.any(matrix[excluded, :] != 0):
-                raise ValueError("W inertia not admitted")
             matrices.append(matrix)
         groups[group] = np.stack(matrices)
     distributed = assemble_csr(dofs, groups).stiffness
