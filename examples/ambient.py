@@ -1,4 +1,4 @@
-"""Run with python -I examples/ambient.py after installing the rc9 candidate."""
+"""Run with python -I examples/ambient.py after installing the matching package."""
 
 import math
 

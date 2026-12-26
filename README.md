@@ -10,7 +10,7 @@ The ambient engine can be installed independently of FireDesignPy. Each release 
 
 ## Static plate verification
 
-See [Chapter 13](docs/square-plate.html) and [section deformation output](docs/section_deformations.md). The plate supports static loading only. Use an isolated environment. FireDesignPy rc5 requires StructDesignPy rc9.
+See [Chapter 13](docs/square-plate.html) and [section deformation output](docs/section_deformations.md). The plate supports static loading only. Pair StructDesignPy rc10 with FireDesignPy rc6. Use a separate environment for rc9 with FireDesignPy rc5.
 
 ## Installation
 
@@ -43,10 +43,6 @@ a stress reversal from +235 to −235 MPa and a tip displacement of −0.625778 
 | Rigid floors and spectra | Signed modal drift followed by SRSS or CQC | Linear response, no design acceptance |
 
 [Changes and migration](CHANGELOG.md) · [Spectrum example](docs/spectrum.html) · [한국어 예제](docs/ko/spectrum.html)
-
-## Static plate verification
-
-See [Chapter 13](docs/square-plate.html) and [section deformation output](docs/section_deformations.md). The plate supports static loading only. Use an isolated environment. FireDesignPy rc5 requires StructDesignPy rc9.
 
 ## Installation checks
 
