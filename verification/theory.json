@@ -64,5 +64,11 @@
     "references": "430a21e992502548526d18359c7c75f0f870c7d491d41dd7c87b065f82c60256",
     "notation": "14ca65fb1ce55e288881f5d55d0ea86c1e6afdd62cc633c482bf0533c261ddb7",
     "equations": 2
+  },
+  "spectrum.html": {
+    "python": "52cae0bd8a5ead7a5c4782e67d79764071563d7d651bcb56ae41c9f37b722716",
+    "references": "e031f0babab3f642481445dcd9d62dd38ddf6fa5485feab05ed4da6723cb92db",
+    "notation": "0287a73d2a3a5880a7637dc54c554dd7e58bd1ef1485dc8025c400a9c5d9d9e1",
+    "equations": 6
   }
 }

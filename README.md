@@ -25,6 +25,20 @@ python -m pip install .
 python -m pip check
 ```
 
+## Getting started
+
+Run **python -I examples/ambient.py** from this checkout after installation.
+The three independent checks give 8192 mm² for a sharp-cornered H section,
+a stress reversal from +235 to −235 MPa and a tip displacement of −0.625778 mm.
+
+| Capability | Check | Limit |
+|---|---|---|
+| Six-coordinate frames | Elastic torsion, bending and end reactions | No seventh coordinate |
+| H sections and material history | Area, yield plateau, reversal | A zero tangent can stop force control |
+| Rigid floors and spectra | Signed modal drift followed by SRSS or CQC | Linear response, no design acceptance |
+
+[Changes and migration](CHANGELOG.md) · [Spectrum example](docs/spectrum.html) · [한국어 예제](docs/ko/spectrum.html)
+
 ## Installation checks
 
 Check the installed version and the optional
