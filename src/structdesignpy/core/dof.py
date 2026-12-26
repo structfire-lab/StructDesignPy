@@ -20,7 +20,6 @@ class Dof(IntEnum):
     RX = 3
     RY = 4
     RZ = 5
-    W = 6
 
 
 def _text(value: object, field: str) -> str:

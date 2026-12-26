@@ -15,7 +15,6 @@ from structdesignpy.core import Dof, DofManager, ElementDofSpec, Support
 from structdesignpy.constraints.affine import AffineTie, Transformation
 from structdesignpy.core.node_geometry import bind_node_geometry, registered_offset
 from structdesignpy.constraints.rigid_link import rigid_link_ties
-from structdesignpy.constraints.warping_owner import CoordinateKey, admit_warping_owners
 from ..elements.linear import LinearElement, LinearOperators
 from .sparse_equilibrium import SparseSolution, solve_sparse
 
@@ -28,7 +27,6 @@ class LinearMember:
     nodes: tuple[str, str]
     element: LinearElement
     load_local: np.ndarray | None = None
-    warping_owners: tuple[CoordinateKey, CoordinateKey] | None = None
 
     def __post_init__(self) -> None:
         if not isinstance(self.element_id, str) or not self.element_id.strip():
@@ -39,11 +37,6 @@ class LinearMember:
         if len(nodes) != 2:
             raise ValueError("exactly two ordered node IDs are required")
         object.__setattr__(self, "nodes", nodes)
-        if self.warping_owners is not None:
-            owners = tuple(self.warping_owners)
-            if len(owners) != 2:
-                raise ValueError("exactly two ordered warping owner keys required")
-            object.__setattr__(self, "warping_owners", owners)
         if self.load_local is not None:
             shape = np.shape(self.load_local)
             if len(shape) != 1:
@@ -67,7 +60,6 @@ class LinearStaticModel:
     stiffness: CSRMatrix
     member_force_glb: np.ndarray
     node_coordinates_m: Mapping[str, tuple[float, float, float]]
-    warping_owners: Mapping[str, CoordinateKey]
     _groups: tuple[_PreparedGroup, ...]
 
     def __init__(
@@ -79,7 +71,6 @@ class LinearStaticModel:
         members = tuple(members)
         if not members or any(type(member) is not LinearMember for member in members):
             raise ValueError("a nonempty collection of LinearMember records is required")
-        object.__setattr__(self, "warping_owners", admit_warping_owners(members))
         by_dof: dict[tuple[Dof, ...], list[LinearMember]] = defaultdict(list)
         for member in sorted(members, key=lambda member: member.element_id):
             labels = tuple(member.element.node_dofs)
