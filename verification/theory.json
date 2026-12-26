@@ -70,5 +70,11 @@
     "references": "e031f0babab3f642481445dcd9d62dd38ddf6fa5485feab05ed4da6723cb92db",
     "notation": "0287a73d2a3a5880a7637dc54c554dd7e58bd1ef1485dc8025c400a9c5d9d9e1",
     "equations": 6
+  },
+  "square-plate.html": {
+    "python": "8e8d53bfb9f9a6dbe52494f640dcf8562c77850aced3dccae3e5a28a14074f13",
+    "references": "73d94b158bbc0a5995cbdec9f2bebfaf0b51762091801c7ab6498fe90585e645",
+    "notation": "e73269ba87986af603d546d022abf28d5dfb10bb2aaf360edd493bdfb69fbecd",
+    "equations": 4
   }
 }

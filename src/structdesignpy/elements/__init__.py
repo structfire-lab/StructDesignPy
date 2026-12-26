@@ -1,5 +1,6 @@
 """Small-displacement linear elements and their coordinate contract."""
 
+from .flat_shell import FlatShellQ4
 from .frame2d import ElasticFrame2D
 from .frame3d import ElasticFrame3D, ElasticSection3D, ReferenceFrame3D
 from .linear import LinearElement, LinearOperators
@@ -11,6 +12,7 @@ __all__ = [
     "ElasticFrame3D",
     "ElasticSection3D",
     "ElasticTruss3D",
+    "FlatShellQ4",
     "LinearElement",
     "LinearOperators",
     "LinearSpring3D",
