@@ -14,6 +14,12 @@ This checkout contains the 0.1.0rc9 candidate. To run its examples, use a clean
 environment with Python 3.12 or later and install from the repository root.
 FireDesignPy 0.1.0rc4 requires StructDesignPy 0.1.0rc8. Keep that pair in a separate environment.
 
+Spatial frame nodes in this candidate have three translations and three rotations.
+Saint-Venant torsion remains available. The experimental seventh coordinate,
+associated elements and mixed session from rc8 have been removed. Models using
+those interfaces cannot be migrated by dropping a coordinate. Reassess their
+kinematics and boundary conditions before using a six-coordinate model.
+
 ```console
 python -m pip install .
 python -m pip check

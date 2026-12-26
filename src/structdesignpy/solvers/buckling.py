@@ -239,8 +239,8 @@ def reference_buckling(node_ids, members, supports, nodal_loads, *, ties=(), coo
         if type(member) is not LinearMember:
             raise ValueError("exact LinearMember required")
         _length(member.element)
-        if member.load_local is not None or member.warping_owners is not None:
-            raise ValueError("member loads and warping excluded from axial preload")
+        if member.load_local is not None:
+            raise ValueError("member loads excluded from axial preload")
     model = LinearStaticModel(node_ids, members, supports)
     transform = Transformation(model.dofs, ties)
     if np.any(transform.offset != 0):

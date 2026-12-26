@@ -39,15 +39,14 @@ class AmbientStep:
 class AmbientSession:
     """Single-target fixed-plus-proportional ambient material equilibrium candidate.
 
-    Supports actual six-coordinate material models with one-level rigid links. General
-    mixed independent W coordinates remain in the research adapter. A session owns
-    its solver authority and is not a persistent restart or execution authorization.
+    Supports actual six-coordinate material models with one-level rigid links.
+    A session owns its solver authority and is not a persistent restart or execution
+    authorization.
     """
 
     def __init__(self, model, reference_loads, *, run_id, fixed_loads=(), control_loads=None,
                  force_scale_N, length_scale_m):
         if (type(model) is not solver.SpatialModel or not model._history_elements
-                or any(row is not None for row in model._warp_rows)
                 or any(type(m.element) not in (FiberCorotationalElement, *_STATEFUL_ADAPTER_TYPES)
                        for _, group in model._groups for m in group)):
             raise ValueError('six-DOF material members required')

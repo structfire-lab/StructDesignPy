@@ -19,7 +19,6 @@ from ..assembly.assembler import assemble_nodal_loads
 from ..core.element_inputs import real_array
 from structdesignpy.core import Dof, DofManager, ElementDofSpec, Support
 from structdesignpy.core.node_geometry import bind_node_geometry, registered_offset
-from structdesignpy.constraints.warping_owner import CoordinateKey, admit_warping_owners
 from ..elements.fiber_corotational import (
     FiberCorotationalElement,
     FiberElementState,
@@ -48,7 +47,6 @@ class SpatialMember:
     element_id: str
     nodes: tuple[str, str]
     element: SpatialElement | FiberCorotationalElement | StatefulElementAdapter
-    warping_owners: tuple[CoordinateKey, CoordinateKey] | None = None
     section_revision: str | None = field(default=None, kw_only=True)
 
     def __post_init__(self):
@@ -62,11 +60,6 @@ class SpatialMember:
             type(self.section_revision) is not str or not self.section_revision.strip()
         ):
             raise ValueError("nonempty section revision required")
-        if self.warping_owners is not None:
-            owners = tuple(self.warping_owners)
-            if len(owners) != 2:
-                raise ValueError("exactly two ordered warping owner keys required")
-            object.__setattr__(self, "warping_owners", owners)
 
 
 @dataclass(frozen=True, slots=True)
@@ -134,9 +127,8 @@ class SpatialState:
     """One detached, immutable converged or trial set of nodal spatial coordinates."""
 
     poses: tuple[NodePose3D, ...]
-    warping_rates_rad_m: tuple[float, ...]
-    material_history: MaterialHistory | None = None
-    material_record: "MaterialStepRecord | None" = None
+    material_history: MaterialHistory | None = field(default=None, kw_only=True)
+    material_record: "MaterialStepRecord | None" = field(default=None, kw_only=True)
     _accepted_id: int | None = field(default=None, init=False, repr=False, compare=False)
 
 
@@ -308,7 +300,6 @@ class SpatialModel:
     dofs: DofManager
     node_coordinates_m: Mapping[str, tuple]
     planar_xy: bool
-    warping_owners: Mapping[str, CoordinateKey]
     _history_elements: Mapping[str, FiberCorotationalElement | StatefulElementAdapter]
     _member_loads: tuple
     _has_net: bool
@@ -317,7 +308,6 @@ class SpatialModel:
     _groups: tuple[tuple[ElementGroup, tuple[SpatialMember, ...]], ...]
     _bindings: tuple[_Binding, ...]
     _spatial_rows: np.ndarray
-    _warp_rows: tuple[int | None, ...]
     _retained: tuple[int, ...]
     _fixed_columns: tuple[int, ...]
     _free_columns: tuple[int, ...]
@@ -357,7 +347,6 @@ class SpatialModel:
                    for m in members)
         ):
             raise ValueError("planar XY requires compatible fiber members without rigid links")
-        object.__setattr__(self, "warping_owners", admit_warping_owners(members))
         by_dofs = {}
         rows = []
         for member in members:
@@ -368,8 +357,8 @@ class SpatialModel:
                     member.element_id, member.nodes, member.section_revision
                 )
             labels = tuple(member.element.node_dofs)
-            if labels not in (SPATIAL_DOFS, (*SPATIAL_DOFS, Dof.W)):
-                raise ValueError("spatial members require six ordered coordinates or six plus W")
+            if labels != SPATIAL_DOFS:
+                raise ValueError("spatial members require six ordered coordinates")
             by_dofs.setdefault(labels, []).append(member)
             rows.append((member.nodes, member.element.reference_endpoints_m))
         geometry = bind_node_geometry(nodes_m, rows)
@@ -402,10 +391,6 @@ class SpatialModel:
         dofs = DofManager(nodes_m, specs, supports)
         indices = {node: index for index, node in enumerate(dofs.node_ids)}
         spatial = np.array([[dofs.index(node, d) for d in SPATIAL_DOFS] for node in dofs.node_ids])
-        warp = tuple(
-            dofs.index(node, Dof.W) if Dof.W in dofs.active_dofs_by_node[node] else None
-            for node in dofs.node_ids
-        )
         fixed = set(dofs.fixed_dofs)
         if not planar_xy and any(len(fixed.intersection(row[3:])) not in (0, 3) for row in spatial):
             raise ValueError("finite rotations require fully free or fully fixed nodal rotations")
@@ -454,7 +439,6 @@ class SpatialModel:
         object.__setattr__(self, "_history_elements", MappingProxyType(history_elements))
         object.__setattr__(self, "_bindings", tuple(bindings))
         object.__setattr__(self, "_spatial_rows", _immutable_array(spatial, np.int64))
-        object.__setattr__(self, "_warp_rows", warp)
         object.__setattr__(self, "_retained", retained)
         object.__setattr__(
             self, "_fixed_columns", tuple(i for i, d in enumerate(retained) if d in fixed)
@@ -477,22 +461,18 @@ class SpatialModel:
                     for key, element in self._history_elements.items()
                 },
             )
-        state = SpatialState(poses, (0.0,) * len(poses), history)
+        state = SpatialState(poses, material_history=history)
         object.__setattr__(state, "_accepted_id", id(state))
         return state
 
     def _trial(self, parent, full_step):
         poses = []
-        rates = []
-        for i, (rows, warp) in enumerate(zip(self._spatial_rows, self._warp_rows, strict=True)):
+        for i, rows in enumerate(self._spatial_rows):
             step = full_step[rows]
             poses.append(parent.poses[i].trial(step[:3], step[3:]))
-            rates.append(0.0 if warp is None else parent.warping_rates_rad_m[i] + full_step[warp])
         for binding in self._bindings:
             poses[binding.slave] = binding.link.kinematics(poses[binding.master]).slave_pose
-        if not np.isfinite(rates).all():
-            raise ValueError("nonfinite trial warping coordinate")
-        return SpatialState(tuple(poses), tuple(rates), parent.material_history)
+        return SpatialState(tuple(poses), material_history=parent.material_history)
 
     def _assembly(self, state):
         force, tangent, energies, _ = self._probe(state)
@@ -518,7 +498,6 @@ class SpatialModel:
             vectors, matrices, load_columns = [], [], []
             for member_index, member in enumerate(group):
                 i, j = (nodes[node] for node in member.nodes)
-                rates = (state.warping_rates_rad_m[i], state.warping_rates_rad_m[j])
                 derivative = None
                 if member.element_id in self._history_elements:
                     old = parent.elements[member.element_id]
@@ -544,7 +523,7 @@ class SpatialModel:
                             raise MaterialLineageError("member response/load derivative mismatch")
                     result = trial.spatial
                 else:
-                    result = member.element.evaluate(state.poses[i], state.poses[j], rates)
+                    result = member.element.evaluate(state.poses[i], state.poses[j])
                 if type(result) is not SpatialResponse:
                     raise ValueError("element must return SpatialResponse")
                 force_size = topology.local_dof_count
@@ -630,7 +609,7 @@ def solve_spatial_static(
     length_scale_m: float,
     max_iterations: int = 30,
 ) -> SpatialResult:
-    """Solve one conservative target with fixed-direction forces and dead bimoments.
+    """Solve one conservative target with fixed-direction forces.
 
     Finite nodal couples require a separate load potential. Step trials are
     detached. Only the converged state and its complete material generation are returned.
@@ -689,9 +668,6 @@ def _solve_spatial_target(
         raise ValueError("nonfinite scaled dead load")
     coordinate_scale = np.ones(model.dofs.n_total)
     coordinate_scale[model._spatial_rows[:, :3]] = length_scale_m
-    for row in model._warp_rows:
-        if row is not None:
-            coordinate_scale[row] = 1 / length_scale_m
     work = force_scale_N * length_scale_m
     actual_work = math.hypot(*(external * coordinate_scale))
     if actual_work:
@@ -807,8 +783,6 @@ def _csr(matrix):
 
 def _work_coordinates(model, state):
     values = np.zeros(model.dofs.n_total)
-    for i, (rows, warp) in enumerate(zip(model._spatial_rows, model._warp_rows, strict=True)):
+    for i, rows in enumerate(model._spatial_rows):
         values[rows[:3]] = state.poses[i].displacement_m
-        if warp is not None:
-            values[warp] = state.warping_rates_rad_m[i]
     return values
