@@ -53,3 +53,16 @@ jobs:
           python -m pip install --only-binary=:all: pytest==9.0.2
           python -I -B -m pytest -q -p no:cacheprovider verification/check_rigid_floor_spectrum.py verification/check_static_plate.py verification/check_plate_strip.py verification/check_section_deformations.py verification/check_section_history.py
           python -I -B verification/check_square_plate.py
+      - name: Check the standalone viewer in a clean environment
+        run: |
+          root="$GITHUB_WORKSPACE/viewer/basic"
+          cd "$RUNNER_TEMP"
+          python -m venv viewer-env
+          viewer-env/bin/python -I -m pip install --no-deps "$root"
+          viewer-env/bin/python -I -m unittest discover -s "$root/tests"
+          viewer-env/bin/python -I -m structdesign_view_basic "$root/examples/elastic.json" elastic.html
+          test -s elastic.html
+          viewer-env/bin/python -I -m structdesign_view_basic --series "$root/examples/displacement.json" displacement.html
+          test -s displacement.html
+          viewer-env/bin/python -I -m structdesign_view_basic --bay "$root/examples/bay.json" bay.html
+          test -s bay.html

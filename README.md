@@ -81,6 +81,12 @@ Some installed modules implement research formulations or support other
 modules internally. In source comments, “private” describes an internal
 interface. It does not change the license or imply confidentiality.
 
+## Standalone viewer
+
+Use [SDPy Viewer Basic](viewer/basic/README.md) to inspect an elastic beam input, a single 3D bay or a displacement history offline.
+Install it from this checkout in its own Python 3.12 environment. It runs independently of the solver.
+The supplied examples use synthetic data.
+
 ## Theory Guide
 
 Browse the [Theory Guide](https://structfire-lab.github.io/StructDesignPy/index.html) or open the corresponding HTML file in your checkout.

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@JS_HASH@'; style-src 'sha256-@CSS_HASH@'; base-uri 'none'; form-action 'none'">
+<title>SDPy Viewer · 3D</title>
+<style>@STYLE@</style></head>
+<body data-language="@LANG@">
+<header>
+<button id="menu" aria-controls="explorer" aria-label="모델 탐색기 / Model tree">☰</button>
+<strong>@SDPY@SDPy Viewer</strong>
+<span id="subtitle"></span><div class="spacer"></div><small id="inputOnly"></small>
+<select id="units" aria-label="길이 단위 / Length unit"><option>m</option><option>mm</option></select>
+<select id="language" aria-label="언어 / Language"><option value="both">한글 + EN</option><option value="ko">한국어</option><option value="en">English</option></select>
+<button id="help" aria-label="도움말 / Help">?</button>
+</header>
+<main>
+<aside id="explorer">
+<div class="heading"><b id="treeTitle"></b><button id="fold" aria-label="모두 접기 또는 펼치기 / Collapse or expand">↕</button></div>
+<div id="tree"></div>
+<div id="selection"></div>
+</aside>
+<section id="workspace">
+<div id="toolbar">
+<div class="group"><button id="scene"></button><button id="sheet"></button></div>
+<div class="group tools"><button id="orbit"></button><button id="pan"></button></div>
+<select class="tools" id="view" aria-label="시점 / View"><option value="iso"></option><option>XY</option><option>XZ</option><option>YZ</option><option value="free" disabled></option></select>
+<div class="group tools"><button id="out" aria-label="축소 / Zoom out">−</button><button id="resetZoom"></button><button id="in" aria-label="확대 / Zoom in">+</button></div>
+<button class="tools" id="fit"></button>
+</div>
+<div id="toggles" class="tools">
+<label><input id="nodes" type="checkbox" checked><span id="nodeLabel"></span></label>
+<label><input id="members" type="checkbox"><span id="memberLabel"></span></label>
+<label><input id="supports" type="checkbox" checked><span id="supportLabel"></span></label>
+<label><select id="supportStyle" aria-label="지점 기호 / Support style"><option value="hex" id="hexLabel"></option><option value="arrow" id="arrowLabel"></option></select></label>
+<label><span id="axisLabel"></span><select id="axes"><option value="selected"></option><option value="all"></option><option value="none"></option></select></label>
+</div>
+<div id="viewport">
+<svg id="plot" tabindex="0" aria-label="3D 골조 / Frame" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="legend"></div>
+</div>
+<div id="sheetPane" hidden>
+<div class="group" id="tabs"><button id="nodeTab"></button><button id="memberTab"></button><button id="supportTab"></button></div>
+<div class="scroll"><table><thead id="columns"></thead><tbody id="rows"></tbody></table></div>
+<button id="locate"></button>
+</div>
+<footer><b id="summary"></b><span id="hint"></span></footer>
+</section>
+</main>
+<dialog id="popup"><div class="heading"><b id="dialogTitle"></b><button id="close" aria-label="닫기 / Close">×</button></div><div id="detail"></div></dialog>
+<noscript>이 3D 화면은 내장 스크립트를 사용합니다. / Enable the bundled script for 3D interaction.</noscript>
+<div id="payload" hidden>@INPUT@</div>
+<script>@SCRIPT@</script></body></html>
