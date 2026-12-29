@@ -28,28 +28,26 @@ jobs:
           python -m pip wheel --no-index --no-build-isolation --no-deps --no-cache-dir -w rebuilt dist/*.tar.gz
           cmp dist/*.whl rebuilt/*.whl
           python -I .github/verify_dist.py
-      - name: Check the independent ambient installation
-        if: github.event.repository.name == 'StructDesignPy'
+      - name: Check installed package and examples
+        env:
+          OPENBLAS_NUM_THREADS: '1'
         run: |
-          python -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.18.1
-          python -m pip install --no-index dist/*.whl
-          python -m pip check
-          python -I -c "from structdesignpy.fiber import ForceBasedFiberFrame2D"
-          python -I -B docs/_tools/search_index.py --check
-          python -I -B verification/check_languages.py
-          python -I -B verification/check_theory.py
-          python -I -B verification/check_lobatto.py
-          python -I -B verification/check_path_control.py
-          python -I -B verification/check_fiber_path.py
-          python -I -B verification/check_six_dof.py
-          python -I -B examples/ambient.py
-          python -I -B verification/check_arc_direction.py
-          python -I -B verification/check_rounding_rows.py
-          python -I -B verification/check_h_shape.py
-          python -I -B verification/check_steel_plateau.py
-      - name: Check rigid-floor spectra against the installed wheel
-        if: github.event.repository.name == 'StructDesignPy'
+          python -m venv "$RUNNER_TEMP/check"
+          py="$RUNNER_TEMP/check/bin/python"
+          "$py" -m pip install --only-binary=:all: rebuilt/*.whl numpy==2.3.5 scipy==1.18.1 pytest==9.0.2
+          "$py" -m pip check
+          "$py" -m pytest -q verification
+          "$py" -I -B verification/check_docs.py
+      - name: Check the standalone viewer in a clean environment
         run: |
-          python -m pip install --only-binary=:all: pytest==9.0.2
-          python -I -B -m pytest -q -p no:cacheprovider verification/check_rigid_floor_spectrum.py verification/check_static_plate.py verification/check_plate_strip.py verification/check_section_deformations.py verification/check_section_history.py
-          python -I -B verification/check_square_plate.py
+          root="$GITHUB_WORKSPACE/viewer/basic"
+          cd "$RUNNER_TEMP"
+          python -m venv viewer-env
+          viewer-env/bin/python -I -m pip install --no-deps "$root"
+          viewer-env/bin/python -I -m unittest discover -s "$root/tests"
+          viewer-env/bin/python -I -m structdesign_view_basic "$root/examples/elastic.json" elastic.html
+          test -s elastic.html
+          viewer-env/bin/python -I -m structdesign_view_basic --series "$root/examples/displacement.json" displacement.html
+          test -s displacement.html
+          viewer-env/bin/python -I -m structdesign_view_basic --bay "$root/examples/bay.json" bay.html
+          test -s bay.html

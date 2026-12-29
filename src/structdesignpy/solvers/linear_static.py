@@ -16,18 +16,17 @@ from structdesignpy.core.node_geometry import bind_node_geometry, registered_off
 from ..assembly import CSRMatrix, ElementGroup, NodalLoad, SparseSystem, assemble_csr
 from ..assembly.assembler import assemble_nodal_loads
 from ..core.element_inputs import real_array
-from ..elements.flat_shell import FlatShellQ4
 from ..elements.linear import LinearElement, LinearOperators
 from .sparse_equilibrium import SparseSolution, solve_sparse
 
 
 @dataclass(frozen=True, slots=True, eq=False)
 class LinearMember:
-    """Bind an element's ordered member ends or plate corners to node IDs and an optional local dead load."""
+    """Bind an element's ordered member ends to node IDs and an optional local dead load."""
 
     element_id: str
-    nodes: tuple[str, str] | tuple[str, str, str, str]
-    element: LinearElement | FlatShellQ4
+    nodes: tuple[str, str]
+    element: LinearElement
     load_local: np.ndarray | None = None
 
     def __post_init__(self) -> None:
@@ -36,14 +35,7 @@ class LinearMember:
         if isinstance(self.nodes, (str, bytes)):
             raise ValueError("an ordered sequence of node IDs is required")  # noqa: TRY004 - preserve LinearMember's ValueError contract
         nodes = tuple(self.nodes)
-        if type(self.element) is FlatShellQ4:
-            if (
-                len(nodes) != 4
-                or any(not isinstance(n, str) for n in nodes)
-                or len(set(nodes)) != 4
-            ):
-                raise ValueError("four distinct ordered shell corners are required")
-        elif len(nodes) != 2:
+        if len(nodes) != 2:
             raise ValueError("exactly two ordered node IDs are required")
         object.__setattr__(self, "nodes", nodes)
         if self.load_local is not None:
@@ -82,7 +74,6 @@ class LinearStaticModel:
             raise ValueError(
                 "a nonempty collection of LinearMember records is required"
             )
-        # A frame and a plate can share all six labels but have different topology.
         by_dof: dict[tuple[tuple[Dof, ...], int], list[LinearMember]] = defaultdict(
             list
         )

@@ -1,0 +1,23 @@
+{
+  "profile": "bay-1", "unit": "m",
+  "nodes": {
+    "A": [0,0,0], "B": [6,0,0], "C": [6,4,0], "D": [0,4,0],
+    "E": [0,0,3.6], "F": [6,0,3.6], "G": [6,4,3.6], "H": [0,4,3.6]
+  },
+  "members": {
+    "AE": {"i":"A","j":"E","roll_deg":0},
+    "BF": {"i":"B","j":"F","roll_deg":0},
+    "CG": {"i":"C","j":"G","roll_deg":0},
+    "DH": {"i":"D","j":"H","roll_deg":0},
+    "EF": {"i":"E","j":"F","roll_deg":30},
+    "FG": {"i":"F","j":"G","roll_deg":0},
+    "GH": {"i":"G","j":"H","roll_deg":0},
+    "HE": {"i":"H","j":"E","roll_deg":0}
+  },
+  "restraints": {
+    "A": ["UX","UY","UZ","RX","RY","RZ"],
+    "B": ["UX","UY","UZ","RX","RY","RZ"],
+    "C": ["UX","UY","UZ","RX","RY","RZ"],
+    "D": ["UY","UZ"]
+  }
+}
