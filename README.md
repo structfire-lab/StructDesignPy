@@ -1,10 +1,14 @@
 # StructDesignPy
 
-Linear planar and spatial frames, trusses, axial and rotational springs, H-section geometry and free vibration.
+Model planar and spatial frames, trusses and springs in Python. Compute linear static response and free vibration with StructDesignPy.
 
-## Install
+[Framework](https://structfire-lab.github.io/StructDesignPy/overview.html) · [User manual](https://structfire-lab.github.io/StructDesignPy/) · [Theory](https://structfire-lab.github.io/StructDesignPy/theory.html)
 
-Use Python 3.12 in a clean virtual environment. Plates, nonlinear elements and response spectra are outside this release. Keep existing projects in their original environment.
+[프로그램 구성](https://structfire-lab.github.io/StructDesignPy/ko/overview.html) · [사용 매뉴얼](https://structfire-lab.github.io/StructDesignPy/ko/) · [이론 매뉴얼](https://structfire-lab.github.io/StructDesignPy/ko/theory.html)
+
+## Install 0.1.0rc11
+
+Use Python 3.12 in a clean virtual environment.
 
 ~~~sh
 python -m pip install "structdesignpy==0.1.0rc11"
@@ -22,8 +26,6 @@ python examples/bay.py
 python -m pytest -q verification
 python -I verification/check_docs.py
 ~~~
-
-[User manual](docs/index.html) · [Theory](docs/theory.html) · [한국어 매뉴얼](docs/ko/index.html)
 
 The examples are synthetic. They provide no design or fire resistance approval.
 
