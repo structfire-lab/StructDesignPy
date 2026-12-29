@@ -1,4 +1,4 @@
-"""Shared ordered fibre geometry and the existing [1, z, -y] section operators."""
+"""Geometric integration cells for section properties."""
 
 import sys
 from dataclasses import dataclass
@@ -85,23 +85,3 @@ class FiberLayout3D:
     @property
     def material_index(self):
         return np.frombuffer(self._mapping, dtype=np.int64)
-
-
-def fiber_kinematics(layout: FiberLayout3D, strain_basic):
-    y, z = layout.centroid_loc_yz_m.T
-    b = np.column_stack((np.ones(len(y)), z, -y))
-    with np.errstate(over="ignore", invalid="ignore"):
-        strain = b @ strain_basic
-    if not np.isfinite(strain).all():
-        raise NumericalFailure("NONFINITE_SECTION", "fiber3d", "nonfinite fiber strain")
-    return b, strain
-
-
-def fiber_resultants(layout: FiberLayout3D, b, stress, tangent):
-    area = layout.area_m2
-    with np.errstate(over="ignore", invalid="ignore"):
-        force = b.T @ (area * stress)
-        k = None if tangent is None else b.T @ ((area * tangent)[:, None] * b)
-    if not np.isfinite(force).all() or (k is not None and not np.isfinite(k).all()):
-        raise NumericalFailure("NONFINITE_SECTION", "fiber3d", "nonfinite section result")
-    return force, k

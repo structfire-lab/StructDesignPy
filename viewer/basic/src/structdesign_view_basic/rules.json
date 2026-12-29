@@ -1,0 +1,79 @@
+{
+  "length": [
+    "mm",
+    {
+      "mm": 1,
+      "cm": 10,
+      "m": 1000,
+      "미터": 1000
+    }
+  ],
+  "force": [
+    "N",
+    {
+      "N": 1,
+      "kN": 1000,
+      "MN": 1000000,
+      "뉴턴": 1
+    }
+  ],
+  "modulus": [
+    "Pa",
+    {
+      "Pa": 1,
+      "MPa": 1000000,
+      "GPa": 1000000000,
+      "N/mm2": 1000000
+    }
+  ],
+  "area": [
+    "m2",
+    {
+      "m2": 1,
+      "cm2": 0.0001,
+      "mm2": 1e-06
+    }
+  ],
+  "inertia": [
+    "m4",
+    {
+      "m4": 1,
+      "cm4": 1e-08,
+      "mm4": 1e-12
+    }
+  ],
+  "supports": {
+    "left_x": "blocked",
+    "left_y": "blocked",
+    "left_rz": "free",
+    "right_y": "blocked",
+    "right_rz": "free"
+  },
+  "groups": {
+    "left": [
+      "left_x",
+      "left_y",
+      "left_rz"
+    ],
+    "right": [
+      "right_x",
+      "right_y",
+      "right_rz"
+    ],
+    "span": [
+      "span"
+    ],
+    "load": [
+      "fx",
+      "fy",
+      "position",
+      "magnitude",
+      "direction"
+    ],
+    "section": [
+      "E",
+      "area",
+      "I"
+    ]
+  }
+}

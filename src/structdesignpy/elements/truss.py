@@ -1,7 +1,7 @@
 """Small-displacement 3D elastic bar from the GEN elastic truss."""
 
 # Origin: independent variation of axial strain energy, documented in
-# docs/provenance/general_kernel/ELASTIC_TRUSS_AND_DIAPHRAGM.md.
+# docs/theory.html.
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from math import hypot, isfinite

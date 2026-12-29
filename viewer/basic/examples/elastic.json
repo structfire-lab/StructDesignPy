@@ -1,0 +1,6 @@
+{
+  "profile": "sdpy", "span": "6 m", "position": "midspan",
+  "left_x": "blocked", "left_y": "blocked", "left_rz": "free",
+  "right_x": "free", "right_y": "blocked", "right_rz": "free",
+  "fx": "0 N", "fy": "-12 kN", "E": "200 GPa", "area": "100 cm2", "I": "22500 cm4"
+}

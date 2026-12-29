@@ -1,15 +1,9 @@
-"""Full-spectrum dense symmetric pencils, with explicit numerical admission.
-
-The SPD path migrates the GEN modal mass whitening, Cholesky and residual
-contract (LINEAR_MODAL_CONTRACT.md). It is deliberately independent of modal
-physics. The regular indefinite/singular-B path uses homogeneous QZ pairs.
-Neither path assigns physical buckling, stability or vibration labels.
-"""
+"""Symmetric eigenproblems with a positive definite mass matrix."""
 
 from dataclasses import dataclass
 
 import numpy as np
-from scipy.linalg import cholesky, eig, eigh, solve_triangular, svdvals
+from scipy.linalg import cholesky, eigh, solve_triangular
 
 from structdesignpy.core._immutable import _immutable_array
 from structdesignpy.assembly import CSRMatrix
@@ -21,10 +15,6 @@ _RESIDUAL_LIMIT = 1e-10  # Original GEN whitened residual/Gram research limit.
 
 class UnresolvedMetricError(ValueError):
     """B is not a numerically resolved positive-definite metric."""
-
-
-class UnresolvedPencilError(ValueError):
-    """Regularity or the numerical representation is unresolved, not a physics verdict."""
 
 
 def _frozen(value):
@@ -181,166 +171,4 @@ def _solve_definite(A, B, *, admit):
         _frozen(gram),
         _frozen(d),
         _frozen(mv),
-    )
-
-
-@dataclass(frozen=True, slots=True, eq=False)
-class PencilResult:
-    # alpha/beta refer to the equilibrated, separately normalized operators.
-    alpha: np.ndarray
-    beta: np.ndarray
-    operator_scales: tuple[float, float]
-    coordinate_scale: np.ndarray
-    values: tuple[complex | None, ...]
-    kinds: tuple[str, ...]
-    right_vectors: np.ndarray
-    left_vectors: np.ndarray
-    right_residual: np.ndarray
-    left_residual: np.ndarray
-    pairing_indicator: np.ndarray
-    poorly_paired: tuple[bool, ...]
-    near_pairs: tuple[tuple[int, int], ...]
-    regularity_shift: complex
-    regularity_rcond: float
-    projective_band: float
-
-
-def _regularity_witness(a, b, tol):
-    # A nonsingular sampled shift proves regularity of the stored pencil up to
-    # the declared numerical resolution. Failure is conservative HOLD, not a
-    # general Kronecker singular-structure classifier.
-    for shift in (0j, 1 + 0j, -1 + 0j, 1j, -1j, 2 + 0j, -2 + 0j, 2j, -2j):
-        s = svdvals(a.astype(complex) - shift * b)
-        ratio = float(s[-1] / s[0]) if s[0] else 0.0
-        if ratio > tol:
-            return shift, ratio
-    raise UnresolvedPencilError("no resolved regularity witness; singular/unresolved pencil")
-
-
-def _relative_residual(a, b, alpha, beta, vector, na, nb):
-    r = beta * (a @ vector) - alpha * (b @ vector)
-    denominator = (abs(beta) * na + abs(alpha) * nb) * np.linalg.norm(vector)
-    return float(np.linalg.norm(r) / denominator) if denominator else float(np.linalg.norm(r))
-
-
-def solve_symmetric_pencil(A, B, *, coordinate_scale=None):
-    """QZ on a regular real symmetric pencil, B may be indefinite/singular.
-
-    Separate operator scales preserve homogeneous classification across units.
-    Right and left vectors use a unit Euclidean norm in the declared scaled
-    coordinates, not B-norm. Exact beta=0 is reported as a QZ infinite pair;
-    near-infinite/near-zero/near-real roots are not silently promoted to a
-    physical result. No automatic selection of critical buckling load.
-    """
-    return _solve_pencil(A, B, coordinate_scale=coordinate_scale, admit=_symmetric)
-
-
-def _solve_pencil(A, B, *, coordinate_scale, admit):
-    a, b = _pair(A, B)
-    sa, sb = admit(a), admit(b)
-    n = len(a)
-    s = np.ones(n) if coordinate_scale is None else real_array(coordinate_scale, (n,))
-    if np.any(s <= 0):
-        raise ValueError("positive coordinate scales required")
-    with np.errstate(over="ignore", under="ignore", invalid="ignore"):
-        ac = _checked_scaling(a, (s[:, None] * a) * s[None, :])
-        bc = _checked_scaling(b, (s[:, None] * b) * s[None, :])
-        acs = _checked_scaling(sa, (s[:, None] * sa) * s[None, :])
-        bcs = _checked_scaling(sb, (s[:, None] * sb) * s[None, :])
-    scale_a, scale_b = _maxabs(acs) or 1.0, _maxabs(bcs) or 1.0
-    an = _checked_scaling(ac, ac / scale_a)
-    bn = _checked_scaling(bc, bc / scale_b)
-    aq = _checked_scaling(acs, acs / scale_a)
-    bq = _checked_scaling(bcs, bcs / scale_b)
-    tol = 64 * _EPS * n
-    shift, rcond = _regularity_witness(an, bn, tol)
-    homogeneous, left, right = eig(aq, bq, left=True, right=True, homogeneous_eigvals=True)
-    alpha, beta = homogeneous
-    pair_scale = np.maximum(abs(alpha), abs(beta))
-    if not np.isfinite(homogeneous).all() or np.any(pair_scale == 0):
-        raise UnresolvedPencilError("indeterminate homogeneous pair")
-    alpha, beta = alpha / pair_scale, beta / pair_scale
-    left = left / np.linalg.norm(left, axis=0)
-    right = right / np.linalg.norm(right, axis=0)
-    left_full = _checked_scaling(left, s[:, None] * left)
-    right_full = _checked_scaling(right, s[:, None] * right)
-    # Residual checks use the returned vectors and original input coefficients.
-    left, right = left_full / s[:, None], right_full / s[:, None]
-    na, nb = np.linalg.norm(an, 2), np.linalg.norm(bn, 2)
-    values, kinds, lr, rr, coupling = [], [], [], [], []
-    for j, (p, q) in enumerate(zip(alpha, beta, strict=True)):
-        x, y = right[:, j], left[:, j]
-        rr.append(_relative_residual(an, bn, p, q, x, na, nb))
-        lr.append(_relative_residual(an.T, bn.T, p.conjugate(), q.conjugate(), y, na, nb))
-        # Small coupling is a warning for ill-conditioned/defective pairs.
-        # This is not a complete invariant-subspace condition estimate.
-        coupling.append(float(np.hypot(abs(y.conj() @ an @ x), abs(y.conj() @ bn @ x))))
-        if q == 0:
-            values.append(None)
-            kinds.append("INFINITE_QZ")
-            continue
-        if abs(q) <= tol:
-            values.append(None)
-            kinds.append("UNRESOLVED_NEAR_INFINITY")
-            continue
-        if p == 0:
-            values.append(0j)
-            kinds.append("ZERO_QZ")
-            continue
-        with np.errstate(over="ignore", under="ignore", invalid="ignore"):
-            # Use extended exponent range where available, but return complex128
-            # only if both nonzero components remain representable.
-            ratio = np.clongdouble(p) / np.clongdouble(q)
-            physical = ratio * np.longdouble(scale_a) / np.longdouble(scale_b)
-            value = complex(physical)
-        if (
-            not np.isfinite(value)
-            or (physical.real != 0 and value.real == 0)
-            or (physical.imag != 0 and value.imag == 0)
-            or value == 0
-        ):
-            values.append(None)
-            kinds.append("UNRESOLVED_VALUE_RANGE")
-            continue
-        values.append(value)
-        if abs(p) <= tol:
-            kinds.append("UNRESOLVED_NEAR_ZERO")
-        elif value.imag:
-            kinds.append("FINITE_NEAR_REAL" if abs(ratio.imag) <= tol * abs(ratio) else "COMPLEX")
-        else:
-            kinds.append("FINITE_POSITIVE" if value.real > 0 else "FINITE_NEGATIVE")
-    rr, lr, coupling = np.asarray(rr), np.asarray(lr), np.asarray(coupling)
-    if (
-        not np.isfinite(rr).all()
-        or not np.isfinite(lr).all()
-        or not np.isfinite(coupling).all()
-        or max(np.max(rr), np.max(lr)) > _RESIDUAL_LIMIT
-    ):
-        raise UnresolvedPencilError("homogeneous eigenpair residual failed")
-    near = []
-    for i in range(n):
-        for j in range(i + 1, n):
-            distance = abs(alpha[i] * beta[j] - alpha[j] * beta[i])
-            distance /= np.hypot(abs(alpha[i]), abs(beta[i])) * np.hypot(
-                abs(alpha[j]), abs(beta[j])
-            )
-            if distance <= 1e-8:
-                near.append((i, j))
-    return PencilResult(
-        _frozen(alpha),
-        _frozen(beta),
-        (scale_a, scale_b),
-        _frozen(s),
-        tuple(values),
-        tuple(kinds),
-        _frozen(right_full),
-        _frozen(left_full),
-        _frozen(rr),
-        _frozen(lr),
-        _frozen(coupling),
-        tuple(bool(v <= tol * (na + nb)) for v in coupling),
-        tuple(near),
-        shift,
-        rcond,
-        tol,
     )

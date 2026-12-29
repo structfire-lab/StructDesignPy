@@ -3,25 +3,24 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
+classifiers = ["Development Status :: 4 - Beta"]
+name = "structdesignpy"
+version = "0.1.0rc11"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
-classifiers = ["Development Status :: 4 - Beta"]
 readme = "README.md"
-name = "structdesignpy"
-version = "0.1.0rc10"
-description = "StructDesignPy ambient structural analysis for building frames"
+description = "Linear frame and truss analysis"
 requires-python = ">=3.12"
 dependencies = ["numpy>=1.26,<3", "scipy>=1.17,<2"]
 
 [project.urls]
-"Documentation" = "https://structfire-lab.github.io/StructDesignPy/"
 "Korean manual" = "https://structfire-lab.github.io/StructDesignPy/ko/index.html"
-"Source" = "https://github.com/structfire-lab/StructDesignPy"
-"Issues" = "https://github.com/structfire-lab/StructDesignPy/issues"
+Issues = "https://github.com/structfire-lab/StructDesignPy/issues"
+Source = "https://github.com/structfire-lab/StructDesignPy"
+Documentation = "https://structfire-lab.github.io/StructDesignPy/"
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
-sparse = ["scipy>=1.17,<2"]
 
 [tool.setuptools]
 include-package-data = false

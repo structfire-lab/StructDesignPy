@@ -3,7 +3,7 @@
 from dataclasses import KW_ONLY, dataclass, field
 
 from structdesignpy.core.element_inputs import real_array
-from structdesignpy.elements import ElasticTruss3D, FlatShellQ4
+from structdesignpy.elements import ElasticTruss3D
 from structdesignpy.solvers.linear_static import LinearStaticModel
 
 from .dynamics import frame_mass, truss_mass
@@ -36,8 +36,6 @@ class BoundMass:
         ):
             raise ValueError("existing element ID required")
         element = self.model.members[self.element_id].element
-        if type(element) is FlatShellQ4:
-            raise ValueError("FlatShellQ4 supports static analysis only")
         if type(self.massless) is not bool:
             raise ValueError("explicit boolean massless choice required")
         if self.massless:

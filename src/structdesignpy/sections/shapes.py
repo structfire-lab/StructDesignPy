@@ -5,7 +5,7 @@ from the centroid of the outline. Bending of a member in the XY plane strains th
 Rows divide the depth and columns the width. Lengths are in m.
 
 The shape gives geometry only. It holds no strength, no stresses from rolling or welding and
-no check of a design standard or local buckling. See docs/section_shapes.md.
+no check of a design standard or local buckling. See docs/theory.html.
 """
 
 import math
@@ -15,10 +15,9 @@ from types import MappingProxyType
 import numpy as np
 
 from ..core.element_inputs import exact_real
-from .ambient_fiber import AmbientFiberSection
 from .fiber_geometry import FiberLayout3D
 
-# Rows that keep the moment within 1 % of a fine grid, see docs/section_shapes.md.
+# Default geometric discretization.
 STEEL_ROWS = 40
 
 
@@ -43,51 +42,11 @@ class FiberShape:
     rows: int
     columns: int | None
 
-    def section(self, *, plane=None, **laws) -> AmbientFiberSection:
-        """Bind one uniaxial law to every material name, for example steel=law.
-
-        plane="depth" or "width" gives a section for planar members that strains only the
-        depth or only the width. The given direction becomes the local y axis.
-        """
-        if set(laws) != set(self.materials):
-            raise ValueError(f"one law for each of these materials required: {self.materials}")
-        if plane not in (None, "depth", "width"):
-            raise ValueError('plane must be None, "depth" or "width"')
-        laws = tuple(laws[name] for name in self.materials)
-        layout = self.layout
-        if plane is not None:
-            if plane == "width" and self.columns is None:
-                raise ValueError("a shape with columns required")
-            layout = _in_plane(layout, 0 if plane == "depth" else 1)
-        return AmbientFiberSection(layout, laws)
-
     def fiber_properties(self, material: str) -> SectionProperties:
         """The same properties as in exact, summed over the fibers of one material."""
         chosen = self.layout.material_index == self.materials.index(material)
         y, z = self.layout.centroid_loc_yz_m[chosen].T
         return _summed(self.layout.area_m2[chosen], y, z)
-
-
-def _in_plane(layout, axis):
-    """Fibers at their place along one axis. Equal place and material are joined."""
-    place = layout.centroid_loc_yz_m[:, axis]
-    joined = {}
-    for key, a in zip(
-        zip(layout.material_index.tolist(), place.tolist(), strict=True),
-        layout.area_m2.tolist(),
-        strict=True,
-    ):
-        joined.setdefault(key, []).append(a)
-    keys = sorted(joined)
-    n = len(keys)
-    material, y = zip(*keys, strict=True)
-    return FiberLayout3D(
-        tuple(f"f{i:04d}" for i in range(n)),
-        np.arange(n, dtype=np.int64),
-        np.column_stack((y, np.zeros(n))),
-        np.array([math.fsum(joined[k]) for k in keys]),
-        np.array(material, dtype=np.int64),
-    )
 
 
 def _summed(area, y, z):
