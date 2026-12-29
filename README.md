@@ -6,6 +6,8 @@ Model planar and spatial frames, trusses and springs in Python. Compute linear s
 
 [프로그램 구성](https://structfire-lab.github.io/StructDesignPy/ko/overview.html) · [사용 매뉴얼](https://structfire-lab.github.io/StructDesignPy/ko/) · [이론 매뉴얼](https://structfire-lab.github.io/StructDesignPy/ko/theory.html)
 
+[![FireDesignPy and StructDesignPy package diagram](docs/packages.svg)](https://structfire-lab.github.io/StructDesignPy/overview.html#packages)
+
 ## Install 0.1.0rc11
 
 Use Python 3.12 in a clean virtual environment.
