@@ -66,5 +66,7 @@ class LinearAnalysis:
         forces and displacement offsets do not enter the vibration problem.
         Only positive definite reduced mass is supported. No prestress stiffness.
         """
+        if any(m.hinge_i or m.hinge_j for m in self.model.members.values()):
+            raise ValueError("member hinges are supported for static analysis only")
         mass = assemble_mass(self.model.dofs, element_mass, nodal_inertias)
         return solve_modes(self.model.stiffness, mass, self.transformation)

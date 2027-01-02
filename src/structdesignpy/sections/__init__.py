@@ -1,2 +1,3 @@
-from .shapes import h_shape, SectionProperties
-__all__ = ["h_shape", "SectionProperties"]
+from .shapes import SectionProperties, box_properties, h_shape, rectangle_properties
+
+__all__ = ["SectionProperties", "box_properties", "h_shape", "rectangle_properties"]

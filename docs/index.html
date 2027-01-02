@@ -11,14 +11,14 @@
   <circle cx="20" cy="36" r="2.35" fill="#F6FCFF"/>
   <circle cx="4.8" cy="28.8" r="2.35" fill="#F6FCFF"/>
   <circle cx="35.2" cy="28.8" r="2.35" fill="#F6FCFF"/>
-</svg>StructDesignPy</a><a href="overview.html">Framework</a><a aria-current="page" href="index.html">User manual</a><a href="theory.html">Theory</a><a href="ko/index.html" hreflang="ko"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg>한국어</a></nav></header>
+</svg>StructDesignPy</a><a href="overview.html">Examples</a><a aria-current="page" href="index.html">User manual</a><a href="theory.html">Theory</a><a href="ko/index.html" hreflang="ko"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg>한국어</a></nav></header>
 <div class="layout"><div class="tools"><label class="bar">Search<input type="search" id="query" data-none="No matches" placeholder="Search the guides"></label><div id="results" aria-live="polite"></div>
 <b>On this page</b><a href="#s1"><i>01</i>Installation</a><a href="#s2"><i>02</i>Choose an element</a><a href="#s3"><i>03</i>Tip displacement</a><a href="#s4"><i>04</i>Single-bay 3D frame</a><a href="#s5"><i>05</i>Viewer Basic</a><small>Version<br>0.1.0rc11</small></div>
 <main><div class="lead"><div class="tag">SDPY &nbsp; / &nbsp; User manual</div><h1>Linear frames and trusses</h1><aside>Start with a cantilever. A positive global Y axis points up in this example.</aside></div>
 <section id="s1"><h2 data-n="01">Installation</h2><p>Install in a Python 3.12 virtual environment. Run the example files from the matching source checkout.</p><pre><code>python -m pip install &quot;structdesignpy==0.1.0rc11&quot;
 python -m pip check</code></pre><pre><code data-run="yes">from importlib.metadata import version
 assert version(&quot;structdesignpy&quot;) == &quot;0.1.0rc11&quot;</code></pre></section>
-<section id="s2"><h2 data-n="02">Choose an element</h2><p>ElasticFrame2D uses UX, UY, RZ. ElasticFrame3D uses three translations and three rotations. Define its reference plane and verify the local axes.</p><p>ElasticTruss3D carries axial force. LinearSpring3D uses translation or rotation along a fixed axis. Supply the spring stiffness in N/m or N·m/rad.</p></section>
+<section id="s2"><h2 data-n="02">Choose an element</h2><p>ElasticFrame2D uses UX, UY, RZ. ElasticFrame3D uses three translations and three rotations. Define its reference plane and verify the local axes.</p><p>ElasticTruss3D carries axial force. LinearSpring3D uses translation or rotation along a fixed axis. Supply the spring stiffness in N/m or N·m/rad.</p><h3>Beam with one end hinge</h3><p>Install the source checkout with <code>python -m pip install .</code>. Pass local x, y, z loads in N/m to <code>ElasticFrame3D.uniform_load_local</code>. Set <code>hinge_i=True</code> or <code>hinge_j=True</code> on <code>LinearMember</code> for static bending releases. In space, both bending rotations are released and torsion remains connected. Restrain unused rotations only if no other member needs them.</p><p>In <code>structdesignpy.sections</code>, <code>rectangle_properties(d, b)</code> and <code>box_properties(d, b, t)</code> use depth along y, width along z and uniform wall thickness in m. They return centroidal geometry.</p></section>
 <section id="s3"><h2 data-n="03">Tip displacement</h2><figure><svg viewBox="0 0 520 148" role="img" aria-label="Cantilever AB">
 <g stroke="#143752" stroke-width="6"><path d="M74 29V110 M74 66H440"/></g>
 <g fill="#06867c"><rect x="67" y="59" width="14" height="14"/><rect x="433" y="59" width="14" height="14"/></g>
@@ -38,8 +38,8 @@ u = result.equilibrium.displacement_glb[model.dofs.index(&quot;B&quot;, Dof.UY)]
 assert abs(u + 0.0005) &lt; 1e-12
 print(f&quot;UY = {1000*u:.3f} mm&quot;)</code></pre><p>Expect −0.500 mm at B and +3000 N at A. Check restraint DOFs before interpreting a singular system.</p></section>
 <section id="s4"><h2 data-n="04">Single-bay 3D frame</h2><p>Fix both bases of a 4 m bay with 3 m columns. Apply 12 kN at each top joint in −Z, then solve a separate case with 12 kN per joint in −X.</p><pre><code>python examples/bay.py</code></pre><p>At C, UZ under gravity is −0.018 mm. UX for the separate lateral load is −2.614721 mm.</p></section>
-<section id="s5"><h2 data-n="05">Viewer Basic</h2><p>Install the optional viewer from the repository root. It draws input and a single supplied series without running an analysis. Choose unused output filenames.</p><pre><code>python -m pip install ./viewer/basic
-python -m structdesign_view_basic viewer/basic/examples/elastic.json input.html
-python -m structdesign_view_basic --series viewer/basic/examples/displacement.json series.html
-python -m structdesign_view_basic --bay viewer/basic/examples/bay.json bay.html</code></pre></section>
+<section id="s5"><h2 data-n="05">Viewer Basic</h2><p>Install the optional viewer from the repository root. It draws input and a single supplied series without running an analysis. Choose unused output filenames.</p><pre><code>python -m pip install ./viewer
+python -m structdesign_view_basic viewer/examples/elastic.json input.html
+python -m structdesign_view_basic --series viewer/examples/displacement.json series.html
+python -m structdesign_view_basic --bay viewer/examples/bay.json bay.html</code></pre></section>
 </main></div><footer>StructDesignPy · Synthetic examples in SI units. No design approval.</footer></body></html>

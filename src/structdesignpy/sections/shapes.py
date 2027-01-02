@@ -1,4 +1,4 @@
-"""Fiber sections from dimensions: rolled or welded H.
+"""Section geometry for H, solid rectangle and hollow rectangle outlines.
 
 The depth lies along the local y axis and the width along the local z axis, both measured
 from the centroid of the outline. Bending of a member in the XY plane strains the depth.
@@ -74,6 +74,28 @@ def _length(value, name, *, zero=False):
     if not math.isfinite(value) or value < 0 or (value == 0 and not zero):
         raise ValueError(f"{name} must be {'nonnegative' if zero else 'positive'} and finite")
     return value
+
+
+def rectangle_properties(depth_m, width_m):
+    """Centroidal properties of a solid rectangle, depth along local y."""
+    d = _length(depth_m, "depth_m")
+    b = _length(width_m, "width_m")
+    return SectionProperties(b * d, 0., 0., b * d**3 / 12, d * b**3 / 12)
+
+
+def box_properties(depth_m, width_m, thickness_m):
+    """Uniform hollow rectangle with sharp corners and outer dimensions in m."""
+    d = _length(depth_m, "depth_m")
+    b = _length(width_m, "width_m")
+    t = _length(thickness_m, "thickness_m")
+    if 2 * t >= min(b, d):
+        raise ValueError("box must have a positive inner width and depth")
+    # Two full flanges plus the clear webs avoid subtracting nearly equal moments.
+    flange = rectangle_properties(t, b)
+    web = rectangle_properties(d - 2 * t, t)
+    iz = flange.Iz_m4 + web.Iz_m4 + flange.area_m2 * ((d - t) / 2)**2
+    iy = flange.Iy_m4 + web.Iy_m4 + web.area_m2 * ((b - t) / 2)**2
+    return SectionProperties(2 * (flange.area_m2 + web.area_m2), 0., 0., 2 * iz, 2 * iy)
 
 
 def _count(value, name):

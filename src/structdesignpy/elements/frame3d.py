@@ -206,6 +206,15 @@ class ElasticFrame3D:
     def reference_endpoints_m(self):
         return self.frame.origin_m, self.frame.end_m
 
+    def uniform_load_local(self, qx_N_m: float, qy_N_m: float, qz_N_m: float) -> np.ndarray:
+        """Consistent end loads in i, j order for a constant local line load."""
+        qx, qy, qz = real_array((qx_N_m, qy_N_m, qz_N_m), (3,))
+        length = self.frame.length_m
+        force = (qx * length / 2, qy * length / 2, qz * length / 2)
+        # The local slope pair is (-ry, rz) for (z, y) displacements.
+        my, mz = -qz * length**2 / 12, qy * length**2 / 12
+        return real_array([*force, 0., my, mz, *force, 0., -my, -mz], (12,))
+
     def linear_operators(self) -> LinearOperators:
         return LinearOperators(
             local_reference_tangent(self.frame, self.section), reference_transform(self.frame)

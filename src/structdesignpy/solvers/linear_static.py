@@ -16,6 +16,8 @@ from structdesignpy.core.node_geometry import bind_node_geometry, registered_off
 from ..assembly import CSRMatrix, ElementGroup, NodalLoad, SparseSystem, assemble_csr
 from ..assembly.assembler import assemble_nodal_loads
 from ..core.element_inputs import real_array
+from ..elements.frame2d import ElasticFrame2D
+from ..elements.frame3d import ElasticFrame3D
 from ..elements.linear import LinearElement, LinearOperators
 from .sparse_equilibrium import SparseSolution, solve_sparse
 
@@ -28,6 +30,8 @@ class LinearMember:
     nodes: tuple[str, str]
     element: LinearElement
     load_local: np.ndarray | None = None
+    hinge_i: bool = False
+    hinge_j: bool = False
 
     def __post_init__(self) -> None:
         if not isinstance(self.element_id, str) or not self.element_id.strip():
@@ -38,11 +42,46 @@ class LinearMember:
         if len(nodes) != 2:
             raise ValueError("exactly two ordered node IDs are required")
         object.__setattr__(self, "nodes", nodes)
+        if type(self.hinge_i) is not bool or type(self.hinge_j) is not bool:
+            raise TypeError("hinge flags must be booleans")
+        if (self.hinge_i or self.hinge_j) and type(self.element) not in (
+            ElasticFrame2D, ElasticFrame3D
+        ):
+            raise ValueError("bending hinges require elastic frame members")
         if self.load_local is not None:
             shape = np.shape(self.load_local)
             if len(shape) != 1:
                 raise ValueError("a local element load must be a vector")
             object.__setattr__(self, "load_local", real_array(self.load_local, shape))
+
+
+def _release_bending(member, operator, load):
+    """Enforce zero end moment by eliminating member rotations, not joint DOFs.
+
+    For released r and retained a, solve Krr ur = fr - Kra ua. In space
+    both transverse moments are released, while torsion is transmitted.
+    """
+    k = operator.stiffness_local
+    stride = len(member.element.node_dofs)
+    rotations = (2,) if stride == 3 else (4, 5)
+    released = [end * stride + r for end, flag in enumerate((member.hinge_i, member.hinge_j))
+                if flag for r in rotations]
+    kept = np.delete(np.arange(len(k)), released)
+    coupling = k[np.ix_(released, kept)]
+    transfer = np.linalg.solve(k[np.ix_(released, released)], coupling)
+    condensed = np.zeros_like(k)
+    if member.hinge_i and member.hinge_j:
+        # With both ends pinned, a change in chord angle costs no bending energy.
+        axial_twist = [0, 3] if stride == 3 else [0, 3, 6, 9]
+        block = np.ix_(axial_twist, axial_twist)
+        condensed[block] = k[block]
+    else:
+        block = np.ix_(kept, kept)
+        upper = np.triu(k[block] - coupling.T @ transfer)
+        condensed[block] = upper + np.triu(upper, 1).T
+    equivalent = np.zeros_like(load)
+    equivalent[kept] = load[kept] - transfer.T @ load[released]
+    return LinearOperators(condensed, operator.global_to_local), real_array(equivalent, load.shape)
 
 
 @dataclass(frozen=True, slots=True, eq=False)
@@ -126,6 +165,8 @@ class LinearStaticModel:
                     load = _immutable_array(np.zeros(local_size), np.float64)
                 if load.shape != (local_size,):
                     raise ValueError(f"invalid local load size: {member.element_id}")
+                if member.hinge_i or member.hinge_j:
+                    operator, load = _release_bending(member, operator, load)
                 operators.append(operator)
                 loads.append(load)
                 global_vectors.append(operator.global_to_local.T @ load)

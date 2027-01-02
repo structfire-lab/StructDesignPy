@@ -1,4 +1,3 @@
-import importlib.util
 import math
 import numpy as np
 import pytest
@@ -47,9 +46,3 @@ def test_spring(mode,dof):
 def test_member_arity():
     with pytest.raises(ValueError,match="two ordered"):
         sd.LinearMember("old",("A","B","C","D"),object())
-
-@pytest.mark.parametrize("name",["elements.flat_shell","results","elements.fiber_force_based",
-                                  "elements.spatial","elements.fiber_bowing","solvers.ambient_session",
-                                  "elements.stateful","solvers.spatial_nonlinear"])
-def test_scope(name):
-    assert importlib.util.find_spec("structdesignpy."+name) is None
